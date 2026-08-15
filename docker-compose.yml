@@ -1,0 +1,57 @@
+volumes:
+    qdrant_storage:
+
+services:
+    qdrant:
+        image: qdrant/qdrant:v1.19.2
+        ports:
+          - "127.0.0.1:6333:6333"         # this machine only: Qdrant has no auth
+        volumes:
+          - qdrant_storage:/qdrant/storage
+
+    # The API in a container: docker compose --profile cpu up  /  --profile gpu up.
+    # It reads the data built on the host (make ingest normalize chunk index index-sparse) and the
+    # models from the host's Hugging Face cache; the language model key comes from the environment.
+    api: &api
+        build: .
+        profiles: ["cpu"]
+        ports:
+          - "127.0.0.1:8000:8000"         # this machine only; a public address is the host's own proxy
+        environment: &api_env
+          H3RAG_QDRANT_URL: http://qdrant:6333
+          H3RAG_DEVICE: cpu
+          H3RAG_RERANKER: none            # the cross-encoder takes ~19 s a question on a CPU
+          # the key of the model's provider (configs/models.yaml `provider`; anthropic by default)
+          ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+          ANTHROPIC_BASE_URL: ${ANTHROPIC_BASE_URL:-https://api.anthropic.com}
+          # the demo's guard (src/h3rag/api/guard.py): from the shell or .env, empty = the default
+          H3RAG_ACCESS_CODE: ${H3RAG_ACCESS_CODE:-}
+          H3RAG_ASKS_PER_MIN: ${H3RAG_ASKS_PER_MIN:-}
+          H3RAG_DAILY_ASKS: ${H3RAG_DAILY_ASKS:-}
+          H3RAG_SEARCHES_PER_MIN: ${H3RAG_SEARCHES_PER_MIN:-}
+          H3RAG_SOURCE_CHARS: ${H3RAG_SOURCE_CHARS:-}
+          H3RAG_JOURNAL: ${H3RAG_JOURNAL:-data/journal}   # under ./data, which is mounted
+        volumes:
+          - ./data:/app/data
+          - ${HF_CACHE:-~/.cache/huggingface}:/root/.cache/huggingface
+          # this checkout's code and settings over the image's copy: a code change needs no rebuild
+          # (a rebuild took 26 min); only a dependency change does
+          - ./src:/app/src:ro
+          - ./configs:/app/configs:ro
+        depends_on:
+          - qdrant
+
+    api-gpu:
+        <<: *api
+        profiles: ["gpu"]
+        environment:
+          <<: *api_env
+          H3RAG_DEVICE: ""                # empty: the device and the reranker of configs/
+          H3RAG_RERANKER: ""
+        deploy:
+          resources:
+            reservations:
+              devices:
+                - driver: nvidia
+                  count: 1
+                  capabilities: [gpu]

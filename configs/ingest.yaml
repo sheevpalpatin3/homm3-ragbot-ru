@@ -1,0 +1,32 @@
+fizmig:
+  main:
+    version: "2.94"
+    path: "data/raw/fizmig/FizMiG_v_2_94.pdf"
+    sha256: "2994295BE1CC739F420700AA63674462119332A7FD1AEAE095CC47852D6A9B55"
+    sample_pages: {start: 168, end: 220}
+  x-press:
+    version: "2.94"
+    path: "data/raw/fizmig/FizMiG_v.2.94 - X-press.xlsm"
+    sha256: "7E2E6296657CB1031461E498B9B94419ECC424BED5891124D4BAEEC39F2870F3"
+  campaign:
+    version: "1.21"
+    path: "data/raw/fizmig/FizMiG_Campaign_v_1_21.pdf"
+    sha256: "16336F01AA6544F9FF59E312655BE36BF85C803140B7AC1682651768149EF947"
+  
+  out: data/raw/fizmig/pages.jsonl
+
+# ---- full ingest (python -m h3rag.ingest.run) ----
+manifest: "data/raw/manifest.json"
+
+http:
+  # Who is asking: the site owner can see it in their logs.
+  user_agent: "h3rag/0.1 (non-commercial personal research project)"
+  min_interval_sec: 2.0
+  timeout_sec: 30
+  retries: 3
+
+hota_doc:
+  raw_dir: "data/raw/hota_doc"
+  pages:
+    - {key: en_documentation, url: "https://h3hota.com/en/documentation", lang: en}
+    - {key: ru_documentation, url: "https://h3hota.com/ru/documentation", lang: ru}

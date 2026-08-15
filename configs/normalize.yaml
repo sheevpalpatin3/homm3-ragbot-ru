@@ -1,0 +1,25 @@
+fizmig:
+  pdf: "data/raw/fizmig/FizMiG_v_2_94.pdf"
+  source_version: "2.94"
+  interim: "data/interim/fizmig.jsonl"
+  # TOC entries that are not content
+  skip_titles: ["Содержание"]
+  # The PDF marks version-specific content with two small icons:
+  # a shield (Complete / SoD) and a horn (Horn of the Abyss).
+  # Keys are the first 12 hex chars of the image's MD5 digest from PyMuPDF.
+  icons:
+    "5952de404003": SoD
+    "0d243e9e4c96": HotA
+  # Filled boxes: green holds SoD-only notes, peach holds HotA-only notes.
+  boxes:
+    - {rgb: [0.92, 0.94, 0.87], version: SoD}
+    - {rgb: [0.99, 0.91, 0.85], version: HotA}
+  # Page furniture to drop (the vertical running header is dropped as rotated text).
+  noise: ["^FizMiG ©"]
+  # Section parsed by a dedicated parser instead of the generic layout code.
+  glossary_section: "10.5"
+
+hota_doc:
+  raw_dir: "data/raw/hota_doc"
+  pages: ["en_documentation", "ru_documentation"]
+  interim: "data/interim/hota_doc.jsonl"

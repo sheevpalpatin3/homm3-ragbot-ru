@@ -1,0 +1,162 @@
+# Metadata rules. Everything game-specific about types and versions lives here.
+
+entity_types: [creature, creature_ability, artifact, hero, hero_class, spell, skill, town, building,
+               map_object, terrain, resource, war_machine, mechanic, ai, rmg, interface, editor,
+               campaign, glossary, changelog, misc]
+
+default_versions: [SoD, HotA]
+
+# FizMiG glossary category -> entity type of its entries
+glossary_categories:
+  ГЕРОИ: hero
+  АРТЕФАКТЫ: artifact
+  СУЩЕСТВА: creature
+  СТРОЕНИЯ: building
+  ОБЪЕКТЫ: map_object
+  ЗАКЛИНАНИЯ: spell
+  СПОСОБНОСТИ СУЩЕСТВ: creature_ability
+  ВТОРИЧНЫЕ НАВЫКИ: skill
+  КЛАССЫ ГЕРОЕВ: hero_class
+  ОКНО ГЕРОЯ: interface
+  ТИПЫ ЗЕМЛИ: terrain
+  НАКЛАДНЫЕ ЛАНДШАФТЫ: terrain
+  ГОРОДА: town
+  ГРААЛЬ: building
+  КОЛИЧЕСТВО СУЩЕСТВ: mechanic
+  ЦВЕТА ИГРОКОВ: mechanic
+  ШАХТЫ РЕСУРСОВ: map_object
+  РЕСУРСЫ: resource
+
+# FizMiG: entity type by section number (longest matching prefix wins).
+fizmig_section_types:
+  "1.1": hero_class
+  "1.2": hero
+  "1.3": hero
+  "1.4": mechanic
+  "1.5": mechanic
+  "1.6": skill
+  "1.7": hero
+  "1.8": mechanic
+  "2.1": spell
+  "2.2": spell
+  "2.3": spell
+  "2.4": mechanic
+  "3.1": creature
+  "3.2": creature_ability
+  "3.3": creature
+  "3.4": mechanic
+  "3.5": creature
+  "4.1": artifact
+  "4.2": artifact
+  "4.3": artifact
+  "4.4": artifact
+  "4.5": war_machine
+  "4.6": artifact
+  "5.1": map_object
+  "5.2": map_object
+  "5.3": creature
+  "5.4": terrain
+  "5.5": mechanic
+  "6.1": building
+  "6.2": building
+  "6.3": town
+  "7.1": town
+  "7.2": creature
+  "7.3": mechanic
+  "7.4": mechanic
+  "7.5": mechanic
+  "7.6": mechanic
+  "7.7": mechanic
+  "7.8": mechanic
+  "8": rmg
+  "9": ai
+  "10.1": mechanic
+  "10.2": creature
+  "10.3": misc
+  "10.4": mechanic
+  "10.5": glossary
+  "10.6": interface
+  "10.7": misc
+  "10.8": misc
+  "10.9": interface
+  "10.10": misc
+  "10.11": mechanic
+  "10.12": misc
+  "10.13": changelog
+  "10.14": misc
+  # chapter-level documents (introductions)
+  "1": hero
+  "2": spell
+  "3": creature
+  "4": artifact
+  "5": map_object
+  "6": town
+  "7": mechanic
+  "10": misc
+
+# FizMiG: what a section title names, where it differs from the section type.
+# Level-3 sections of 6.1/6.2 are towns ("ЗАМОК" = the Castle town's buildings).
+fizmig_title_types:
+  "6.1": town
+  "6.2": town
+
+# FizMiG: table cells that name other entities -> row.refs {column: [entity ids]}.
+# A hero's specialty, starting spell and skills; the entity cards list what they point to
+# (a question about "the creatures of Henrietta's specialty" needs the Halfling's row).
+# Names are matched exactly or up to word endings ("Грифоны" -> Грифон), only within the types.
+row_refs:
+  - doc_prefix: "fizmig:1.2/"
+    columns:
+      Специализация: [creature, spell, skill, resource, artifact]
+      Заклинание: [spell]
+      Вторичные навыки: [skill]
+
+# FizMiG: versions of a whole document. Block-level marks (icons, coloured boxes)
+# refine this per chunk; these rules set the document default.
+fizmig_versions:
+  - {number: "10.11", versions: [RoE]}
+  - {number: "10.13", versions: [HotA]}
+  # the three HotA towns
+  - {title_regex: "(?i)причал|фабрик|кронверк", versions: [HotA]}
+
+# HotA documentation: entity type by English id path (first match wins).
+hota_doc_types:
+  - {path: "^(cove|factory|bulwark)/units/", type: creature}
+  - {path: "^(cove|factory|bulwark)/heroes/", type: hero}
+  - {path: "^(cove|factory|bulwark)/hero-classes/", type: hero_class}
+  - {path: "^(cove|factory|bulwark)/structures", type: building}
+  - {path: "^(cove|factory|bulwark)/spells", type: spell}
+  - {path: "^(cove|factory|bulwark)/(cannon|war-machine)", type: war_machine}
+  - {path: "^(cove|factory|bulwark)", type: town}
+  - {path: "^town-gameplay", type: town}
+  - {path: "^new-neutral-creatures", type: creature}
+  - {path: "^new-artifacts", type: artifact}
+  - {path: "^objects-on-the-map", type: map_object}
+  - {path: "^general-gameplay/hero-specialties", type: hero}
+  - {path: "^general-gameplay/creatures", type: creature}
+  - {path: "^general-gameplay/artifacts", type: artifact}
+  - {path: "^general-gameplay/spells", type: spell}
+  - {path: "^general-gameplay/secondary-skills", type: skill}
+  - {path: "^general-gameplay/terrains", type: terrain}
+  - {path: "^general-gameplay/artificial-intelligence", type: ai}
+  - {path: "^general-gameplay", type: mechanic}
+  - {path: "^hota-campaigns", type: campaign}
+  - {path: "^(map-editor|extended-event-system|campaign-editor)", type: editor}
+  - {path: "^interface", type: interface}
+  - {path: "^random-map-generator", type: rmg}
+  - {path: "^orignal-game-bug-fixing", type: mechanic}
+  - {path: "^arena-mode", type: mechanic}
+  - {path: "^introduction", type: misc}
+
+# HotA documentation: sections about exactly one entity. A plain regex means the
+# section title is the entity's name; name_from: root takes the top heading instead
+# ("Cove > General" is about the Cove town).
+hota_doc_entity_paths:
+  - "^town-gameplay/[^/]+$"
+  - {path: "^(cove|factory|bulwark)/general$", name_from: root}
+  - "^(cove|factory|bulwark)/(units|heroes|hero-classes)/[^/]+$"
+  - "^new-neutral-creatures/[^/]+$"
+  - "^new-artifacts/(?!not-for-random-maps)[^/]+$"
+  - "^new-artifacts/not-for-random-maps/[^/]+$"
+  # every object section except group headings and sections about changes to old objects
+  - "^objects-on-the-map/(?!changes-to-original-objects|monoliths|new-creature-banks$|warehouses$|sea-objects$|not-for-random-maps$)[^/]+(/[^/]+)*$"

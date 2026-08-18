@@ -1,0 +1,163 @@
+# Chunking variants. Build one:  make chunk V=struct_rows   all:  make chunk-all
+# The file name of the chunks is a hash of the variant, its inputs and CHUNKER_VERSION
+# (src/h3rag/chunk/run.py), so variants live side by side in data/chunks.
+inputs:
+  - "data/normalized/fizmig.jsonl"
+  - "data/normalized/hota_doc.jsonl"
+entities: "data/normalized/entities.jsonl"   # read by variants with cards
+out: "data/chunks"
+
+active: struct_full_cards_rule_cards   # what make index / ask / eval use without V=
+                                     # (with the rules of the specialties as chunks of their own)
+
+# Russian prose is ~2.7 characters per token of Qwen3-Embedding, tables ~2.0,
+# English ~4.0: 1000 characters of Russian prose are ~370 tokens.
+prose: &prose
+  target_chars: 1000   # pack blocks while the chunk stays under this
+  max_chars: 1600      # a block longer than this is split (lines, then sentences)
+  min_chars: 300       # a smaller chunk takes the next block even past target
+  breadcrumbs: true    # "FizMiG › III АРМИЯ › 3.1 Существа › …" on top of the text
+  split_on_version: false
+  split_before:        # start a chunk at these blocks
+    - doc_prefix: "fizmig:7.2/"   # creature cards: one card, one chunk
+      pattern: "^Уровень:$"
+      keep_together: true         # pack the card up to max_chars
+
+variants:
+  fixed_1000:                     # the baseline
+    strategy: fixed_chars
+    size: 1000
+    overlap: 0
+
+  fixed_800:
+    strategy: fixed_chars
+    size: 800
+    overlap: 80
+
+  struct_full:                    # tables whole (windows with the header past max_chars)
+    strategy: structured
+    prose: *prose
+    tables: {mode: full, max_chars: 2000}
+
+  struct_rows:                    # a table row = a chunk, values named by their columns
+    strategy: structured
+    prose: *prose
+    tables: {mode: rows}
+
+  struct_rows_keyfirst:           # rows open with their key ("Архангел — Существа Замка"), breadcrumbs after
+    strategy: structured
+    prose: *prose
+    tables: {mode: rows, row_format: key_first}
+
+  struct_both:                    # rows and whole tables side by side
+    strategy: structured
+    prose: *prose
+    tables: {mode: both, max_chars: 2000}
+
+  struct_rows_cards:              # + one card per registry entity (names, aliases, main row, HotA page)
+    strategy: structured
+    prose: *prose
+    tables: {mode: rows}
+    cards: true
+    card: {hota_chars: 600}
+
+  struct_rows_versions:           # [SoD] / [HotA] blocks become chunks of their own version
+    strategy: structured
+    prose:
+      <<: *prose
+      split_on_version: true
+    tables: {mode: rows}
+
+  # --- synthesized from the chunking runs; cards were the best single change
+  struct_rows_keyfirst_cards:     # the two winners together: key-first rows + cards
+    strategy: structured
+    prose: *prose
+    tables: {mode: rows, row_format: key_first}
+    cards: true
+    card: {hota_chars: 600}
+
+  struct_cards_groups:            # cards + header groups in row text: "Цена найма — Золото: 3000; Ресурсы: …"
+    strategy: structured
+    prose: *prose
+    tables: {mode: rows, group_labels: true}
+    cards: true
+    card: {hota_chars: 600}
+
+  struct_cards_lists:             # cards + long tables of short rows chunked as groups of rows
+    strategy: structured
+    prose: *prose
+    tables: {mode: rows, lists: {min_rows: 8, max_median_chars: 60, window_chars: 600}}
+    cards: true
+    card: {hota_chars: 600}
+
+  struct_cards_groups_lists:      # both changes
+    strategy: structured
+    prose: *prose
+    tables: {mode: rows, group_labels: true, lists: {min_rows: 8, max_median_chars: 60, window_chars: 600}}
+    cards: true
+    card: {hota_chars: 600}
+
+  struct_full_cards:              # whole tables (comparisons) + cards (each entity's own row, names, HotA page)
+    strategy: structured
+    prose: *prose
+    tables: {mode: full, max_chars: 2000}
+    cards: true
+    card: {hota_chars: 600}
+
+  struct_full_cards_links:        # + a hero's specialty, starting spell and skills with their own rows (card_links)
+    strategy: structured
+    prose: *prose
+    tables: {mode: full, max_chars: 2000}
+    cards: true
+    card: {hota_chars: 600, links: true, link_chars: 400}
+
+  struct_full_cards_links_split:  # the same links, one chunk per cell (specialty / spell / skills)
+    strategy: structured
+    prose: *prose
+    tables: {mode: full, max_chars: 2000}
+    cards: true
+    card: {hota_chars: 600, links: true, link_chars: 400, link_split: true}
+
+  # --- do rows next to whole tables help once a reranker picks among them?
+  struct_both_cards_links:        # struct_full_cards_links + a chunk per table row
+    strategy: structured
+    prose: *prose
+    tables: {mode: both, max_chars: 2000}
+    cards: true
+    card: {hota_chars: 600, links: true, link_chars: 400}
+
+  # --- version filters need chunks of one version
+  struct_full_cards_links_versions:   # struct_full_cards_links, but [SoD] / [HotA] blocks become chunks of their own
+    strategy: structured
+    prose:
+      <<: *prose
+      split_on_version: true
+    tables: {mode: full, max_chars: 2000}
+    cards: true
+    card: {hota_chars: 600, links: true, link_chars: 400}
+
+  struct_full_cards_links_rules:  # + the rule of what a hero's specialty names (FizMiG 1.3) in card_links
+    strategy: structured
+    prose: *prose
+    tables: {mode: full, max_chars: 2000}
+    cards: true
+    card: &rules_card
+      hota_chars: 600
+      links: true
+      link_chars: 400
+      rules:                      # a column of the main row -> the type of entity it names -> the document of its rule
+        Специализация:
+          creature: "fizmig:1.3/Специалисты_по_существам"
+          spell: "fizmig:1.3/Специалисты_по_заклинаниям"
+          skill: "fizmig:1.3/Специалисты_по_вторичным_навыкам"
+          resource: "fizmig:1.3/Специалисты_по_ресурсам"
+          artifact: "fizmig:1.3/Специалисты_по_боевым_машинам"
+      rule_names: "Герои"         # the column of the rule tables that names the heroes
+      rule_chars: 700             # the general rule and the hero's own entry, each up to this
+
+  struct_full_cards_rule_cards:  # the same rule as a chunk of its own (card_rule); card_links as before
+    strategy: structured
+    prose: *prose
+    tables: {mode: full, max_chars: 2000}
+    cards: true
+    card: {<<: *rules_card, rule_card: true, rule_named: true}  # only for a hero the rule's document names

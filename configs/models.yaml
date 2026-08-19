@@ -1,0 +1,60 @@
+embedder:
+  name: "Qwen/Qwen3-Embedding-0.6B"
+  device: "cuda"
+  dtype: "float16"
+  batch_size: 16
+  query_prompt_name: "query"
+
+# Generation and its judge: the cheapest model the proxy serves, pinned by its full id.
+# `provider` picks the LangChain chat model (src/h3rag/generate/llm.py PROVIDERS: anthropic, openai, google, mistral,
+# ollama, or "package.module.Class"); `options` are more arguments of that chat model (base_url, temperature, ...).
+# Another provider needs its LangChain package (uv add langchain-openai) and its key in the environment. Every number
+# of the evaluation was measured with the model below: another one needs its own runs (make eval-answers).
+generator:
+  provider: anthropic
+  model: claude-sonnet-5
+  max_tokens: 2048     # the quotes come before the answer (at most 290 tokens without them)
+  effort: low
+  # the best rerank_score of the sources below this (per query language): refuse without asking the model.
+  # Off: the model refuses every unanswerable question itself, and the gate chosen on dev ({ru: 0.1, en: 0.02})
+  # refused 1 / 3 answerable test questions to save $0.007 per unanswerable one
+  refuse_below: null
+  # after the model's NO_ANSWER, one more call over a wider context: the first sources, the
+  # hits of a search by the model's sentence on what is missing (search), then the next hits of the first
+  # ranking, `sources` in all. Off: on the final it turned 5 of 9 false refusals into answers, but 3 of 48 honest
+  # refusals into answers too, two of them about a similar name (a Chaos Hydra for a Chaos Dragon). The eval
+  # switches it on with --second-chance on
+  second_chance:
+    enabled: false
+    sources: 10
+    search: true
+
+judge:
+  provider: anthropic
+  model: claude-sonnet-5
+  max_tokens: 2048
+  effort: low
+
+# List prices per million tokens, for the cost line of answer runs (the proxy bills by its own plan).
+prices:
+  claude-sonnet-5: {input: 2.0, output: 10.0, cache_write: 2.5, cache_read: 0.2}
+
+# Cross-encoders for configs/retrieval.yaml `reranker`. Revisions pinned: the runs
+# must be reproducible. max_length covers the longest chunk (1388 tokens for bge, 1767 + the
+# instruction template for Qwen): nothing is cut, and a short chunk costs only its own length.
+rerankers:
+  bge-reranker-v2-m3:
+    name: "BAAI/bge-reranker-v2-m3"
+    revision: "953dc6f6f85a1b2dbfca4c34a2796e7dde08d41e"
+    device: "cuda"
+    dtype: "float16"
+    batch_size: 4
+    max_length: 1536
+  qwen3-reranker-0.6b:
+    name: "Qwen/Qwen3-Reranker-0.6B"
+    revision: "e61197ed45024b0ed8a2d74b80b4d909f1255473"
+    device: "cuda"
+    dtype: "float16"
+    batch_size: 2
+    max_length: 2048
+    prompt: null   # the model's own: "Given a web search query, retrieve relevant passages that answer the query"

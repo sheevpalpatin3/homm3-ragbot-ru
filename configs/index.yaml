@@ -1,0 +1,6 @@
+# 127.0.0.1, not localhost: on Windows the name is tried as ::1 first, where Docker does not listen, and every
+# request waited ~2 s for that to fail (a count took 2.05 s by name and 0.005 s by address)
+qdrant_url: "http://127.0.0.1:6333"
+# Which chunks get indexed is the chunking variant: `active` in configs/chunking.yaml,
+# or V=<variant> on the make command line. Each variant has its own collection.
+upsert_batch_size: 64

@@ -1,0 +1,44 @@
+# What make ask answers from and make eval measures (src/h3rag/pipeline.py).
+top_k: 5
+
+mode: hybrid           # dense | sparse (BM25) | hybrid (dense + BM25, RRF)
+analyzer: snowball     # BM25 terms: snowball | morph | spacy (src/h3rag/retrieve/lexical.py)
+candidates: 100        # how many chunks every retriever brings to the fusion
+rrf_k: 60              # reciprocal rank fusion: score = Σ 1 / (rrf_k + rank)
+sparse_langs: [ru]     # hybrid: BM25 joins only for queries in these languages (the corpus is mostly Russian)
+bm25: {k1: 1.2, b: 0.75}
+# hybrid: one more list per entity the question names (its card, its links), spaCy EntityRuler on the registry
+entity_lists: true
+entity_k: 5
+entity_weight: 1.0     # 0.5 (a list only helps a chunk in) lost recall on dev and did not win MRR back
+entity_types: [creature, hero, artifact, spell, skill, map_object, town, building]
+entity_common_share: 0.02   # a one-word alias found in more documents than this is a common word, not a name
+entities_file: "data/normalized/entities.jsonl"
+# the question as players type it; make eval QOFF=slang,fuzzy switches parts off
+query:
+  slang: configs/slang.yaml     # reviewed player names of entities and game words (scripts/apply_review.py)
+  fuzzy:                        # an unknown word this close to a case form of a word of a name is that word
+    limits: [[5, 1], [9, 2]]    # [word length, edits]: 1 edit from 5 letters, 2 from 9
+  ellipsis: true                # "красный или зелёный дракон": both dragons
+  tiers: true                   # "апнутая медуза" -> Медуза-королева, "т5 инферно" -> its level 5 (creature cards)
+  rewrite: all                  # added | all: when slang, a typo, an ellipsis or an upgrade named something, write the
+                                # canonical names of every entity found ("all" chosen on dev)
+# a cross-encoder over the head of the ranking: none | a key of `rerankers` in configs/models.yaml
+reranker: bge-reranker-v2-m3
+rerank_depth: 20       # how many candidates it reads (~20 ms each on the RTX 2060 Super); the rest stay behind
+rerank_weight: 1.0     # the retriever's vote in an RRF with the reranker's order (rrf_k); 0 = the reranker alone
+dedup:                 # in the first top_k, a source this much inside one already taken (the share of its
+  threshold: 0.5       # word 5-grams) gives its place to the next candidate; null: off (src/h3rag/retrieve/dedup.py)
+# versions: a question about one version gets no chunks of another
+versions:
+  detect: true         # no version given: the one the question names (patterns below)
+  filter: true         # keep the chunks whose `versions` include it (Qdrant MatchAny)
+  boost: 0.05          # a chunk specific to it: reciprocal rank x (1 + boost), before the reranker (~3 places up)
+  field: versions
+  cut: true            # a source loses the other version's text before the model (h3rag.generate.versions)
+  patterns:            # case-insensitive regular expressions per version
+    # as players say it: "в соде", "в оригинале", RoE (FizMiG notes RoE rules inside the SoD text)
+    SoD: ['\bSoD\b', 'Shadow of Death', 'Дыхани[еяю] [Сс]мерти', '\bсод[еу]?\b', '\bшадоу\b',
+          '\bв оригинал[еа]\b', 'оригинальн\w+ (?:игр|верси|геро)', '\bRoE\b', 'Возрождени\w+ Эрафии',
+          '\bванил+\w*']
+    HotA: ['\bHotA\b', 'Horn of the Abyss', '\bХот[аеуыо]\b', 'Рог[аеу]? [Бб]ездны', '\bхотк\w*']

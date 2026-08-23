@@ -1,0 +1,752 @@
+# Player slang kept by a player's review (scripts/apply_review.py)
+entities:
+- alias: Вида
+  names:
+  - Видомина
+- alias: Ксер
+  names:
+  - Ксерон
+- alias: Улан
+  names:
+  - Уланд
+- alias: аа
+  names:
+  - Альянс ангелов
+- alias: ад
+  names:
+  - Инферно
+- alias: адмиралка
+  names:
+  - Шляпа адмирала
+- alias: алебы
+  names:
+  - Алебардщик
+- alias: анимейт
+  names:
+  - Поднять мертвецов
+- alias: антиорб
+  names:
+  - Сфера запрещения
+- alias: апнутый змей
+  names:
+  - Аспид
+- alias: апнутый султан
+  names:
+  - Ифрит-султан
+- alias: апнутый чудик
+  names:
+  - Древнее чудище
+- alias: аптечка
+  names:
+  - Палатка первой помощи
+- alias: арбы
+  names:
+  - Искусный арбалетчик
+- alias: армаг
+  names:
+  - Армагеддон
+- alias: армор
+  names:
+  - Доспехи
+- alias: арта
+  names:
+  - Артиллерия
+- alias: арх
+  names:
+  - Архангел
+- alias: аспы
+  names:
+  - Аспид
+- alias: атака
+  names:
+  - Нападение
+- alias: бабочки
+  names:
+  - Пикси
+- alias: балка
+  names:
+  - Баллиста
+  - Баллистика
+- alias: бех
+  names:
+  - Чудище
+- alias: беха
+  names:
+  - Чудище
+- alias: бешка
+  names:
+  - Бешенство
+- alias: блайнд
+  names:
+  - Ослепление
+- alias: броня
+  names:
+  - Доспехи
+- alias: булка
+  names:
+  - Кронверк
+- alias: вампы
+  names:
+  - Вампир
+  - Вампир-лорд
+- alias: ведьмы
+  names:
+  - Жрица Моря
+- alias: вейты
+  names:
+  - Дух
+- alias: вивы
+  names:
+  - Виверна
+  - Виверна-монарх
+- alias: вода
+  names:
+  - Книга магии воды
+  - Магия воды
+- alias: воздух
+  names:
+  - Книга магии воздуха
+  - Магия воздуха
+- alias: врайты
+  names:
+  - Привидение
+- alias: галя
+  names:
+  - Галтран
+- alias: гарги
+  names:
+  - Каменная горгулья
+- alias: гарпы
+  names:
+  - Гарпия
+  - Гарпия-ведьма
+- alias: гелу
+  names:
+  - Джелу
+- alias: глист
+  names:
+  - Змий
+- alias: горгоны
+  names:
+  - Могучая горгона
+- alias: горгульи
+  names:
+  - Обсидиановая горгулья
+- alias: грамота
+  names:
+  - Грамотность
+- alias: грейд змей
+  names:
+  - Аспид
+- alias: грейд султан
+  names:
+  - Ифрит-султан
+- alias: грейд чудик
+  names:
+  - Древнее чудище
+- alias: гремы
+  names:
+  - Гремлин
+  - Гремлин-мастер
+- alias: гром титана
+  names:
+  - Грохот титана
+- alias: гун
+  names:
+  - Гуннар
+- alias: гусь
+  names:
+  - Золотой Гусь
+- alias: данж
+  names:
+  - Темница
+- alias: дд
+  names:
+  - Дверь измерений
+- alias: дендры
+  names:
+  - Дендроид
+  - Дендроид-солдат
+- alias: джаги
+  names:
+  - Джаггернаут
+- alias: джед
+  names:
+  - Джеддит
+- alias: джины
+  names:
+  - Верховный джинн
+- alias: дипла
+  names:
+  - Дипломатия
+- alias: дипломатка
+  names:
+  - Мантия Дипломата
+- alias: диспел
+  names:
+  - Снятие заклинаний
+- alias: дк
+  names:
+  - Рыцарь ужаса
+- alias: дп
+  names:
+  - Доспехи проклятых
+- alias: древний бех
+  names:
+  - Древнее чудище
+- alias: железки
+  names:
+  - Железный голем
+- alias: завод
+  names:
+  - Фабрика
+- alias: земля
+  names:
+  - Книга магии земли
+  - Магия земли
+- alias: змеи
+  names:
+  - Морской Змей
+- alias: змей
+  names:
+  - Змий
+- alias: импал
+  names:
+  - Взрыв
+- alias: импл
+  names:
+  - Взрыв
+- alias: импла
+  names:
+  - Взрыв
+- alias: инта
+  names:
+  - Интеллект
+- alias: инфа
+  names:
+  - Инферно
+- alias: ифы
+  names:
+  - Ифрит
+  - Ифрит-султан
+- alias: кавы
+  names:
+  - Кавалерист
+- alias: касл
+  names:
+  - Замок
+- alias: кастл
+  names:
+  - Замок
+- alias: кенты
+  names:
+  - Кентавр
+- alias: кз
+  names:
+  - Книга магии земли
+- alias: киря
+  names:
+  - Киррь
+- alias: кобы
+  names:
+  - Кобольд
+  - Кобольд-Старшина
+- alias: ков
+  names:
+  - Причал
+- alias: комар
+  names:
+  - Змий
+- alias: кони
+  names:
+  - Рыцарь ужаса
+  - Пегас
+- alias: контра
+  names:
+  - Контрудар
+- alias: конфа
+  names:
+  - Сопряжение
+- alias: корги
+  names:
+  - Королевский грифон
+- alias: костяны
+  names:
+  - Костяной дракон
+- alias: красный змей
+  names:
+  - Аспид
+- alias: крег
+  names:
+  - Крэг Хэк
+- alias: крусы
+  names:
+  - Крестоносец
+- alias: крылья
+  names:
+  - Крылья ангела
+- alias: крэг
+  names:
+  - Крэг Хэк
+- alias: курс
+  names:
+  - Проклятие
+- alias: курса
+  names:
+  - Проклятие
+- alias: лазурик
+  names:
+  - Лазурный дракон
+- alias: лазурка
+  names:
+  - Лазурный дракон
+- alias: ледяные элемы
+  names:
+  - Элементаль льда
+- alias: леприки
+  names:
+  - Лепрекон
+- alias: лидерка
+  names:
+  - Лидерство
+- alias: личи
+  names:
+  - Могущественный лич
+- alias: лога
+  names:
+  - Логистика
+- alias: лорды
+  names:
+  - Властитель пропасти
+- alias: лошади
+  names:
+  - Пегас
+- alias: магмовые элемы
+  names:
+  - Элементаль магмы
+- alias: мантики
+  names:
+  - Мантикора
+- alias: масло
+  names:
+  - Медлительность
+- alias: медведь
+  names:
+  - Чудище
+  - Древнее чудище
+- alias: медузы
+  names:
+  - Медуза-королева
+- alias: метеор
+  names:
+  - Метеоритный дождь
+- alias: мефа
+  names:
+  - Мефала
+- alias: мечи
+  names:
+  - Нападение
+- alias: мечник
+  names:
+  - Крестоносец
+- alias: миносы
+  names:
+  - Минотавр
+  - Минотавр-король
+- alias: мул
+  names:
+  - Сэр Мюллих
+- alias: мута
+  names:
+  - Мутаре
+- alias: мухи
+  names:
+  - Змий
+  - Ядовитый змий
+- alias: наги
+  names:
+  - Нага-королева
+- alias: некр
+  names:
+  - Некрополис
+- alias: некр кони
+  names:
+  - Рыцарь ужаса
+- alias: некра
+  names:
+  - Некромантия
+- alias: никсы
+  names:
+  - Никс-Воин
+- alias: огонь
+  names:
+  - Книга магии огня
+  - Магия огня
+- alias: окта
+  names:
+  - Октавия
+- alias: орки
+  names:
+  - Орк-вождь
+- alias: оффенс
+  names:
+  - Нападение
+- alias: пдф
+  names:
+  - Могущество отца драконов
+- alias: пеги
+  names:
+  - Пегас
+- alias: пекло
+  names:
+  - Инферно
+- alias: пепеги
+  names:
+  - Пегас
+- alias: пики
+  names:
+  - Копейщик
+- alias: питы
+  names:
+  - Отродье пропасти
+- alias: плащ лича
+  names:
+  - Плащ короля нежити
+- alias: поле
+  names:
+  - Силовое поле
+- alias: портал
+  names:
+  - Городской портал
+- alias: психи
+  names:
+  - Психический элементаль
+- alias: псы
+  names:
+  - Адская гончая
+- alias: рамп
+  names:
+  - Оплот
+- alias: рез
+  names:
+  - Поднять мертвецов
+  - Воскрешение
+- alias: резист
+  names:
+  - Сопротивление
+- alias: резурект
+  names:
+  - Воскрешение
+- alias: рекантер
+  names:
+  - Плащ отречения
+- alias: рес
+  names:
+  - Поднять мертвецов
+  - Воскрешение
+- alias: ресать
+  names:
+  - Поднять мертвецов
+- alias: рог
+  names:
+  - Рог Бездны
+- alias: рогачи
+  names:
+  - Рогатый демон
+- alias: роги
+  names:
+  - Вор
+- alias: ру
+  names:
+  - Рыцарь ужаса
+- alias: рухи
+  names:
+  - Птица рух
+- alias: рыцарь
+  names:
+  - Крестоносец
+- alias: рыцарь смерти
+  names:
+  - Рыцарь ужаса
+- alias: скелы
+  names:
+  - Скелет
+  - Скелет-воин
+- alias: скорпы
+  names:
+  - Скорпикора
+- alias: слоу
+  names:
+  - Медлительность
+- alias: снайперка
+  names:
+  - Лук снайпера
+- alias: снежный замок
+  names:
+  - Башня
+- alias: снек
+  names:
+  - Змий
+- alias: собаки
+  names:
+  - Адская гончая
+  - Морской Волк
+- alias: соля
+  names:
+  - Солмир
+- alias: сорка
+  names:
+  - Волшебство
+- alias: спекула
+  names:
+  - Телескоп
+- alias: стенка
+  names:
+  - Силовое поле
+- alias: стронг
+  names:
+  - Цитадель
+- alias: султан
+  names:
+  - Ифрит
+  - Ифрит-султан
+- alias: т2 змей
+  names:
+  - Аспид
+- alias: т2 чудик
+  names:
+  - Древнее чудище
+- alias: тазик
+  names:
+  - Тазар
+- alias: таун портал
+  names:
+  - Городской портал
+- alias: тауэр
+  names:
+  - Башня
+- alias: титанка
+  names:
+  - Молния титана
+- alias: титы
+  names:
+  - Титан
+- alias: том воды
+  names:
+  - Книга магии воды
+- alias: том воздуха
+  names:
+  - Книга магии воздуха
+- alias: том земли
+  names:
+  - Книга магии земли
+- alias: том огня
+  names:
+  - Книга магии огня
+- alias: тп
+  names:
+  - Городской портал
+- alias: троги
+  names:
+  - Троглодит
+- alias: трохи
+  names:
+  - Троглодит-охотник
+- alias: труба
+  names:
+  - Телескоп
+- alias: уяз
+  names:
+  - Сфера уязвимости
+- alias: фабра
+  names:
+  - Фабрика
+- alias: фаербол
+  names:
+  - Огненный шар
+- alias: файрвол
+  names:
+  - Стена огня
+- alias: фантики
+  names:
+  - Фанатик
+- alias: фейки
+  names:
+  - Сказочный дракон
+- alias: фейри
+  names:
+  - Сказочный дракон
+- alias: фейрики
+  names:
+  - Сказочный дракон
+- alias: фени
+  names:
+  - Феникс
+- alias: фены
+  names:
+  - Феникс
+- alias: флай
+  names:
+  - Полёт
+- alias: флакс
+  names:
+  - Сопряжение
+- alias: форс
+  names:
+  - Силовое поле
+- alias: форт
+  names:
+  - Крепость
+- alias: френзи
+  names:
+  - Бешенство
+- alias: френзя
+  names:
+  - Бешенство
+- alias: хаст
+  names:
+  - Ускорение
+- alias: хейст
+  names:
+  - Ускорение
+- alias: хил
+  names:
+  - Лечение
+- alias: хоббиты
+  names:
+  - Хобгоблин
+- alias: цепа
+  names:
+  - Цепная молния
+- alias: цепная
+  names:
+  - Цепная молния
+- alias: цепуха
+  names:
+  - Цепная молния
+- alias: цербы
+  names:
+  - Цербер
+- alias: чд
+  names:
+  - Чёрный дракон
+- alias: чейн
+  names:
+  - Цепная молния
+- alias: чемпы
+  names:
+  - Чемпион
+- alias: черви
+  names:
+  - Песчаный Червь
+- alias: чр
+  names:
+  - Чёрный рыцарь
+  - Рыцарь ужаса
+- alias: чудик
+  names:
+  - Чудище
+  - Древнее чудище
+- alias: шак
+  names:
+  - Шакти
+- alias: шаклы
+  names:
+  - Оковы войны
+- alias: шарпы
+  names:
+  - Снайпер
+- alias: шланг
+  names:
+  - Змий
+- alias: элемы
+  names:
+  - Элементаль магии
+- alias: ящеры
+  names:
+  - Ящер-воин
+terms:
+- slang: хп
+  means: здоровье
+- slang: атк
+  means: атака
+- slang: деф
+  means: защита
+- slang: дамаг
+  means: урон
+- slang: спид
+  means: скорость
+- slang: спелл
+  means: заклинание
+- slang: юнит
+  means: существо
+- slang: стек
+  means: отряд
+- slang: скилл
+  means: навык
+- slang: вторичка
+  means: вторичный навык
+- slang: первички
+  means: первичные навыки
+- slang: спец
+  means: специализация
+- slang: спецуха
+  means: специализация
+- slang: экспа
+  means: опыт
+- slang: мана
+  means: очки заклинаний (мана)
+- slang: мувы
+  means: запас хода
+- slang: мувпоинты
+  means: запас хода
+- slang: резист
+  means: сопротивление магии
+- slang: магрезист
+  means: сопротивление магии
+- slang: лак
+  means: удача
+- slang: мораль
+  means: боевой дух
+- slang: ответка
+  means: ответный удар
+- slang: стрелы
+  means: стрелок
+- slang: ап
+  means: улучшение существа
+- slang: апгрейд
+  means: улучшение существа
+- slang: жилка
+  means: жилище
+- slang: таун
+  means: город
+- slang: гер
+  means: герой
+- slang: арт
+  means: артефакт
+- slang: комбоарт
+  means: сборный артефакт
+- slang: поле
+  means: поле боя
+- slang: осадка
+  means: осада
+- slang: демедж
+  means: урон
+- slang: спеца
+  means: специализация
+- slang: обратка
+  means: ответный удар
+- slang: грейд
+  means: улучшение существа
+- slang: т2
+  means: улучшение существа
+- slang: тир2
+  means: улучшение существа
+- slang: апнутый
+  means: улучшение существа
+- slang: грейженный
+  means: улучшение существа
+- slang: улучшенный
+  means: улучшение существа
+- slang: нычка
+  means: жилище

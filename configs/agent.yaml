@@ -1,0 +1,41 @@
+# The agent — the model searches the corpus itself before it answers.
+# Its system prompt is configs/prompts.yaml system_prompt with `rules` after it: the plain path's prompt stays as it was.
+# Any change here is a new prompt for the agent's calls (the LLM cache keys on the whole conversation).
+
+# Which questions the agent answers: always | multi_hop (the questions `multi_hop` picks; the rest take the
+# plain path) | refusal (after the plain path's NO_ANSWER) | "off". answer_run --agent overrides it.
+# multi_hop: always and refusal broke an honest refusal (q155 en), multi_hop
+# kept 24 of 24 in both languages and took the agent's gains on the two-hop questions at the plain path's price.
+route: multi_hop
+searches: 3        # the model's searches at most; then it answers without the tool
+per_search: 5      # new sources a search brings at most (the next places of its ranking the model has not read)
+# keep the agent's answer only when it cites one of the first sources; else the plain answer (a similar
+# name the search brings is another entity). answer_run --guard on|off overrides it. Off:
+# on dev it would have turned 5 of 14 right two-hop answers back into refusals and caught no substitution.
+guard: false
+# route multi_hop: a question matching one of these (regular expressions, case aside) goes to the agent.
+# The shapes of the dev questions that name a thing through another one: a hero's
+# specialty, a hero's starting spell or skill, what the Skeleton Transformer makes, the town of a creature.
+multi_hop:
+  - "специализ|speciali[sz]|specialty"
+  - "стартов|starting"
+  - "преобразовател|skeleton transformer"
+  - "в городе, где|town (that|where)"
+
+tool:
+  description: >-
+    Поиск по справочнику FizMiG и документации HotA. Возвращает до пяти источников, которых ещё не было,
+    с номерами после уже показанных, и говорит, какие из найденных уже показаны.
+  query: >-
+    Что найти: имя сущности или правила и что о нём нужно узнать — коротко, по-русски, словами справочника.
+  version: >-
+    Версия игры: SoD, HotA или any (обе). Без неё — версия вопроса.
+
+rules: |
+  7. Поиск. Если в источниках нет того, без чего не ответить, найди это инструментом search. Чаще всего
+     не хватает второго звена: вопрос называет предмет не по имени, а через другой предмет или правило,
+     а источники описывают только один из них. Тогда найди в источниках первое звено и ищи второе по
+     его имени. Найденные источники продолжают нумерацию ([6], [7], …): цитируй их и ссылайся на них так
+     же, как на первые. Не больше трёх поисков; если ответ уже есть в источниках, отвечай без поиска.
+  8. Похожие имена. Поиск может принести сущность с похожим, но другим названием. Она не становится той,
+     о которой спрашивают (правило 1): если сущности из вопроса нет и после поиска, ответ NO_ANSWER.

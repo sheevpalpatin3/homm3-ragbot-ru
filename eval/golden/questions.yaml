@@ -1,0 +1,2704 @@
+# Golden set: questions with labeled evidence.
+# Check after every edit: uv run python scripts/validate_golden.py
+questions:
+- id: q001
+  category: entity
+  question: Как работает способность Месть у Аспидов?
+  question_en: How does the Haspid's Revenge ability work?
+  version: null
+  answer: 'Урон Аспида растёт по мере того, как отряд теряет здоровье относительно начального: при остатке 240 из 300 здоровья урон выше на треть, при 180 — в 1,5 раза, при 1 единице — в 2 раза.'
+  evidence:
+  - doc_id: fizmig:3.2/МЕСТЬ
+    quote: При атаке урон Аспида увеличивается в зависимости от оставшегося у него на момент удара здоровья, относительно изначального.
+  - doc_id: fizmig:3.2/МЕСТЬ
+    quote: Урон Аспида увеличивается на треть, когда у него остаётся 240 здоровья от изначальных 300.
+  - doc_id: hota_doc:ru:cove/units/haspid
+    quote: Месть. При атаке получает процентную прибавку к базовому урону по формуле
+  - doc_id: hota_doc:en:cove/units/haspid
+    quote: Revenge. Has an increase to the Damage parameter before the attack by the following formula
+  entities:
+  - creature:haspid
+- id: q002
+  category: entity
+  question: Как работает Смертельный взгляд Могучих горгон?
+  question_en: How does the Mighty Gorgon's Death Stare work?
+  version: null
+  answer: При ударе каждая Могучая горгона с шансом 10% мгновенно убивает одно существо в целевом отряде, но не больше N/10 (N — число горгон, округление вверх). Действует только на живых.
+  evidence:
+  - doc_id: fizmig:3.2/СМЕРТЕЛЬНЫЙ_ВЗГЛЯД
+    quote: При ударе каждая Могучая горгона мгновенно убивает 1 существо в целевом отряде с шансом 10%, но не более N/10, где N – количество Могучих горгон в отряде.
+  - doc_id: fizmig:3.1/Существа_Крепости
+    quote: Могучая горгона | 5 | 12 | 16 | 11 | 16 | 70 | 6 | 3 | 600 | - | 10% Смертельный взгляд
+  entities:
+  - creature_ability:death-stare
+  - creature:mighty-gorgon
+- id: q003
+  category: entity
+  question: На каких существ не действует Кавалерийский бонус?
+  question_en: Which creatures are immune to the Jousting bonus?
+  version: null
+  answer: На Копейщиков и Алебардщиков. Сам бонус (+5% к урону от базового за каждый пройденный гекс) есть у Кавалеристов и Чемпионов.
+  evidence:
+  - doc_id: fizmig:3.2/КАВАЛЕРИЙСКИЙ_БОНУС
+    quote: Этой способностью обладают Кавалеристы и Чемпионы, и она не действует против Копейщиков и Алебардщиков.
+  - doc_id: fizmig:3.1/Существа_Замка
+    quote: Копейщик | 1 | 1 | 3 | 4 | 5 | 10 | 4 | 14 | 60 | - | Защита от Кавалерийского бонуса
+  entities:
+  - creature_ability:jousting-bonus
+  - creature:pikemen
+  - creature:halberdier
+- id: q004
+  category: entity
+  question: Как работает Меткий выстрел у Морских волков?
+  question_en: How does the Sea Dog's Accurate Shot work?
+  version: null
+  answer: После выстрела каждый Морской волк с шансом 3% (2% при стрельбе со штрафом за расстояние) убивает одно существо в цели; всего не больше N·3/100 или N·2/100 существ (N — число волков, округление вверх).
+  evidence:
+  - doc_id: fizmig:3.2/МЕТКИЙ_ВЫСТРЕЛ
+    quote: При выстреле каждый Морской волк мгновенно убивает 1 существо в целевом отряде с шансом в 3% при стрельбе без штрафов, или 2% при стрельбе со штрафом за расстояние
+  - doc_id: hota_doc:ru:cove/units/sea-dog
+    quote: При выстреле без штрафа за расстояние X = 3, со штрафом X = 2.
+  - doc_id: hota_doc:en:cove/units/sea-dog
+    quote: X = 3 multiplier for shooting without penalty and X = 2 if shooting with penalty.
+  entities:
+  - creature:sea-dog
+- id: q005
+  category: entity
+  question: Каких существ нельзя клонировать заклинанием Клон?
+  question_en: Which creatures cannot be cloned with the Clone spell?
+  version: null
+  answer: Самого Клона, существ, у которых уже есть Клон, существ с защитой от магии 4 уровня или от магии вообще, а также существ под Продвинутой или Экспертной Антимагией. Сфера уязвимости позволяет клонировать существ с защитой от магии 4 уровня.
+  evidence:
+  - doc_id: fizmig:2.2/КЛОН
+    quote: кроме самого Клона, существ уже имеющих Клон, существ с защитой от магии 4 уровня или магии в целом, а также существ с Продвинутой или Экспертной Антимагией
+  - doc_id: fizmig:2.2/КЛОН
+    quote: Сфера уязвимости позволяет клонировать существ с защитой от магии 4 уровня.
+  entities:
+  - spell:clone
+- id: q006
+  category: entity
+  question: Кого атакует существо под действием Берсерка?
+  question_en: Whom does a creature under Berserk attack?
+  version: null
+  answer: Ближайшую к себе цель (по зонам приоритета вокруг существа); если в ближайшей зоне несколько подходящих целей, выбор случаен.
+  evidence:
+  - doc_id: fizmig:2.2/БЕРСЕРК
+    quote: Существо под действием Берсерка старается атаковать ближайшую к нему цель.
+  - doc_id: fizmig:2.2/БЕРСЕРК
+    quote: Если в одной ближайшей зоне находятся несколько пригодных существ для атаки, то выбор осуществляется случайным образом.
+  entities:
+  - spell:berserk
+- id: q007
+  category: entity
+  question: Снижает ли Медлительность прибавку к скорости от Молитвы?
+  question_en: Does Slow also reduce the speed bonus from Prayer?
+  version: null
+  answer: Да. Медлительность снижает не только базовую, но и дополнительную скорость цели, включая бонус Молитвы (+2 или +4).
+  evidence:
+  - doc_id: fizmig:2.2/МЕДЛИТЕЛЬНОСТЬ
+    quote: Медлительность снижает не только базовую, но и дополнительную скорость цели, включая следующие бонусы
+  - doc_id: fizmig:2.2/МЕДЛИТЕЛЬНОСТЬ
+    quote: Молитва (+2 или +4 к скорости)
+  entities:
+  - spell:slow
+  - spell:prayer
+- id: q008
+  category: entity
+  question: Что делает Медаль уязвимости?
+  question_en: What does the Orb of Vulnerability do?
+  version: null
+  answer: 'Это старое название Сферы уязвимости (реликт, 25000): в бою нейтрализует у всех существ большинство способностей, дающих защиту от заклинаний или сопротивление; не влияет на защиту от артефактов и на Ауру сопротивления единорогов.'
+  evidence:
+  - doc_id: fizmig:4.1/Артефакты,_влияющие_на_магию_героя
+    quote: Сфера уязвимости* Медаль уязвимости | 25000 | Разное | Реликт | Нейтрализует большинство способностей всех существ в бою, дающих защиту от заклинаний или сопротивление.
+  - doc_id: fizmig:4.1/СФЕРА_УЯЗВИМОСТИ
+    quote: Сфера уязвимости нейтрализует большинство способностей всех существ в бою, дающих защиту от заклинаний или сопротивление.
+  entities:
+  - artifact:orb-of-vulnerability
+  notes: старое название (алиас) в вопросе
+- id: q009
+  category: entity
+  question: Как стреляет Катапульта, если у героя нет навыка Баллистики?
+  question_en: How does the Catapult shoot if the hero has no Ballistics skill?
+  version: null
+  answer: 'Автоматически: 1 выстрел в начале каждого раунда по случайному элементу фортификации (на деле — сначала стены, затем Врата, затем башни).'
+  evidence:
+  - doc_id: fizmig:1.6/БАЛЛИСТИКА
+    quote: Без навыка Баллистики Катапульта автоматически в начале каждого раунда делает 1 выстрел по случайному элементу фортификации.
+  entities:
+  - skill:ballistics
+  - artifact:catapult
+- id: q010
+  category: entity
+  question: Сколько здоровья Демонов может поднять один Властитель пропасти?
+  question_en: How much Demon health can a single Pit Lord raise?
+  version: null
+  answer: На 50 единиц здоровья (1 Демон — 35 здоровья); поднимать можно только из трупов живых существ.
+  evidence:
+  - doc_id: fizmig:3.2/ПОДНЯТИЕ_ДЕМОНОВ
+    quote: Каждый Властитель пропасти способен поднять Демонов на 50 единиц здоровья.
+  - doc_id: fizmig:3.2/ПОДНЯТИЕ_ДЕМОНОВ
+    quote: Действует только на трупы живых существ.
+  entities:
+  - creature:pit-lord
+  - creature:demon
+- id: q011
+  category: entity
+  question: Какая специализация у героя Тавин?
+  question_en: What is Tavin's specialty?
+  version: null
+  answer: 'Нападение: эффект навыка Нападения растёт на 5% за каждый уровень героя (кампанейский герой Фабрики, класс Наёмник).'
+  evidence:
+  - doc_id: hota_doc:ru:factory/heroes/tavin
+    quote: 'Специализация: Нападение. Увеличивает эффект навыка нападения на 5% за каждый уровень героя.'
+  - doc_id: hota_doc:en:factory/heroes/tavin
+    quote: 'Specialty: Offense. Receives a 5% per level bonus to Offense skill percentage.'
+  - doc_id: fizmig:1.3/Специалисты_по_вторичным_навыкам
+    quote: Нападение | [HotA] Крэг Хэк Гундула Коркес Тавин
+  - doc_id: fizmig:1.2/ФАБРИКА._Наёмники
+    quote: Тавин | Нападение | - | Нападение Разведка | 1560
+  - doc_id: fizmig:1.6/НАПАДЕНИЕ_ПРОТИВ_ДОСПЕХОВ
+    quote: Специализация по Нападению (Крэг Хэк, Гундула, Коркес, Тавин) или Доспехам (Мефала, Нила, Тазар, Дьюри) увеличивает эффективность навыка на 5% за каждый уровень героя.
+  entities:
+  - hero:tavin
+- id: q012
+  category: entity
+  question: Что даёт специализация Андала?
+  question_en: What does Andal's specialty give?
+  version: null
+  answer: +1 кристалл каждый день.
+  evidence:
+  - doc_id: hota_doc:ru:cove/heroes/andal
+    quote: 'Специализация: +1 кристалл. Приносит 1 кристалл ежедневно.'
+  - doc_id: hota_doc:en:cove/heroes/andal
+    quote: crystal production by 1 per day
+  - doc_id: fizmig:1.3/Специалисты_по_ресурсам
+    quote: '[HotA] Андал | +1 кристалл в день'
+  - doc_id: fizmig:1.2/ПРИЧАЛ._Навигаторы
+    quote: Андал | Кристаллы | Медлительность | Мудрость Поиск пути | 1630
+  entities:
+  - hero:andal
+- id: q013
+  category: entity
+  question: Какая специализация у Вехр?
+  question_en: What is Vehr's specialty?
+  version: null
+  answer: +350 золота каждый день.
+  evidence:
+  - doc_id: hota_doc:ru:bulwark/heroes/vehr
+    quote: 'Специализация: +350 золотых. Приносит 350 золотых ежедневно.'
+  - doc_id: hota_doc:en:bulwark/heroes/vehr
+    quote: 'Specialty: +350 gold.'
+  - doc_id: fizmig:1.3/Специалисты_по_ресурсам
+    quote: '[HotA] Вехр | +350 золота в день'
+  - doc_id: fizmig:1.2/КРОНВЕРК._Старейшины
+    quote: Вехр | Золото | Просмотр земли | Мудрость Орлиный глаз | 1500
+  entities:
+  - hero:vehr
+- id: q014
+  category: entity
+  question: Чем необычна специализация Сэра Мюллиха?
+  question_en: What is unusual about Sir Mullich's specialty?
+  version: null
+  answer: 'Она уникальна и не относится ни к одной категории специализаций: +2 к скорости всех существ в армии героя.'
+  evidence:
+  - doc_id: fizmig:1.3/Прочие_специалисты
+    quote: Единственным героем, специализация которого является уникальной и её нельзя отнести к какой-либо предыдущей категории, является Сэр Мюллих.
+  - doc_id: fizmig:1.3/Прочие_специалисты
+    quote: Специализация увеличивает скорость всех существ в армии героя на 2
+  entities:
+  - hero:sir-mullich
+- id: q015
+  category: entity
+  question: Что делает объект Проводник на карте приключений?
+  question_en: What does the Trailblazer map object do?
+  version: null
+  answer: Снимает штраф за движение по пустошам и снижает цену передвижения по ним до 75% до конца недели.
+  evidence:
+  - doc_id: hota_doc:ru:objects-on-the-map/trailblazer
+    quote: Устраняет штраф за движение по пустошам и уменьшает цену передвижения по ним до 75% до конца недели.
+  - doc_id: hota_doc:en:objects-on-the-map/trailblazer
+    quote: Removes wasteland movement penalty and reduces the cost of moving on wastelands down to 75% until the end of the week.
+  - doc_id: fizmig:5.5/ТРАТА_ОЧКОВ_ХОДА
+    quote: Посещение Проводника снижает затраты хода при движении по Пустошам до конца недели на 50%, т.е. убирает 25% штраф и даёт 25% бонус, как Земляная дорога.
+  entities:
+  - map_object:trailblazer
+- id: q016
+  category: entity
+  question: Что можно получить в Алтаре маны?
+  question_en: What does the Altar of Mana give?
+  version: null
+  answer: 'Ману за принесённых в жертву существ: (AI Value)/80 маны за каждое существо, вплоть до четырёхкратного стандартного максимума.'
+  evidence:
+  - doc_id: hota_doc:ru:objects-on-the-map/sea-objects/altar-of-mana
+    quote: Герои могут приносить в жертву существ для получения маны вплоть до четырёхкратного стандартного максимума. Каждое пожертвованное существо даёт (AI Value)/80 маны.
+  - doc_id: hota_doc:en:objects-on-the-map/sea-objects/altar-of-mana
+    quote: Heroes may sacrifice creatures for spell points, up to 4x the normal cap.
+  - doc_id: fizmig:5.1/ПОЛУЧЕНИЕ_БОЕВОГО_ДУХА,_УДАЧИ,_МАНЫ_И_ОЧКОВ_ХОДА
+    quote: На Алтаре маны можно отдать всех существ из армии героя, кроме последнего, в обмен на ману, вплоть до 400% максимального запаса (с учётом Интеллекта)
+  - doc_id: fizmig:5.1/Сводная_таблица_объектов
+    quote: '| [HotA] Алтарь маны | 100 | 20 | 1 в зоне | | Обмен существ на ману |'
+  entities:
+  - map_object:altar-of-mana
+- id: q017
+  category: entity
+  question: Что может дать Потерянный груз?
+  question_en: What can Jetsam give a hero?
+  version: null
+  answer: 'С шансом 25% ничего; с шансом 75% один раз: 5 руды, 5 руды и 200 золота или 10 руды и 500 золота (равновероятно).'
+  evidence:
+  - doc_id: hota_doc:ru:objects-on-the-map/sea-objects/jetsam
+    quote: В 25% случаев не даёт ничего. В 75% случаев один раз даёт 5 руды, 5 руды и 200 золота или 10 руды и 500 золота (равновероятно).
+  - doc_id: hota_doc:en:objects-on-the-map/sea-objects/jetsam
+    quote: 25% chance of getting nothing. 75% chance of getting 5 Ore, 5 Ore and 200 Gold, or 10 Ore and 500 Gold once (equiprobably).
+  - doc_id: fizmig:5.1/ПОЛУЧЕНИЕ_РЕСУРСОВ
+    quote: '| 25% | 5 руды | | 25% | 200 золота + 5 руды | | 25% | 500 золота + 10 руды |'
+  entities:
+  - map_object:jetsam
+- id: q018
+  category: entity
+  question: Из каких артефактов собирается Золотой гусь?
+  question_en: Which artifacts combine into the Golden Goose?
+  version: null
+  answer: Из Бездонного кошеля золота, Бездонной сумки золота и Бездонного мешка золота.
+  evidence:
+  - doc_id: hota_doc:ru:new-artifacts/golden-goose
+    quote: 'Компоненты: Бездонный Кошель Золота, Бездонная Сумка Золота, Бездонный Мешок Золота.'
+  - doc_id: hota_doc:en:new-artifacts/golden-goose
+    quote: 'Componentry: Endless Purse of Gold, Endless Bag of Gold, Endless Sack of Gold.'
+  entities:
+  - artifact:golden-goose
+- id: q019
+  category: entity
+  question: Что даёт Корона Пяти Морей?
+  question_en: What does the Crown of the Five Seas give?
+  version: null
+  answer: +6 к Знаниям героя (великий артефакт для головы, цена 7000).
+  evidence:
+  - doc_id: hota_doc:ru:new-artifacts/crown-of-the-five-seas
+    quote: Увеличивает знания героя на 6.
+  - doc_id: hota_doc:en:new-artifacts/crown-of-the-five-seas
+    quote: Increases your Knowledge skill by 6.
+  - doc_id: fizmig:4.1
+    quote: '[HotA] Корона пяти морей | 7000 | Голова | Великий | +6 к знаниям героя'
+  entities:
+  - artifact:crown-of-the-five-seas
+- id: q020
+  category: entity
+  question: Что делает артефакт Ring of Oblivion?
+  question_en: What does the Ring of Oblivion do?
+  version: null
+  answer: 'Это Кольцо Забвения: делает все потери в бою безвозвратными — погибшие отряды исчезают, запрещены Воскрешение, Поднятие мертвецов и Жертва.'
+  evidence:
+  - doc_id: hota_doc:ru:new-artifacts/ring-of-oblivion
+    quote: 'Делает все потери в бою безвозвратными: отряды полностью исчезают после гибели; запрещено колдовство заклинаний Воскрешение, Поднять Мертвецов и Жертва'
+  - doc_id: hota_doc:en:new-artifacts/ring-of-oblivion
+    quote: When worn, makes all losses in the battle irrevocable
+  - doc_id: fizmig:4.1/Артефакты,_влияющие_на_магию_героя
+    quote: '[HotA] Кольцо забвения | 7500 | Кольцо | Великий | Запрещает всем героям и существам использовать Воскрешение, Поднять мертвецов и Жертву.'
+  - doc_id: fizmig:2.2/ВОСКРЕШЕНИЕ
+    quote: Кольцо забвения у любого героя запрещает использовать заклинания и способности воскрешения
+  entities:
+  - artifact:ring-of-oblivion
+  notes: английское название в русском вопросе
+- id: q021
+  category: entity
+  question: Что делает артефакт Хранитель снов?
+  question_en: What does the Sleepkeeper artifact do?
+  version: null
+  answer: Даёт существам героя иммунитет к магии разума; эффект снимается Сферой уязвимости.
+  evidence:
+  - doc_id: hota_doc:ru:new-artifacts/not-for-random-maps/sleepkeeper
+    quote: Добавляет существам героя иммунитет к магии разума. Эффект может быть устранён Сферой Уязвимости.
+  - doc_id: hota_doc:en:new-artifacts/not-for-random-maps/sleepkeeper
+    quote: Gives hero units mind spell immunity. The effect can be negated with the Orb of Vulnerability.
+  - doc_id: fizmig:4.1/Артефакты,_влияющие_на_магию_героя
+    quote: '[HotA] Хранитель снов | 10000 | Разное | Реликт | Даёт существам защиту от Магии разума. Нейтрализуется Сферой уязвимости у любого из героев'
+  - doc_id: fizmig:2.1/Механика_действия_заклинаний
+    quote: Хранитель снов защищает всех существ владельца от Магии разума.
+  entities:
+  - artifact:sleepkeeper
+- id: q022
+  category: entity
+  question: Что делает Кукла шамана?
+  question_en: What does the Shaman's Puppet do?
+  version: null
+  answer: Уменьшает удачу отрядов противника на 2 (малый артефакт, цена 4000).
+  evidence:
+  - doc_id: hota_doc:ru:new-artifacts/shamans-puppet
+    quote: Уменьшает удачу отрядов противника на 2.
+  - doc_id: hota_doc:en:new-artifacts/shamans-puppet
+    quote: Decreases enemy’s Luck by 2.
+  - doc_id: fizmig:4.1/Артефакты,_влияющие_на_удачу_и_боевой_дух_героя
+    quote: '[HotA] Кукла шамана | 4000 | Разное | Малый | -2 к удаче вражеских существ в бою'
+  - doc_id: fizmig:1.4/УДАЧА
+    quote: '| [HotA] Кукла шамана | -2 к удаче всех вражеских существ |'
+  entities:
+  - artifact:shaman-s-puppet
+- id: q023
+  category: entity
+  question: Как Олгой-хорхой получает дополнительные удары?
+  question_en: How does the Olgoi-Khorkhoi get extra strikes?
+  version: null
+  answer: 'Пожирает все трупы на гексе, куда перемещается (в том числе перед атакой): за каждый труп — дополнительный удар при следующей атаке; удары копятся до конца боя.'
+  evidence:
+  - doc_id: fizmig:3.1/Существа_Фабрики
+    quote: Пожирает трупы – при перемещении (в т.ч. перед атакой), на гекс с трупом любого существа, уничтожает все трупы с этого гекса
+  - doc_id: fizmig:3.1/Существа_Фабрики
+    quote: получает дополнительный удар при следующей атаке за каждый труп. Дополнительные удары могут накапливаться до конца боя.
+  - doc_id: hota_doc:ru:factory/units/olgoi-khorkhoi
+    quote: Пожирает трупы и получает дополнительные атаки.
+  - doc_id: hota_doc:en:factory/units/olgoi-khorkhoi
+    quote: Devours corpses for additional strikes.
+  entities:
+  - creature:olgoi-khorkhoi
+- id: q024
+  category: entity
+  question: Как работает Тепловой луч Дредноута?
+  question_en: How does the Dreadnought's Heat Stroke work?
+  version: null
+  answer: Вместо хода Дредноут (и Джаггернаут) безответно бьёт с места по площади на 2 ряда гексов в направлении атаки; урон считается как при обычной атаке отдельно для каждой цели и задевает своих.
+  evidence:
+  - doc_id: fizmig:7.6/Тепловой_луч
+    quote: Тепловой луч наносит урон по площади в радиусе 2 рядов гексов в направлении атаки (см.ниже). Побочной целью могут стать и дружественные существа.
+  - doc_id: fizmig:3.1/Существа_Фабрики
+    quote: Тепловой луч (1) – вместо своего хода существо может безответно атаковать Тепловым лучом с места.
+  - doc_id: hota_doc:ru:factory/units/dreadnought
+    quote: Вместо обычной атаки может нанести площадный удар тепловым лучом по стоящим рядом существам (без движения).
+  - doc_id: hota_doc:en:factory/units/dreadnought
+    quote: Can perform Heat Stroke area attack to nearby creatures instead of moving.
+  entities:
+  - creature:dreadnought
+- id: q025
+  category: entity
+  question: Что даёт Коатлю медитация?
+  question_en: What does the Couatl's meditation give it?
+  version: null
+  answer: 'Раз за бой вместо хода Коатль становится неуязвим до своего следующего хода: не получает урона, не может быть целью атаки и враждебных заклинаний. Багровый коатль делает это без траты хода.'
+  evidence:
+  - doc_id: hota_doc:ru:factory/units/couatl
+    quote: 'Один раз за бой вместо хода может начать «медитацию»: в этом состоянии Коатль не получает урона, не может быть выбран целью атаки, а также получает иммунитет к враждебным заклинаниям.'
+  - doc_id: hota_doc:en:factory/units/couatl
+    quote: Skips a turn to get temporary invulnerability.
+  - doc_id: fizmig:3.1/Существа_Фабрики
+    quote: Неуязвимость (1) – активируемая 1 раз за бой вместо хода (Коатль) или без траты хода (Багровый коатль) способность (без возможности отмены).
+  entities:
+  - creature:couatl
+- id: q026
+  category: entity
+  question: Что делает аура Архара?
+  question_en: What does the Argali's aura do?
+  version: null
+  answer: 'Аура волшебства: вражеские существа на соседних с Архаром гексах получают на 20% больше урона от заклинаний.'
+  evidence:
+  - doc_id: fizmig:3.1/Существа_Кронверка
+    quote: Аура волшебства – все вражеские существа на соседних гексах от Архара получают эффект ауры, которая повышает получаемый от заклинаний урон на 20%.
+  - doc_id: hota_doc:ru:bulwark/units/argali
+    quote: Стоящие рядом враги получают +20% урона от заклинаний.
+  - doc_id: hota_doc:en:bulwark/units/argali
+    quote: Adjacent enemies receive +20% spell damage.
+  entities:
+  - creature:argali
+- id: q027
+  category: entity
+  question: Что даёт Йети-рунотворцу владение рунами?
+  question_en: What does the Yeti Runemaster's rune ability give?
+  version: null
+  answer: Он накапливает до 9 уровней рун даже без вторичного навыка Руны у героя и получает бонусы как от экспертных Рун; если навык у героя есть, бонусы складываются.
+  evidence:
+  - doc_id: fizmig:3.1/Существа_Кронверка
+    quote: Владеет рунами – Йети-рунотворец может накапливать до 9 уровней рун, даже если герой не имеет вторичного навыка Руны.
+  - doc_id: hota_doc:ru:bulwark/units/yeti-runemaster
+    quote: Йети-Рунотворец накапливает до 9 уровней рун и получает бонусы, соответствующие экспертному вторичному навыку рун.
+  - doc_id: hota_doc:en:bulwark/units/yeti-runemaster
+    quote: Yeti Runemasters accumulates up to 9 rune levels and receives bonuses same as for Expert Runes.
+  entities:
+  - creature:yeti-runemaster
+- id: q028
+  category: entity
+  question: Какие заклинания накладывает Заклинательница после выстрела?
+  question_en: Which spells does the Sorceress cast after shooting?
+  version: null
+  answer: Слабость; если Слабость на цели уже есть — Разрушающий луч (продвинутая ступень).
+  evidence:
+  - doc_id: fizmig:3.1/Существа_Причала
+    quote: при выстреле Жрица морей или Заклинательница накладывает на цель Слабость. Если на цель уже наложена Слабость, то накладывается Разрушающий луч.
+  - doc_id: hota_doc:ru:cove/units/sorceress
+    quote: После выстрела колдует на атакованный отряд Слабость на 3 раунда или, если Слабость уже наложена, Разрушающий Луч.
+  - doc_id: hota_doc:en:cove/units/sorceress
+    quote: Casts Weakness for 3 rounds on an attacked stack. If Weakness is already applied, casts Disrupting Ray
+  entities:
+  - creature:sorceress
+- id: q029
+  category: entity
+  question: Что делает Смертельный удар у Рыцаря смерти?
+  question_en: What does the Dread Knight's Death Blow do?
+  version: null
+  answer: «Рыцарь смерти» — старое название Рыцаря ужаса. С шансом 20% удар наносит дополнительный урон, равный базовому; может сработать вместе с Проклятием.
+  evidence:
+  - doc_id: fizmig:3.1/Существа_Некрополиса
+    quote: 20% Смертельный удар – при ударе Рыцарь ужаса может нанести цели дополнительный урон, равный базовому.
+  - doc_id: fizmig:3.1/Существа_Некрополиса
+    quote: Рыцарь ужаса (Рыцарь смерти) | 6 | 15 | 30 | 18 | 18 | 120 | 9 | 2 | 1500
+  entities:
+  - creature:dread-knight
+  notes: старое название (алиас) в вопросе
+- id: q030
+  category: entity
+  question: Что даёт Склад драгоценных камней?
+  question_en: What does the Warehouse of Gems give?
+  version: null
+  answer: 6 драгоценных камней при посещении раз в неделю.
+  evidence:
+  - doc_id: hota_doc:ru:objects-on-the-map/warehouses/warehouse-of-gems
+    quote: Приносит 6 драгоценных камней при посещении раз в неделю.
+  - doc_id: hota_doc:en:objects-on-the-map/warehouses/warehouse-of-gems
+    quote: Brings 6 gems when visited once a week.
+  entities:
+  - map_object:warehouse-of-gems
+- id: q031
+  category: entity
+  question: Что делает Водопой?
+  question_en: What does the Watering Place do?
+  version: null
+  answer: Герой тратит все текущие очки передвижения и получает +1000 очков передвижения на следующий день.
+  evidence:
+  - doc_id: hota_doc:ru:objects-on-the-map/watering-place
+    quote: Позволяет герою потратить все текущие очки передвижения и получить +1000 к очкам передвижения на следующий день.
+  - doc_id: hota_doc:en:objects-on-the-map/watering-place
+    quote: Allows hero to lose all current movement and get +1000 Movement next day.
+  - doc_id: fizmig:5.1/ПОЛУЧЕНИЕ_БОЕВОГО_ДУХА,_УДАЧИ,_МАНЫ_И_ОЧКОВ_ХОДА
+    quote: +1000 очков хода к максимальному запасу героя на следующий день. Отнимает все оставшиеся очки хода.
+  - doc_id: fizmig:5.1/Сводная_таблица_объектов
+    quote: '| [HotA] Водопой | 500 | 50 | 1 в зоне | | +1000 очков хода на следующий день. Отнимает все оставшиеся очки хода |'
+  - doc_id: fizmig:5.5/ЗАПАС_ХОДА
+    quote: '| [HotA] Водопой | +1000 по суше | Бонус добавляется в начале следующего дня, повышая запас хода героя.'
+  entities:
+  - map_object:watering-place
+- id: q032
+  category: entity
+  question: Что делает Громоотвод — строение Грааля Фабрики?
+  question_en: What does the Lightning Rod, the Factory's Grail building, do?
+  version: null
+  answer: +5000 золота в день и прирост ×1,5, а в первом раунде каждого боя молния бьёт все вражеские отряды на 7 × (4 + число зданий в городе) урона.
+  evidence:
+  - doc_id: hota_doc:ru:factory/structures/lightning-rod
+    quote: поражает всех врагов вашего героя молнией в первый раунд каждого боя
+  - doc_id: hota_doc:ru:factory/structures/lightning-rod
+    quote: наносит урон (7 x (4 + число зданий в городе)) каждому отряду противника
+  - doc_id: hota_doc:en:factory/structures/lightning-rod
+    quote: Strikes all enemies of your hero with the lightning at the first round of every battle.
+  - doc_id: fizmig:6.1/ФАБРИКА
+    quote: Громоотвод | +5000 золота в день. +50% к итоговому приросту всех существ города. В каждом бою игрока колдует молнию на всех вражеских существ
+  - doc_id: fizmig:4.4/КАК_ПОСТРОИТЬ_ХРАМ_ГРААЛЯ
+    quote: Громоотвод наносит 7*(4+N) урона (анимация Цепной молнии) всем существам и боевым машинам в армии противника
+  entities:
+  - town:factory
+- id: q033
+  category: entity
+  question: Что делают Кандалы войны?
+  question_en: What do the Shackles of War do?
+  version: null
+  answer: 'Это Оковы войны (великий артефакт, 5000): запрещают всем героям откупаться и сбегать с поля боя. В HotA от нейтральных существ сбежать можно, в SoD — нельзя.'
+  evidence:
+  - doc_id: fizmig:4.1/Прочие_артефакты
+    quote: Оковы войны | 5000 | Разное | Великий | Запрещает всем героям откупаться или сбегать с поля боя.
+  entities:
+  - artifact:shackles-of-war
+  notes: старое название (алиас) в вопросе
+- id: q034
+  category: entity
+  question: Что делает Сфера постоянства?
+  question_en: What does the Sphere of Permanence do?
+  version: null
+  answer: 'Это Шар постоянства (великий, 7500): никто не может применять Снятие заклинаний к отрядам героя-владельца, включая способность змиев.'
+  evidence:
+  - doc_id: fizmig:4.1/Артефакты,_влияющие_на_магию_героя
+    quote: Шар постоянства | 7500 | Разное | Великий | Запрещает всем героям и существам использовать Снятие заклинаний на отряды героя-владельца, включая способность змиев
+  entities:
+  - artifact:sphere-of-permanence
+  notes: старое название (алиас) в вопросе
+- id: q035
+  category: entity
+  question: Что даёт Фиал драконьей крови?
+  question_en: What does the Vial of Dragon Blood give?
+  version: null
+  answer: 'Это Пузырёк с кровью дракона (реликт, 20000): +5 к атаке и защите всех драконов в армии героя.'
+  evidence:
+  - doc_id: fizmig:4.1/Прочие_артефакты
+    quote: Пузырёк с кровью дракона | 20000 | Разное | Реликт | +5 к атаке и защите всех драконов в армии героя, включая нейтральных
+  entities:
+  - artifact:vial-of-dragon-blood
+  notes: старое название (алиас) в вопросе
+- id: q036
+  category: entity
+  question: Что дают Унты?
+  question_en: What do the Boots of Polarity give?
+  version: null
+  answer: 'Это Сапоги противодействия (реликт, 6000): существа получают 15% сопротивления, или навык Сопротивления героя усиливается на 15%.'
+  evidence:
+  - doc_id: fizmig:4.1/Артефакты,_влияющие_на_вторичные_навыки_героя
+    quote: Сапоги противодействия | 6000 | Ноги | Реликт | Даёт существам 15% Сопротивление или +15% к навыку Сопротивления героя (если есть).
+  entities:
+  - artifact:boots-of-polarity
+  notes: старое название (алиас) в вопросе
+- id: q037
+  category: entity
+  question: Что делает заклинание Спешка?
+  question_en: What does the Haste spell do?
+  version: null
+  answer: 'Это Ускорение (1 уровень, 6 маны): +3 к скорости цели, на Продвинутом +5, на Экспертном +5 всем своим существам; снимает Медлительность.'
+  evidence:
+  - doc_id: fizmig:2.1/Магия_воздуха
+    quote: 'Ускорение | 1 | Б | 6 | СМ | Выбор цели: дружественное существо. Скорость +3. Снимает Медлительность с цели'
+  entities:
+  - spell:haste
+  notes: старое название (алиас) в вопросе
+- id: q038
+  category: entity
+  question: Что умеет Лепрекон?
+  question_en: What can the Leprechaun do?
+  version: null
+  answer: Удваивает шанс срабатывания удачи у союзников и 3 раза за бой колдует продвинутую Удачу на союзный отряд на 6 раундов.
+  evidence:
+  - doc_id: hota_doc:ru:new-neutral-creatures/leprechaun
+    quote: Удваивает шанс срабатывания удачи союзников.
+  - doc_id: hota_doc:ru:new-neutral-creatures/leprechaun
+    quote: 3 раза за бой может колдовать заклинание Удача продвинутой ступени на дружественное существо на 6 раундов.
+  - doc_id: hota_doc:en:new-neutral-creatures/leprechaun
+    quote: Doubles friendly unit Luck chance.
+  - doc_id: fizmig:3.1/Нейтральные_существа
+    quote: '[HotA] Лепрекон | 2 | 3 | 5 | 8 | 5 | 15 | 5 | 9 | 100 | - | Удваивает удачу, Удача (3)'
+  - doc_id: fizmig:1.4/УДАЧА
+    quote: Наличие Лепреконов в армии повышает вероятность выпадения положительной удачи при атаке в 2 раза
+  entities:
+  - creature:leprechaun
+- id: q039
+  category: entity
+  question: Как Фангарм гипнотизирует врагов?
+  question_en: How does the Fangarm hypnotize enemies?
+  version: null
+  answer: После удара накладывает продвинутый Гипноз на 3 раунда; сила магии равна числу Фангармов, поэтому подчиняются отряды с общим здоровьем не больше 20 + 25 × (число Фангармов).
+  evidence:
+  - doc_id: hota_doc:ru:new-neutral-creatures/fangarm
+    quote: После удара накладывает на атакованный отряд заклинание Гипноз продвинутой ступени на 3 раунда.
+  - doc_id: hota_doc:en:new-neutral-creatures/fangarm
+    quote: Casts Advanced Hypnotize for 3 rounds on an attacked stack.
+  - doc_id: fizmig:3.1/Нейтральные_существа
+    quote: Гипноз – при ударе Фангарм гипнотизирует цель, если достаточно силы для Гипноза. Эффект аналогичен Продвинутому Гипнозу 3 уровня и действует 3 раунда
+  entities:
+  - creature:fangarm
+- id: q040
+  category: entity
+  question: Что делают Городские врата?
+  question_en: What does the Town Gate object do?
+  version: null
+  answer: Телепортируют героя в любой дружественный город без дополнительных затрат очков передвижения.
+  evidence:
+  - doc_id: hota_doc:ru:objects-on-the-map/town-gate
+    quote: Позволяют герою телепортироваться в любой дружественный город. Не требуют дополнительных затрат очков передвижения.
+  - doc_id: hota_doc:en:objects-on-the-map/town-gate
+    quote: Allows visiting hero to teleport to any allied town.
+  - doc_id: fizmig:5.1/Сводная_таблица_объектов
+    quote: '| [HotA] Городские врата | 10000 | 20 | 1 в зоне | кроме | Перемещает героя в любой дружественный город |'
+  - doc_id: fizmig:5.5/Городской_портал_и_Дверь_измерений
+    quote: На перемещение в город при помощи Врат замка Инферно или Городских врат на карте, очки хода не тратятся.
+  entities:
+  - map_object:town-gate
+- id: q041
+  category: entity
+  question: Что известно о существе Banshee?
+  question_en: What is known about the Banshee creature?
+  version: null
+  answer: Это существо планировалось при разработке игры и было на одном из предрелизных экранов, но в игру не вошло; сведений о его свойствах не сохранилось.
+  evidence:
+  - doc_id: fizmig:10.12
+    quote: Планировалось существо под названием Banshee. Это один из секретов со времен разработки игры. Никаких сведений или свойств о нём не сохранилось.
+  entities: []
+  notes: редкое имя, одно упоминание в корпусе; характеристик нет — ответ «неизвестны»
+- id: q042
+  category: entity
+  question: Какие дополнения входят в переиздание HD-Edition от Ubisoft?
+  question_en: Which expansions does Ubisoft's HD Edition re-release include?
+  version: null
+  answer: Только Возрождение Эрафии, без Клинка Армагеддона и Дыхания смерти.
+  evidence:
+  - doc_id: fizmig:10.11
+    quote: не так давно вышло официальное переиздание HD-Edition от Ubisoft, содержащее в себе только аддон Возрождение Эрафии.
+  entities: []
+  notes: не путать с HD-модом, который описан во многих разделах
+- id: q043
+  category: numeric
+  question: Сколько здоровья у Архангела?
+  question_en: How much health does an Archangel have?
+  version: null
+  answer: '250.'
+  evidence:
+  - doc_id: fizmig:3.1/Существа_Замка
+    quote: Архангел | 7 | 50 | 50 | 30 | 30 | 250 | 18 | 1 | 5000 | 3 самоцвета
+  - doc_id: fizmig:7.2/ЗАМОК
+    quote: 'Атака: 20 30 Защита: 20 30 Здоровье: 200 250 Скорость: 12 18'
+  - doc_id: fizmig:10.11
+    quote: '| Архангел | RoE / SoD | 50 / 50 | 50 / 50 | 30 / 30 | 30 / 30 | 250 / 250 |'
+  - doc_id: fizmig:3.1/Существа_Некрополиса
+    quote: 'Пример: Архангел с 180 здоровья при получении Старости останется с 55 здоровья (здоровье не полное на 70 ед.; максимум здоровья – 250'
+  entities:
+  - creature:archangel
+- id: q044
+  category: numeric
+  question: Какая скорость у Серебряного пегаса?
+  question_en: What is the Silver Pegasus's speed?
+  version: null
+  answer: '12.'
+  evidence:
+  - doc_id: fizmig:3.1/Существа_Оплота
+    quote: Серебряный пегас | 4 | 5 | 9 | 9 | 10 | 30 | 12 | 5 | 275
+  - doc_id: fizmig:7.2/ОПЛОТ
+    quote: 'Атака: 9 9 Защита: 8 10 Здоровье: 30 30 Скорость: 8 12'
+  entities:
+  - creature:silver-pegasus
+  notes: имя в PDF перенесено на две строки таблицы
+- id: q045
+  category: numeric
+  question: Сколько выстрелов у Медузы-королевы?
+  question_en: How many shots does a Medusa Queen have?
+  version: null
+  answer: '8.'
+  evidence:
+  - doc_id: fizmig:3.1/Существа_Темницы
+    quote: Медуза-королева (Королева медуз) | 4 | 6 | 8 | 10 | 10 | 30 | 6 | 4 | 330 | - | Стрельба (8)
+  entities:
+  - creature:medusa-queen
+  notes: имя в PDF перенесено на три строки таблицы
+- id: q046
+  category: numeric
+  question: Сколько стоит нанять Элементаля шторма?
+  question_en: How much does a Storm Elemental cost to recruit?
+  version: null
+  answer: 275 золота.
+  evidence:
+  - doc_id: fizmig:3.1/Существа_Сопряжения
+    quote: Элементаль шторма (Штормовой элементаль) | 2 | 2 | 8 | 9 | 9 | 25 | 8 | 6 | 275
+  - doc_id: fizmig:7.2/СОПРЯЖЕНИЕ
+    quote: 'Прирост: 6 Стоимость: 250 275'
+  entities:
+  - creature:storm-elemental
+  notes: имя в PDF перенесено на четыре строки таблицы
+- id: q047
+  category: numeric
+  question: Какой урон у Заклинательницы?
+  question_en: What damage does a Sorceress deal?
+  version: null
+  answer: 10–16.
+  evidence:
+  - doc_id: fizmig:3.1/Существа_Причала
+    quote: Заклинательница | 5 | 10 | 16 | 12 | 9 | 35 | 7 | 3 | 565
+  - doc_id: hota_doc:ru:cove/units/sorceress
+    quote: 'Урон: 10–16.'
+  - doc_id: hota_doc:en:cove/units/sorceress
+    quote: 'Damage: 10–16.'
+  - doc_id: fizmig:7.2/ПРИЧАЛ
+    quote: 'Жрица моря / Заклинательница Урон: 10-14 10-16'
+  entities:
+  - creature:sorceress
+  notes: в PDF имя разорвано авторским переносом «Заклинатель-ница»
+- id: q048
+  category: numeric
+  question: Сколько стоит нанять Охотника за головами?
+  question_en: How much does a Bounty Hunter cost?
+  version: null
+  answer: 1100 золота.
+  evidence:
+  - doc_id: fizmig:3.1/Существа_Фабрики
+    quote: Охотник за головами | 6 | 14 | 24 | 18 | 14 | 45 | 8 | 2 | 1100
+  - doc_id: hota_doc:ru:factory/units/bounty-hunter
+    quote: 'Стоимость: 1100 золота.'
+  - doc_id: hota_doc:en:factory/units/bounty-hunter
+    quote: 'Cost: 1100 gold.'
+  - doc_id: fizmig:7.2/ФАБРИКА
+    quote: 'Прирост: 2 Стоимость: 800 1100'
+  entities:
+  - creature:bounty-hunter
+- id: q049
+  category: numeric
+  question: Какая атака у Рыцаря ужаса?
+  question_en: What is the Dread Knight's attack?
+  version: null
+  answer: '18.'
+  evidence:
+  - doc_id: fizmig:3.1/Существа_Некрополиса
+    quote: Рыцарь ужаса (Рыцарь смерти) | 6 | 15 | 30 | 18 | 18 | 120
+  - doc_id: fizmig:7.2/НЕКРОПОЛИС
+    quote: 'Атака: 16 18 Защита: 16 18 Здоровье: 120 120 Скорость: 7 9'
+  entities:
+  - creature:dread-knight
+- id: q050
+  category: numeric
+  question: Какая скорость у Султана-ифрита?
+  question_en: What is the Efreet Sultan's speed?
+  version: null
+  answer: 13 («Султан-ифрит» — старое название Ифрита-султана).
+  evidence:
+  - doc_id: fizmig:3.1/Существа_Инферно
+    quote: Ифрит-султан (Султан-ифрит) | 6 | 16 | 24 | 16 | 14 | 90 | 13 | 2 | 1100
+  - doc_id: fizmig:7.2/ИНФЕРНО
+    quote: 'Атака: 16 16 Защита: 12 14 Здоровье: 90 90 Скорость: 9 13'
+  entities:
+  - creature:efreet-sultan
+  notes: старое название (алиас) в вопросе
+- id: q051
+  category: numeric
+  question: Сколько здоровья у Йети-рунотворца?
+  question_en: How much health does a Yeti Runemaster have?
+  version: null
+  answer: '45.'
+  evidence:
+  - doc_id: fizmig:3.1/Существа_Кронверка
+    quote: Йети-рунотворец | 4 | 7 | 9 | 11 | 9 | 45 | 7 | 4 | 400
+  - doc_id: hota_doc:ru:bulwark/units/yeti-runemaster
+    quote: 'Урон: 7–9. - Здоровье: 45.'
+  - doc_id: hota_doc:en:bulwark/units/yeti-runemaster
+    quote: 'Damage: 7–9. - Health: 45.'
+  - doc_id: fizmig:7.2/КРОНВЕРК
+    quote: 'Атака: 10 11 Защита: 8 9 Здоровье: 40 45 Скорость: 6 7'
+  entities:
+  - creature:yeti-runemaster
+- id: q052
+  category: numeric
+  question: Какой стартовый запас хода у Валески?
+  question_en: What is Valeska's starting movement?
+  version: null
+  answer: '1630.'
+  evidence:
+  - doc_id: fizmig:1.2/ЗАМОК._Рыцари
+    quote: Валеска | Арбалетчики | - | Лидерство Стрельба | 1630
+  - doc_id: fizmig:5.5/ЗАПАС_ХОДА
+    quote: '| 1630 | Валеска, Фиона, Калх, Ксерон, Галтран, Шакти, Жабаркас, Дрэйкон, Вистан'
+  entities:
+  - hero:valeska
+- id: q053
+  category: numeric
+  question: Сколько опыта нужно герою для 2 уровня?
+  question_en: How much experience does a hero need for level 2?
+  version: null
+  answer: '1000.'
+  evidence:
+  - doc_id: fizmig:1.8
+    quote: '| 2 | 1 000 | 22 | 117 134 |'
+  entities: []
+  notes: 'таблица уровней: в строке четыре пары «уровень | опыт»'
+- id: q054
+  category: numeric
+  question: С какой вероятностью срабатывает удача +3?
+  question_en: How likely is luck +3 to trigger?
+  version: null
+  answer: 12,5% (1/8).
+  evidence:
+  - doc_id: fizmig:1.4/УДАЧА
+    quote: '| +3 | «Изумительная удача» | 12,5% (1/8) |'
+  entities: []
+- id: q055
+  category: numeric
+  question: Какой урон наносит Гром титана?
+  question_en: How much damage does Titan's Lightning Bolt deal?
+  version: null
+  answer: 600 урона, независимо от уровня Магии воздуха.
+  evidence:
+  - doc_id: fizmig:2.1/Магия_воздуха
+    quote: 'Гром титана* (ударное) | 5 | Б | 0 | - | Выбор цели: вражеское существо. Наносит 600 урона не зависимо от уровня Магии воздуха'
+  - doc_id: fizmig:2.2/УДАРНАЯ_МАГИЯ._Расчёт_урона
+    quote: '| Гром титана | воздух | 600 | 600 | 600 |'
+  entities:
+  - artifact:titan-s-thunder
+- id: q056
+  category: numeric
+  question: Сколько очков передвижения отнимает Дверь измерений?
+  question_en: How many movement points does Dimension Door cost?
+  version: null
+  answer: 300; на Экспертной Магии воздуха — 200.
+  evidence:
+  - doc_id: fizmig:2.1/Магия_воздуха
+    quote: Можно использовать 2 раза в день (без Магии воздуха – 1 раз в день). Отнимает 300 очков движения (mp)
+  - doc_id: fizmig:2.1/Магия_воздуха
+    quote: То же, но можно использовать 4 раза в день. Отнимает 200 очков движения (mp)
+  - doc_id: fizmig:5.5/Городской_портал_и_Дверь_измерений
+    quote: 'тратится определённое количество очков хода: нет 300 | 300 | 300 | 200'
+  entities:
+  - spell:dimension-door
+- id: q057
+  category: numeric
+  question: Сколько маны стоит Волшебное зеркало?
+  question_en: How much mana does Magic Mirror cost?
+  version: null
+  answer: '25.'
+  evidence:
+  - doc_id: fizmig:2.1/Магия_воздуха
+    quote: Волшебное зеркало | 5 | Б | 25 | СМ |
+  entities:
+  - spell:magic-mirror
+- id: q058
+  category: numeric
+  question: Сколько здоровья у Сатира?
+  question_en: How much health does a Satyr have?
+  version: null
+  answer: '35.'
+  evidence:
+  - doc_id: fizmig:3.1/Нейтральные_существа
+    quote: Сатир | 4 | 6 | 10 | 10 | 11 | 35 | 7 | 4 | 300
+  - doc_id: hota_doc:ru:new-neutral-creatures/satyr
+    quote: 'Урон: 6–10. - Здоровье: 35.'
+  - doc_id: hota_doc:en:new-neutral-creatures/satyr
+    quote: 'Damage: 6–10. - Health: 35.'
+  - doc_id: fizmig:7.2/НЕЙТРАЛЫ
+    quote: 'Атака: 10 Защита: 11 Здоровье: 35 Скорость: 7'
+  entities:
+  - creature:satyr
+- id: q059
+  category: numeric
+  question: Сколько маны даёт Склянка маны?
+  question_en: How much mana does the Vial of Mana give?
+  version: null
+  answer: 30, 40, 50 или 60; часть сверх стандартного максимума даётся в половинном объёме.
+  evidence:
+  - doc_id: hota_doc:ru:objects-on-the-map/sea-objects/vial-of-mana
+    quote: Герой получает 30, 40, 50 или 60 маны.
+  - doc_id: hota_doc:en:objects-on-the-map/sea-objects/vial-of-mana
+    quote: Grants 30, 40, 50 or 60 spell points.
+  - doc_id: fizmig:5.1/ПОЛУЧЕНИЕ_БОЕВОГО_ДУХА,_УДАЧИ,_МАНЫ_И_ОЧКОВ_ХОДА
+    quote: +30…60 маны герою, кратно 10.
+  - doc_id: fizmig:5.1/Сводная_таблица_объектов
+    quote: '| [HotA] Склянка маны | 3000 | 50 | - | | +30...60 маны |'
+  entities:
+  - map_object:vial-of-mana
+- id: q060
+  category: numeric
+  question: Сколько золота в день приносит Золотой гусь вместе с эффектом компонентов?
+  question_en: How much gold per day does the Golden Goose bring, counting its components?
+  version: null
+  answer: 7000 золота в день.
+  evidence:
+  - doc_id: hota_doc:ru:new-artifacts/golden-goose
+    quote: С учётом эффекта отдельных компонентов Золотой Гусь приносит 7000 ед. золота в день.
+  - doc_id: hota_doc:en:new-artifacts/golden-goose
+    quote: Counting component effects the Golden Goose increases your income by 7000 gold per day.
+  entities:
+  - artifact:golden-goose
+- id: q061
+  category: numeric
+  question: Сколько здоровья лечит Палатка первой помощи без навыка?
+  question_en: How much does the First Aid Tent heal without the skill?
+  version: null
+  answer: 'Зависит от версии: в HotA 20…25 здоровья, в SoD 1…25 (с навыком в SoD 1…50, 1…75 или 1…100).'
+  evidence:
+  - doc_id: fizmig:4.5/ПАЛАТКА_ПЕРВОЙ_ПОМОЩИ
+    quote: Без навыка Первой помощи Палатка автоматически в конце каждого раунда восстанавливает здоровье случайного дружественного существа на 20...25 единиц
+    fact: HotA
+  - doc_id: fizmig:1.6
+    quote: Палатка первой помощи ходит автоматически и лечит на 20...25 здоровья
+    fact: HotA
+  - doc_id: fizmig:4.5/ПАЛАТКА_ПЕРВОЙ_ПОМОЩИ
+    quote: Сила лечения Палатки первой помощи составляет 1...25 здоровья без навыка, и 1...50, 1...75 или 1...100 здоровья в зависимости от уровня развития Первой помощи.
+    fact: SoD
+  - doc_id: fizmig:1.6
+    quote: Сила лечения Палатки составляет 1...25 здоровья без навыка
+    fact: SoD
+  entities:
+  - artifact:first-aid-tent
+  notes: 'значение различается по версиям, а версия в вопросе не названа: в ответе нужны обе'
+- id: q062
+  category: numeric
+  question: Сколько всего объектов может быть на одной карте?
+  question_en: How many objects can a single map hold?
+  version: null
+  answer: 'Зависит от версии: в SoD — 32767; в HotA лимит поднят, но источники расходятся: FizMiG называет 65534, документация HotA — 64500 (больше не даёт поставить редактор).'
+  evidence:
+  - doc_id: fizmig:5.1
+    quote: Всего на карте может быть не более 65534 объекта.
+    fact: HotA
+  - doc_id: hota_doc:ru:map-editor
+    quote: Максимальное количество объектов на карте увеличено с 32767 до 64500.
+    fact: HotA
+  - doc_id: hota_doc:en:map-editor
+    quote: Map object maximum count is increased from 32767 to 64500.
+    fact: HotA
+  - doc_id: fizmig:5.1
+    quote: Максимум объектов на карте – 32767
+    fact: SoD
+  - doc_id: hota_doc:ru:map-editor
+    quote: Максимальное количество объектов на карте увеличено с 32767 до 64500.
+    fact: SoD
+  - doc_id: hota_doc:en:map-editor
+    quote: Map object maximum count is increased from 32767 to 64500.
+    fact: SoD
+  entities: []
+  notes: 'значение различается по версиям, а версия в вопросе не названа: в ответе нужны обе; для HotA FizMiG и документация HotA дают разные числа'
+- id: q063
+  category: numeric
+  question: Сколько Жилищ существ может быть на карте в SoD?
+  question_en: How many creature dwellings can a map have in SoD?
+  version: SoD
+  answer: Не более 144.
+  other_version_answer: в HotA это ограничение снято
+  evidence:
+  - doc_id: fizmig:5.1/ПОЛУЧЕНИЕ_СУЩЕСТВ
+    quote: Всего на карте может находиться не более 144 Жилищ существ
+  other_version_evidence:
+  - doc_id: hota_doc:ru:map-editor
+    quote: 'Убрано ограничение: максимум 144 внешних жилища на карте.'
+  - doc_id: hota_doc:en:map-editor
+    quote: 'Limit removed: max 144 creature generators on map.'
+  entities: []
+  notes: лимит стоит в блоке [SoD]; в HotA он снят (документация HotA, «Редактор карт»)
+- id: q064
+  category: numeric
+  question: Сколько здоровья у Чёрного дракона?
+  question_en: How much health does a Black Dragon have?
+  version: null
+  answer: '300.'
+  evidence:
+  - doc_id: fizmig:3.1/Существа_Темницы
+    quote: Чёрный дракон | 7 | 40 | 50 | 25 | 25 | 300 | 15 | 1 | 4000 | 2 серы
+  - doc_id: fizmig:7.2/ТЕМНИЦА
+    quote: 'Атака: 19 25 Защита: 19 25 Здоровье: 180 300 Скорость: 11 15'
+  entities:
+  - creature:black-dragon
+- id: q065
+  category: numeric
+  question: Сколько здоровья у Огненной птицы?
+  question_en: How much health does a Firebird have?
+  version: null
+  answer: '150.'
+  evidence:
+  - doc_id: fizmig:3.1/Существа_Сопряжения
+    quote: Огненная птица | 7 | 30 | 40 | 18 | 18 | 150 | 15 | 1 |
+  - doc_id: fizmig:7.2/СОПРЯЖЕНИЕ
+    quote: 'Атака: 18 21 Защита: 18 18 Здоровье: 150 200 Скорость: 15 21'
+  entities:
+  - creature:firebird
+- id: q066
+  category: numeric
+  question: Какой урон у Королевы наг?
+  question_en: What damage does a Naga Queen deal?
+  version: null
+  answer: 30 (минимальный и максимальный урон одинаковы).
+  evidence:
+  - doc_id: fizmig:3.1/Существа_Башни
+    quote: Нага-королева (Королева наг) | 6 | 30 | 30 | 16 | 13 | 110 | 7 | 2 | 1600
+  - doc_id: fizmig:7.2/БАШНЯ
+    quote: 'Нага / Нага-королева Урон: 20 30'
+  - doc_id: fizmig:7.2/БАШНЯ
+    quote: Наги-королевы имеют невероятный урон в 30 единиц для 6 уровня
+  entities:
+  - creature:naga-queen
+  notes: старое название (алиас) в вопросе
+- id: q067
+  category: numeric
+  question: Сколько стоит нанять Ётуна-воеводу?
+  question_en: How much does a Jotunn Warlord cost?
+  version: null
+  answer: 3500 золота и 1 самоцвет.
+  evidence:
+  - doc_id: fizmig:3.1/Существа_Кронверка
+    quote: Ётун-воевода | 7 | 40 | 50 | 20 | 20 | 300 | 10 | 1 | 3500 | 1 самоцвет
+  - doc_id: hota_doc:ru:bulwark/units/jotunn-warlord
+    quote: 'Стоимость: 3500 золота, 1 драгоценный камень.'
+  - doc_id: hota_doc:en:bulwark/units/jotunn-warlord
+    quote: 'Cost: 3500 gold + 1 gem.'
+  - doc_id: fizmig:7.2/КРОНВЕРК
+    quote: 'Прирост: 1 Стоимость: 2000 3500 1'
+  entities:
+  - creature:jotunn-warlord
+- id: q068
+  category: numeric
+  question: Какой недельный прирост у Кобольдов?
+  question_en: What is the Kobold's weekly growth?
+  version: null
+  answer: '15.'
+  evidence:
+  - doc_id: fizmig:3.1/Существа_Кронверка
+    quote: Кобольд | 1 | 1 | 2 | 3 | 4 | 8 | 3 | 15 | 40
+  - doc_id: hota_doc:ru:bulwark/units/kobold
+    quote: 'Прирост: 15.'
+  - doc_id: hota_doc:en:bulwark/units/kobold
+    quote: 'Population growth: 15.'
+  - doc_id: fizmig:7.2/КРОНВЕРК
+    quote: 'Скорость: 3 5 Прирост: 15'
+  entities:
+  - creature:kobold
+- id: q069
+  category: numeric
+  question: Какую часть урона Цепной молнии получает вторая цель?
+  question_en: What share of Chain Lightning damage does the second target take?
+  version: null
+  answer: 50%; третья — 25%, четвёртая — 12,5%.
+  evidence:
+  - doc_id: fizmig:2.1/Магия_воздуха
+    quote: Наносит СМ*40+25 урона, затем наносит 50% этого урона ближайшему к цели существу, затем 25% урона ближайшему ко второй цели существу, затем 12,5% урона ближайшему к третьей цели существу.
+  entities:
+  - spell:chain-lightning
+- id: q070
+  category: numeric
+  question: Какой штраф за перемещение через воду при Базовом Полёте?
+  question_en: What is the movement penalty over water with Basic Fly?
+  version: null
+  answer: 40%; на Продвинутом уровне — 20%, на Экспертном штрафа нет.
+  evidence:
+  - doc_id: fizmig:2.1/Магия_воздуха
+    quote: Штраф за перемещение через воду, препятствия и объекты составляет 40%
+  - doc_id: fizmig:2.1/Магия_воздуха
+    quote: То же, но штраф составляет 20%
+  entities:
+  - spell:fly
+- id: q071
+  category: numeric
+  question: Сколько единиц прочности у фрагментов стены, если в городе построен Замок?
+  question_en: How many hit points do wall sections have if the town has a Castle?
+  version: null
+  answer: 3 (у остальных элементов фортификации — 2).
+  evidence:
+  - doc_id: fizmig:1.6/БАЛЛИСТИКА
+    quote: Любой элемент фортификации имеет 2 единицы прочности. Фрагменты стены при наличии Замка в городе имеют 3 единицы прочности.
+  entities:
+  - skill:ballistics
+- id: q072
+  category: numeric
+  question: Сколько здоровья восстанавливает Механик при починке?
+  question_en: How many hit points does a Mechanic restore when repairing?
+  version: null
+  answer: 10 здоровья за каждого Механика (у Инженера — 20).
+  evidence:
+  - doc_id: fizmig:3.1/Существа_Фабрики
+    quote: воскрешает и излечивает цель на 10 / 20 единиц здоровья за каждого Механика / Инженера
+  - doc_id: hota_doc:ru:factory/units/mechanic
+    quote: Починка восстанавливает (10 x число Механиков) единиц здоровья
+  - doc_id: hota_doc:en:factory/units/mechanic
+    quote: This restores (10 x Mechanic count) hit points
+  entities:
+  - creature:mechanic
+- id: q073
+  category: numeric
+  question: Какой урон у Морского змея?
+  question_en: What damage does a Sea Serpent deal?
+  version: null
+  answer: 30–55.
+  evidence:
+  - doc_id: fizmig:3.1/Существа_Причала
+    quote: Морской змей | 7 | 30 | 55 | 22 | 16 | 180 | 9 | 1 | 2200 | 1 сера
+  - doc_id: hota_doc:ru:cove/units/sea-serpent
+    quote: 'Урон: 30–55. - Здоровье: 180.'
+  - doc_id: hota_doc:en:cove/units/sea-serpent
+    quote: 'Damage: 30–55. - Health: 180.'
+  - doc_id: fizmig:7.2/ПРИЧАЛ
+    quote: 'Морской змей / Аспид Урон: 30-55 30-55'
+  entities:
+  - creature:sea-serpent
+- id: q074
+  category: numeric
+  question: Сколько кристаллов нужно для найма Джаггернаута?
+  question_en: How many crystals does a Juggernaut cost?
+  version: null
+  answer: 2 кристалла (и 3500 золота).
+  evidence:
+  - doc_id: fizmig:3.1/Существа_Фабрики
+    quote: Джаггернаут | 7 | 40 | 50 | 23 | 23 | 300 | 7 | 1 | 3500 | 2 кристалла
+  - doc_id: hota_doc:ru:factory/units/juggernaut
+    quote: 'Стоимость: 3500 золота, 2 кристалла.'
+  - doc_id: hota_doc:en:factory/units/juggernaut
+    quote: 'Cost: 3500 gold, 2 crystal.'
+  entities:
+  - creature:juggernaut
+- id: q075
+  category: comparison
+  question: 'Кто быстрее: Золотой дракон или Чёрный дракон?'
+  question_en: Which is faster, a Gold Dragon or a Black Dragon?
+  version: null
+  answer: 'Золотой дракон: скорость 16 против 15 у Чёрного.'
+  evidence:
+  - doc_id: fizmig:3.1/Существа_Оплота
+    quote: Золотой дракон | 7 | 40 | 50 | 27 | 27 | 250 | 16 | 1 | 4000 | 2 кристалла
+    fact: Золотой дракон
+  - doc_id: fizmig:3.1/Существа_Темницы
+    quote: Чёрный дракон | 7 | 40 | 50 | 25 | 25 | 300 | 15 | 1 | 4000 | 2 серы
+    fact: Чёрный дракон
+  - doc_id: fizmig:7.2/ОПЛОТ
+    quote: 'Атака: 18 27 Защита: 18 27 Здоровье: 180 250 Скорость: 10 16'
+    fact: Золотой дракон
+  - doc_id: fizmig:7.2/ТЕМНИЦА
+    quote: 'Атака: 19 25 Защита: 19 25 Здоровье: 180 300 Скорость: 11 15'
+    fact: Чёрный дракон
+  entities:
+  - creature:gold-dragon
+  - creature:black-dragon
+- id: q076
+  category: comparison
+  question: 'У кого выше атака: у Гиганта или у Ётуна?'
+  question_en: Who has higher attack, a Giant or a Jotunn?
+  version: null
+  answer: 'У Гиганта: 19 против 18 у Ётуна. Оба стоят 2000 золота.'
+  evidence:
+  - doc_id: fizmig:3.1/Существа_Башни
+    quote: Гигант | 7 | 40 | 60 | 19 | 16 | 150 | 7 | 1 | 2000 | 1 самоцвет
+    fact: Гигант
+  - doc_id: fizmig:3.1/Существа_Кронверка
+    quote: Ётун | 7 | 40 | 50 | 18 | 18 | 165 | 8 | 1 | 2000
+    fact: Ётун
+  - doc_id: fizmig:7.2/БАШНЯ
+    quote: 'Атака: 19 24 Защита: 16 24 Здоровье: 150 300 Скорость: 7 11'
+    fact: Гигант
+  - doc_id: fizmig:7.2/КРОНВЕРК
+    quote: 'Атака: 18 18 Защита: 20 20 Здоровье: 165 300 Скорость: 8 10'
+    fact: Ётун
+  - doc_id: hota_doc:ru:bulwark/units/jotunn
+    quote: 'Атака: 18. - Защита: 18.'
+    fact: Ётун
+  - doc_id: hota_doc:en:bulwark/units/jotunn
+    quote: 'Attack: 18. - Defense: 18.'
+    fact: Ётун
+  entities:
+  - creature:giant
+  - creature:jotunn
+- id: q077
+  category: comparison
+  question: 'Что дороже нанять: Гидру хаоса или Древнее чудище?'
+  question_en: Which costs more, a Chaos Hydra or an Ancient Behemoth?
+  version: null
+  answer: 'Гидра хаоса: 3500 золота и 1 сера; Древнее чудище — 3000 золота и 1 кристалл.'
+  evidence:
+  - doc_id: fizmig:3.1/Существа_Крепости
+    quote: Гидра хаоса | 7 | 25 | 45 | 18 | 20 | 250 | 7 | 1 | 3500 | 1 сера
+    fact: Гидра хаоса
+  - doc_id: fizmig:3.1/Существа_Цитадели
+    quote: Древнее чудище | 7 | 30 | 50 | 19 | 19 | 300 | 9 | 1 | 3000 | 1 кристалл
+    fact: Древнее чудище
+  - doc_id: fizmig:7.2/КРЕПОСТЬ
+    quote: 'Прирост: 1 Стоимость: 2200 3500 1'
+    fact: Гидра хаоса
+  - doc_id: fizmig:7.2/ЦИТАДЕЛЬ
+    quote: 'Прирост: 1 Стоимость: 1500 3000 1'
+    fact: Древнее чудище
+  entities:
+  - creature:chaos-hydra
+  - creature:ancient-behemoth
+- id: q078
+  category: comparison
+  question: 'Кто ходит раньше: Феникс или Архангел?'
+  question_en: Who acts first, a Phoenix or an Archangel?
+  version: null
+  answer: 'Феникс: скорость 21 против 18 у Архангела.'
+  evidence:
+  - doc_id: fizmig:3.1/Существа_Сопряжения
+    quote: Феникс | 7 | 30 | 40 | 21 | 18 | 200 | 21
+    fact: Феникс
+  - doc_id: fizmig:3.1/Существа_Замка
+    quote: Архангел | 7 | 50 | 50 | 30 | 30 | 250 | 18
+    fact: Архангел
+  - doc_id: fizmig:7.2/СОПРЯЖЕНИЕ
+    quote: 'Атака: 18 21 Защита: 18 18 Здоровье: 150 200 Скорость: 15 21'
+    fact: Феникс
+  - doc_id: fizmig:7.2/ЗАМОК
+    quote: 'Атака: 20 30 Защита: 20 30 Здоровье: 200 250 Скорость: 12 18'
+    fact: Архангел
+  entities:
+  - creature:phoenix
+  - creature:archangel
+- id: q079
+  category: comparison
+  question: Чем Упреждающий выстрел Охотника за головами отличается от выстрела Стрелка?
+  question_en: How does the Bounty Hunter's Preemptive Shot differ from the Gunslinger's?
+  version: null
+  answer: Стрелок делает упреждающий выстрел один раз за раунд, Охотник за головами — в ответ на каждый выстрел по нему.
+  evidence:
+  - doc_id: fizmig:3.1/Существа_Фабрики
+    quote: Упреждающий выстрел – при первом за раунд (Стрелок) или при каждом (Охотник за головами) выстреле по отряду
+    fact: Стрелок
+  - doc_id: fizmig:3.1/Существа_Фабрики
+    quote: Упреждающий выстрел – при первом за раунд (Стрелок) или при каждом (Охотник за головами) выстреле по отряду
+    fact: Охотник за головами
+  - doc_id: hota_doc:ru:factory/units/gunslinger
+    quote: Упреждающий выстрел (один раз за раунд).
+    fact: Стрелок
+  - doc_id: hota_doc:ru:factory/units/bounty-hunter
+    quote: Упреждающий выстрел (любое число раз за раунд).
+    fact: Охотник за головами
+  - doc_id: hota_doc:en:factory/units/gunslinger
+    quote: Preemptive shot (once per round).
+    fact: Стрелок
+  - doc_id: hota_doc:en:factory/units/bounty-hunter
+    quote: Preemptive shot (unlimited).
+    fact: Охотник за головами
+  entities:
+  - creature:gunslinger
+  - creature:bounty-hunter
+- id: q080
+  category: comparison
+  question: Какую долю защиты цели игнорируют Чудище и Древнее чудище?
+  question_en: How much of the target's defense do the Behemoth and the Ancient Behemoth ignore?
+  version: null
+  answer: Чудище — 40%, Древнее чудище — 80%.
+  evidence:
+  - doc_id: fizmig:3.1/Существа_Цитадели
+    quote: Чудище | 7 | 30 | 50 | 17 | 17 | 160 | 6 | 1 | 1500 | - | Игнорирует 40% защиты
+    fact: Чудище
+  - doc_id: fizmig:3.1/Существа_Цитадели
+    quote: Древнее чудище | 7 | 30 | 50 | 19 | 19 | 300 | 9 | 1 | 3000 | 1 кристалл | Игнорирует 80% защиты
+    fact: Древнее чудище
+  - doc_id: fizmig:7.4
+    quote: Игнорирует % защиты (Полурослик-гренадёр, Чудище, Древнее чудище) – при выстреле/ударе, в расчётах урона защита цели считается сниженной на 20/40/80% соответственно
+    fact: Чудище
+  - doc_id: fizmig:7.4
+    quote: Игнорирует % защиты (Полурослик-гренадёр, Чудище, Древнее чудище) – при выстреле/ударе, в расчётах урона защита цели считается сниженной на 20/40/80% соответственно
+    fact: Древнее чудище
+  entities:
+  - creature:behemoth
+  - creature:ancient-behemoth
+- id: q081
+  category: comparison
+  question: Какую часть атаки противника игнорируют Никс и Никс-воин?
+  question_en: How much of the attacker's attack do the Nix and the Nix Warrior ignore?
+  version: null
+  answer: Никс — 30%, Никс-воин — 60%.
+  evidence:
+  - doc_id: fizmig:3.1/Существа_Причала
+    quote: Никс | 6 | 18 | 22 | 13 | 16 | 80 | 6 | 2 | 1000 | - | Игнорирует 30% атаки
+    fact: Никс
+  - doc_id: fizmig:3.1/Существа_Причала
+    quote: Никс-воин | 6 | 18 | 22 | 14 | 17 | 90 | 7 | 2 | 1300 | - | Игнорирует 60% атаки
+    fact: Никс-воин
+  entities:
+  - creature:nix
+  - creature:nix-warrior
+- id: q082
+  category: comparison
+  question: Насколько Каменный и Железный големы снижают урон от магии?
+  question_en: How much do Stone and Iron Golems reduce spell damage?
+  version: null
+  answer: Каменный голем — на 50%, Железный — на 75%.
+  evidence:
+  - doc_id: fizmig:3.1/Существа_Башни
+    quote: Каменный голем | 3 | 4 | 5 | 7 | 10 | 30 | 3 | 6 | 150 | - | Голем, -50% урона от магии
+    fact: Каменный голем
+  - doc_id: fizmig:3.1/Существа_Башни
+    quote: Железный голем | 3 | 4 | 5 | 9 | 10 | 35 | 5 | 6 | 200 | - | Голем, -75% урона от магии
+    fact: Железный голем
+  entities:
+  - creature:stone-golem
+  - creature:iron-golem
+- id: q083
+  category: comparison
+  question: Сколько выстрелов у Пушки и у Баллисты?
+  question_en: How many shots do the Cannon and the Ballista have?
+  version: null
+  answer: У Пушки 8 выстрелов, у Баллисты 24.
+  evidence:
+  - doc_id: fizmig:4.5/БАЛЛИСТА_ПРОТИВ_ПУШКИ
+    quote: Но не стоит забывать, что у Пушки всего 8 выстрелов, а у Баллисты – 24.
+    fact: Пушка
+  - doc_id: fizmig:4.5/БАЛЛИСТА_ПРОТИВ_ПУШКИ
+    quote: Но не стоит забывать, что у Пушки всего 8 выстрелов, а у Баллисты – 24.
+    fact: Баллиста
+  - doc_id: fizmig:4.5/ПУШКА
+    quote: Боевая машина, Стрельба (8)
+    fact: Пушка
+  - doc_id: fizmig:4.5/БАЛЛИСТА
+    quote: Боевая машина, Стрельба (24)
+    fact: Баллиста
+  entities:
+  - artifact:ballista
+  notes: Пушки нет в реестре сущностей
+- id: q084
+  category: comparison
+  question: Какое сопротивление магии у Гнома и у Боевого гнома?
+  question_en: What magic resistance do the Dwarf and the Battle Dwarf have?
+  version: null
+  answer: Гном — 20%, Боевой гном — 40%.
+  evidence:
+  - doc_id: fizmig:3.1/Существа_Оплота
+    quote: Гном | 2 | 2 | 4 | 6 | 7 | 20 | 3 | 8 | 120 | - | 20% сопротивление
+    fact: Гном
+  - doc_id: fizmig:3.1/Существа_Оплота
+    quote: Боевой гном | 2 | 2 | 4 | 7 | 7 | 20 | 5 | 8 | 150 | - | 40% сопротивление
+    fact: Боевой гном
+  - doc_id: fizmig:3.2/Типы_существ
+    quote: врождённые способности (гномы +20/40% и Кристальный дракон +20%)
+    fact: Гном
+  - doc_id: fizmig:3.2/Типы_существ
+    quote: врождённые способности (гномы +20/40% и Кристальный дракон +20%)
+    fact: Боевой гном
+  entities:
+  - creature:dwarf
+  - creature:battle-dwarf
+- id: q085
+  category: comparison
+  question: Чем Аспид сильнее Морского змея по атаке и здоровью?
+  question_en: How do the Haspid and the Sea Serpent compare in attack and health?
+  version: null
+  answer: 'Аспид: атака 29 и 300 здоровья; Морской змей: атака 22 и 180 здоровья.'
+  evidence:
+  - doc_id: fizmig:3.1/Существа_Причала
+    quote: Морской змей | 7 | 30 | 55 | 22 | 16 | 180
+    fact: Морской змей
+  - doc_id: fizmig:3.1/Существа_Причала
+    quote: Аспид | 7 | 30 | 55 | 29 | 20 | 300 | 12 | 1 | 4000 | 2 серы
+    fact: Аспид
+  - doc_id: fizmig:7.2/ПРИЧАЛ
+    quote: 'Атака: 22 29 Защита: 16 20 Здоровье: 180 300 Скорость: 9 12'
+    fact: Морской змей
+  - doc_id: fizmig:7.2/ПРИЧАЛ
+    quote: 'Атака: 22 29 Защита: 16 20 Здоровье: 180 300 Скорость: 9 12'
+    fact: Аспид
+  - doc_id: hota_doc:ru:cove/units/sea-serpent
+    quote: 'Атака: 22. - Защита: 16. - Урон: 30–55. - Здоровье: 180.'
+    fact: Морской змей
+  - doc_id: hota_doc:ru:cove/units/haspid
+    quote: 'Атака: 29. - Защита: 20. - Урон: 30–55. - Здоровье: 300.'
+    fact: Аспид
+  entities:
+  - creature:sea-serpent
+  - creature:haspid
+- id: q086
+  category: comparison
+  question: 'У кого больше здоровья: у Дредноута или у Джаггернаута?'
+  question_en: Which has more health, a Dreadnought or a Juggernaut?
+  version: null
+  answer: 'У Джаггернаута: 300 против 200.'
+  evidence:
+  - doc_id: fizmig:3.1/Существа_Фабрики
+    quote: Дредноут | 7 | 40 | 50 | 18 | 20 | 200 | 6 | 1 | 2200 | 1 кристалл
+    fact: Дредноут
+  - doc_id: fizmig:3.1/Существа_Фабрики
+    quote: Джаггернаут | 7 | 40 | 50 | 23 | 23 | 300
+    fact: Джаггернаут
+  - doc_id: hota_doc:ru:factory/units/dreadnought
+    quote: 'Урон: 40–50. - Здоровье: 200.'
+    fact: Дредноут
+  - doc_id: hota_doc:ru:factory/units/juggernaut
+    quote: 'Урон: 40–50. - Здоровье: 300.'
+    fact: Джаггернаут
+  - doc_id: fizmig:7.2/ФАБРИКА
+    quote: 'Атака: 18 23 Защита: 20 23 Здоровье: 200 300 Скорость: 6 7'
+    fact: Дредноут
+  - doc_id: fizmig:7.2/ФАБРИКА
+    quote: 'Атака: 18 23 Защита: 20 23 Здоровье: 200 300 Скорость: 6 7'
+    fact: Джаггернаут
+  entities:
+  - creature:dreadnought
+  - creature:juggernaut
+- id: q087
+  category: comparison
+  question: 'Кто быстрее: Ангел или Архидьявол?'
+  question_en: Which is faster, an Angel or an Arch Devil?
+  version: null
+  answer: 'Архидьявол: скорость 17 против 12 у Ангела.'
+  evidence:
+  - doc_id: fizmig:3.1/Существа_Замка
+    quote: Ангел | 7 | 50 | 50 | 20 | 20 | 200 | 12 | 1 | 3000 | 1 самоцвет
+    fact: Ангел
+  - doc_id: fizmig:3.1/Существа_Инферно
+    quote: Архидьявол | 7 | 30 | 40 | 26 | 28 | 200 | 17 | 1 | 4500 | 2 ртути
+    fact: Архидьявол
+  - doc_id: fizmig:7.2/ЗАМОК
+    quote: 'Атака: 20 30 Защита: 20 30 Здоровье: 200 250 Скорость: 12 18'
+    fact: Ангел
+  - doc_id: fizmig:7.2/ИНФЕРНО
+    quote: 'Атака: 19 26 Защита: 21 28 Здоровье: 160 200 Скорость: 11 17'
+    fact: Архидьявол
+  entities:
+  - creature:angel
+  - creature:arch-devil
+- id: q088
+  category: comparison
+  question: Насколько Рыцарь ужаса дороже Чёрного рыцаря?
+  question_en: How much more does a Dread Knight cost than a Black Knight?
+  version: null
+  answer: 'На 300 золота: 1500 против 1200.'
+  evidence:
+  - doc_id: fizmig:3.1/Существа_Некрополиса
+    quote: Чёрный рыцарь | 6 | 15 | 30 | 16 | 16 | 120 | 7 | 2 | 1200
+    fact: Чёрный рыцарь
+  - doc_id: fizmig:3.1/Существа_Некрополиса
+    quote: Рыцарь ужаса (Рыцарь смерти) | 6 | 15 | 30 | 18 | 18 | 120 | 9 | 2 | 1500
+    fact: Рыцарь ужаса
+  - doc_id: fizmig:7.2/НЕКРОПОЛИС
+    quote: 'Прирост: 2 Стоимость: 1200 1500'
+    fact: Чёрный рыцарь
+  - doc_id: fizmig:7.2/НЕКРОПОЛИС
+    quote: 'Прирост: 2 Стоимость: 1200 1500'
+    fact: Рыцарь ужаса
+  entities:
+  - creature:black-knight
+  - creature:dread-knight
+- id: q089
+  category: comparison
+  question: 'Что сильнее снижает удачу врага: Кукла шамана или Подкова демона?'
+  question_en: Which lowers enemy luck more, the Shaman's Puppet or the Demon's Horseshoe?
+  version: null
+  answer: 'Кукла шамана: −2 к удаче врага (цена 4000); Подкова демона: −1 (цена 2000).'
+  evidence:
+  - doc_id: hota_doc:ru:new-artifacts/shamans-puppet
+    quote: Уменьшает удачу отрядов противника на 2.
+    fact: Кукла шамана
+  - doc_id: hota_doc:ru:new-artifacts/demons-horseshoe
+    quote: Уменьшает удачу отрядов противника на 1.
+    fact: Подкова демона
+  - doc_id: hota_doc:en:new-artifacts/shamans-puppet
+    quote: Decreases enemy’s Luck by 2.
+    fact: Кукла шамана
+  - doc_id: hota_doc:en:new-artifacts/demons-horseshoe
+    quote: Decreases enemy’s Luck by 1.
+    fact: Подкова демона
+  - doc_id: fizmig:4.1/Артефакты,_влияющие_на_удачу_и_боевой_дух_героя
+    quote: '[HotA] Кукла шамана | 4000 | Разное | Малый | -2 к удаче вражеских существ в бою'
+    fact: Кукла шамана
+  - doc_id: fizmig:4.1/Артефакты,_влияющие_на_удачу_и_боевой_дух_героя
+    quote: '[HotA] Подкова демона | 2000 | Разное | Сокровище | -1 к удаче вражеских существ в бою'
+    fact: Подкова демона
+  - doc_id: fizmig:1.4/УДАЧА
+    quote: '| [HotA] Подкова демона | -1 к удаче всех вражеских существ | | [HotA] Кукла шамана | -2 к удаче всех вражеских существ |'
+    fact: Кукла шамана
+  - doc_id: fizmig:1.4/УДАЧА
+    quote: '| [HotA] Подкова демона | -1 к удаче всех вражеских существ | | [HotA] Кукла шамана | -2 к удаче всех вражеских существ |'
+    fact: Подкова демона
+  entities:
+  - artifact:shaman-s-puppet
+  - artifact:demon-s-horseshoe
+- id: q090
+  category: comparison
+  question: 'Кто быстрее: Мантикора или Скорпикора?'
+  question_en: Which is faster, a Manticore or a Scorpicore?
+  version: null
+  answer: 'Скорпикора: скорость 11 против 7.'
+  evidence:
+  - doc_id: fizmig:3.1/Существа_Темницы
+    quote: Мантикора | 6 | 14 | 20 | 15 | 13 | 80 | 7 | 2 | 850
+    fact: Мантикора
+  - doc_id: fizmig:3.1/Существа_Темницы
+    quote: Скорпикора | 6 | 14 | 20 | 16 | 14 | 80 | 11 | 2 | 1050
+    fact: Скорпикора
+  - doc_id: fizmig:7.2/ТЕМНИЦА
+    quote: 'Атака: 15 16 Защита: 13 14 Здоровье: 80 80 Скорость: 7 11'
+    fact: Мантикора
+  - doc_id: fizmig:7.2/ТЕМНИЦА
+    quote: 'Атака: 15 16 Защита: 13 14 Здоровье: 80 80 Скорость: 7 11'
+    fact: Скорпикора
+  entities:
+  - creature:manticore
+  - creature:scorpicore
+- id: q091
+  category: comparison
+  question: Насколько Могущественный лич живучее обычного Лича?
+  question_en: How much tougher is a Power Lich than a Lich?
+  version: null
+  answer: 40 здоровья против 30 (на 10 больше).
+  evidence:
+  - doc_id: fizmig:3.1/Существа_Некрополиса
+    quote: Лич | 5 | 11 | 13 | 13 | 10 | 30 | 6 | 3 | 550
+    fact: Лич
+  - doc_id: fizmig:3.1/Существа_Некрополиса
+    quote: Могущественный лич | 5 | 11 | 15 | 13 | 10 | 40 | 7 | 3 | 600
+    fact: Могущественный лич
+  - doc_id: fizmig:7.2/НЕКРОПОЛИС
+    quote: 'Атака: 13 13 Защита: 10 10 Здоровье: 30 40 Скорость: 6 7'
+    fact: Лич
+  - doc_id: fizmig:7.2/НЕКРОПОЛИС
+    quote: 'Атака: 13 13 Защита: 10 10 Здоровье: 30 40 Скорость: 6 7'
+    fact: Могущественный лич
+  entities:
+  - creature:lich
+  - creature:power-lich
+  notes: в PDF имя разорвано авторским переносом
+- id: q092
+  category: comparison
+  question: 'Кого дешевле нанять: Коатля или Дредноута?'
+  question_en: Which is cheaper to recruit, a Couatl or a Dreadnought?
+  version: null
+  answer: 'Коатля: 2000 золота; Дредноут стоит 2200 золота и 1 кристалл.'
+  evidence:
+  - doc_id: fizmig:3.1/Существа_Фабрики
+    quote: Коатль | 7 | 25 | 45 | 17 | 17 | 160 | 11 | 1 | 2000
+    fact: Коатль
+  - doc_id: fizmig:3.1/Существа_Фабрики
+    quote: Дредноут | 7 | 40 | 50 | 18 | 20 | 200 | 6 | 1 | 2200 | 1 кристалл
+    fact: Дредноут
+  - doc_id: hota_doc:ru:factory/units/couatl
+    quote: 'Стоимость: 2000 золота.'
+    fact: Коатль
+  - doc_id: hota_doc:ru:factory/units/dreadnought
+    quote: 'Стоимость: 2200 золота, 1 кристалл.'
+    fact: Дредноут
+  - doc_id: fizmig:7.2/ФАБРИКА
+    quote: 'Прирост: 1 Стоимость: 2000 3500 1'
+    fact: Коатль
+  - doc_id: fizmig:7.2/ФАБРИКА
+    quote: 'Прирост: 1 Стоимость: 2200 1 3500 2'
+    fact: Дредноут
+  entities:
+  - creature:couatl
+  - creature:dreadnought
+- id: q093
+  category: comparison
+  question: 'Кто быстрее: Красный дракон или Зелёный дракон?'
+  question_en: Which is faster, a Red Dragon or a Green Dragon?
+  version: null
+  answer: 'Красный дракон: 11 против 10.'
+  evidence:
+  - doc_id: fizmig:3.1/Существа_Темницы
+    quote: Красный дракон | 7 | 40 | 50 | 19 | 19 | 180 | 11 | 1 | 2500 | 1 сера
+    fact: Красный дракон
+  - doc_id: fizmig:3.1/Существа_Оплота
+    quote: Зелёный дракон | 7 | 40 | 50 | 18 | 18 | 180 | 10 | 1 | 2400 | 1 кристалл
+    fact: Зелёный дракон
+  - doc_id: fizmig:7.2/ТЕМНИЦА
+    quote: 'Атака: 19 25 Защита: 19 25 Здоровье: 180 300 Скорость: 11 15'
+    fact: Красный дракон
+  - doc_id: fizmig:7.2/ОПЛОТ
+    quote: 'Атака: 18 27 Защита: 18 27 Здоровье: 180 250 Скорость: 10 16'
+    fact: Зелёный дракон
+  entities:
+  - creature:red-dragon
+  - creature:green-dragon
+- id: q094
+  category: comparison
+  question: 'Кто лучше защищён от магии: Стальной голем или Золотой голем?'
+  question_en: Which is better protected from magic, the Steel Golem or the Gold Golem?
+  version: null
+  answer: 'Золотой голем: −85% урона от магии против −80% у Стального.'
+  evidence:
+  - doc_id: fizmig:3.1/Нейтральные_существа
+    quote: Стальной голем | 4 | 6 | 8 | 10 | 11 | 45 | 6 | 4 | 400 | - | Голем, -80% урона от магии
+    fact: Стальной голем
+  - doc_id: fizmig:3.1/Нейтральные_существа
+    quote: Золотой голем | 5 | 8 | 10 | 11 | 12 | 50 | 5 | 3 | 500 | - | Голем, -85% урона от магии
+    fact: Золотой голем
+  - doc_id: hota_doc:ru:new-neutral-creatures/steel-golem
+    quote: Урон от заклинаний снижается на 80%.
+    fact: Стальной голем
+  - doc_id: hota_doc:en:new-neutral-creatures/steel-golem
+    quote: Damage from spells reduced by 80%.
+    fact: Стальной голем
+  entities:
+  - creature:steel-golem
+  - creature:gold-golem
+  notes: «Стальной голем» — ещё и старое название Железного голема; здесь нейтрал из HotA
+- id: q095
+  category: comparison
+  question: 'Кто дороже: Монах или Маг?'
+  question_en: Which costs more, a Monk or a Mage?
+  version: null
+  answer: 'Монах: 400 золота против 350 у Мага.'
+  evidence:
+  - doc_id: fizmig:3.1/Существа_Замка
+    quote: Монах | 5 | 10 | 12 | 12 | 7 | 30 | 5 | 3 | 400
+    fact: Монах
+  - doc_id: fizmig:3.1/Существа_Башни
+    quote: Маг | 4 | 7 | 9 | 11 | 8 | 25 | 5 | 4 | 350
+    fact: Маг
+  - doc_id: fizmig:7.2/ЗАМОК
+    quote: 'Прирост: 3 Стоимость: 400 500'
+    fact: Монах
+  - doc_id: fizmig:7.2/БАШНЯ
+    quote: 'Прирост: 4 Стоимость: 350 450'
+    fact: Маг
+  entities:
+  - creature:monk
+  - creature:mage
+- id: q096
+  category: comparison
+  question: 'Кого дешевле нанять: Гоблина или Кобольда?'
+  question_en: Which is cheaper, a Goblin or a Kobold?
+  version: null
+  answer: 'Одинаково: оба стоят 40 золота.'
+  evidence:
+  - doc_id: fizmig:3.1/Существа_Цитадели
+    quote: Гоблин | 1 | 1 | 2 | 4 | 2 | 5 | 5 | 15 | 40
+    fact: Гоблин
+  - doc_id: fizmig:3.1/Существа_Кронверка
+    quote: Кобольд | 1 | 1 | 2 | 3 | 4 | 8 | 3 | 15 | 40
+    fact: Кобольд
+  - doc_id: hota_doc:ru:bulwark/units/kobold
+    quote: 'Стоимость: 40 золота.'
+    fact: Кобольд
+  - doc_id: fizmig:7.2/ЦИТАДЕЛЬ
+    quote: 'Прирост: 15 Стоимость: 40 50'
+    fact: Гоблин
+  - doc_id: fizmig:7.2/КРОНВЕРК
+    quote: 'Прирост: 15 Стоимость: 40 60'
+    fact: Кобольд
+  entities:
+  - creature:goblin
+  - creature:kobold
+  notes: правильный ответ — «одинаково»
+- id: q097
+  category: version
+  question: Какой процент убитых поднимает Некромантия в SoD?
+  question_en: What share of the slain does Necromancy raise in SoD?
+  version: SoD
+  answer: 10%, 20% или 30% убитых в виде Скелетов (Базовая / Продвинутая / Экспертная).
+  other_version_answer: 5%, 10% или 15% (HotA)
+  evidence:
+  - doc_id: fizmig:1.6/НЕКРОМАНТИЯ
+    quote: Некромантия поднимает 10%, 20% или 30% Скелетов после боя в зависимости от уровня её развития.
+  - doc_id: fizmig:1.6
+    quote: Некромантия поднимает 10%, 20% или 30% Скелетов после боя в зависимости от уровня её развития.
+  other_version_evidence:
+  - doc_id: fizmig:1.6/НЕКРОМАНТИЯ
+    quote: Некромантия позволяет герою после победы в бою воскрешать 5%,10% или 15% убитых вражеских существ в виде Скелетов
+  - doc_id: fizmig:1.6
+    quote: После победы в бою герой воскрешает 5% убитых вражеских существ в виде Скелетов
+  - doc_id: hota_doc:ru:general-gameplay/secondary-skills
+    quote: Навык некромантия поднимает 5%–10%–15% погибших после боя в виде Скелетов вместо 10%–20%–30%.
+  - doc_id: hota_doc:ru:town-gameplay/necropolis
+    quote: Навык некромантия поднимает 5%–10%–15% погибших после боя в виде Скелетов вместо 10%–20%–30%.
+  - doc_id: hota_doc:en:general-gameplay/secondary-skills
+    quote: Necromancy raises 5%–10%–15% enemy’s dead as Skeletons instead of 10%–20%–30%.
+  entities:
+  - skill:necromancy
+- id: q098
+  category: version
+  question: Какой процент убитых поднимает Некромантия в HotA?
+  question_en: What share of the slain does Necromancy raise in HotA?
+  version: HotA
+  answer: 5%, 10% или 15% убитых в виде Скелетов (вдвое меньше, чем в SoD).
+  other_version_answer: 10%, 20% или 30% (SoD)
+  evidence:
+  - doc_id: fizmig:1.6/НЕКРОМАНТИЯ
+    quote: Некромантия позволяет герою после победы в бою воскрешать 5%,10% или 15% убитых вражеских существ в виде Скелетов
+  - doc_id: fizmig:1.6
+    quote: После победы в бою герой воскрешает 5% убитых вражеских существ в виде Скелетов
+  - doc_id: hota_doc:ru:general-gameplay/secondary-skills
+    quote: Навык некромантия поднимает 5%–10%–15% погибших после боя в виде Скелетов вместо 10%–20%–30%.
+  - doc_id: hota_doc:ru:town-gameplay/necropolis
+    quote: Навык некромантия поднимает 5%–10%–15% погибших после боя в виде Скелетов вместо 10%–20%–30%.
+  - doc_id: hota_doc:en:general-gameplay/secondary-skills
+    quote: Necromancy raises 5%–10%–15% enemy’s dead as Skeletons instead of 10%–20%–30%.
+  other_version_evidence:
+  - doc_id: fizmig:1.6/НЕКРОМАНТИЯ
+    quote: Некромантия поднимает 10%, 20% или 30% Скелетов после боя в зависимости от уровня её развития.
+  - doc_id: fizmig:1.6
+    quote: Некромантия поднимает 10%, 20% или 30% Скелетов после боя в зависимости от уровня её развития.
+  entities:
+  - skill:necromancy
+- id: q099
+  category: version
+  question: Сколько опыта добавляет Обучаемость в SoD?
+  question_en: How much extra experience does Learning give in SoD?
+  version: SoD
+  answer: +5%, +10% или +15% к получаемому опыту.
+  other_version_answer: +20%, +40% или +60% и дополнительный уровень при взятии и улучшении навыка (HotA)
+  evidence:
+  - doc_id: fizmig:1.6/ОБУЧАЕМОСТЬ
+    quote: Обучаемость даёт +5/10/15% к получаемому героем опыту.
+  - doc_id: fizmig:1.6
+    quote: Обучаемость даёт +5%, +10% или +15% к получаемому опыту
+  - doc_id: fizmig:1.8
+    quote: Навык Обучаемости даёт +5%, +10% или +15% к получаемому опыту
+  other_version_evidence:
+  - doc_id: fizmig:1.6/ОБУЧАЕМОСТЬ
+    quote: Обучаемость даёт +20/40/60% к получаемому героем опыту.
+  - doc_id: fizmig:1.6
+    quote: +20% к получаемому героем опыту. Округление вниз. Даёт дополнительный уровень при получении навыка
+  - doc_id: fizmig:1.8
+    quote: Получение дополнительного опыта от вторичного навыка Обучаемости, добавляющего 20%, 40% или 60% к величине получаемого опыта
+  - doc_id: hota_doc:ru:general-gameplay/secondary-skills
+    quote: Навык обучаемость теперь увеличивает получаемый героем опыт на 20%–40%–60% вместо 5%–10%–15%
+  - doc_id: hota_doc:en:general-gameplay/secondary-skills
+    quote: The Learning skill now increases the experience gained by the hero by 20%–40%–60% instead of 5%–10%–15%
+  entities:
+  - skill:learning
+- id: q100
+  category: version
+  question: Сколько опыта добавляет Обучаемость в HotA?
+  question_en: How much extra experience does Learning give in HotA?
+  version: HotA
+  answer: +20%, +40% или +60% к получаемому опыту; кроме того, взятие и улучшение навыка сразу даёт дополнительный уровень.
+  other_version_answer: +5%, +10% или +15% (SoD)
+  evidence:
+  - doc_id: fizmig:1.6/ОБУЧАЕМОСТЬ
+    quote: Обучаемость даёт +20/40/60% к получаемому героем опыту.
+  - doc_id: fizmig:1.6
+    quote: +20% к получаемому героем опыту. Округление вниз. Даёт дополнительный уровень при получении навыка
+  - doc_id: fizmig:1.8
+    quote: Получение дополнительного опыта от вторичного навыка Обучаемости, добавляющего 20%, 40% или 60% к величине получаемого опыта
+  - doc_id: hota_doc:ru:general-gameplay/secondary-skills
+    quote: Навык обучаемость теперь увеличивает получаемый героем опыт на 20%–40%–60% вместо 5%–10%–15%
+  - doc_id: hota_doc:en:general-gameplay/secondary-skills
+    quote: The Learning skill now increases the experience gained by the hero by 20%–40%–60% instead of 5%–10%–15%
+  other_version_evidence:
+  - doc_id: fizmig:1.6/ОБУЧАЕМОСТЬ
+    quote: Обучаемость даёт +5/10/15% к получаемому героем опыту.
+  - doc_id: fizmig:1.6
+    quote: Обучаемость даёт +5%, +10% или +15% к получаемому опыту
+  - doc_id: fizmig:1.8
+    quote: Навык Обучаемости даёт +5%, +10% или +15% к получаемому опыту
+  entities:
+  - skill:learning
+- id: q101
+  category: version
+  question: На сколько Интеллект увеличивает запас маны в SoD?
+  question_en: How much does Intelligence increase spell points in SoD?
+  version: SoD
+  answer: На 25%, 50% или 100%.
+  other_version_answer: 20%, 35% или 50% (HotA)
+  evidence:
+  - doc_id: fizmig:1.6
+    quote: Интеллект повышает максимальный запас маны героя на 25%, 50% или 100% в зависимости от уровня его развития
+  other_version_evidence:
+  - doc_id: fizmig:1.6
+    quote: +20% к максимальному запасу маны героя. Округление вниз
+  - doc_id: fizmig:1.6
+    quote: +35% к максимальному запасу маны героя | +50% к максимальному запасу маны героя
+  - doc_id: hota_doc:ru:general-gameplay/secondary-skills
+    quote: Навык интеллект увеличивает количество маны героя на 20%–35%–50% вместо 25%–50%–100%.
+  - doc_id: hota_doc:en:general-gameplay/secondary-skills
+    quote: Intelligence increases hero spell points by 20%–35%–50% instead of 25%–50%–100%.
+  entities:
+  - skill:intelligence
+- id: q102
+  category: version
+  question: На сколько Интеллект увеличивает запас маны в HotA?
+  question_en: How much does Intelligence increase spell points in HotA?
+  version: HotA
+  answer: На 20%, 35% или 50%.
+  other_version_answer: 25%, 50% или 100% (SoD)
+  evidence:
+  - doc_id: fizmig:1.6
+    quote: +20% к максимальному запасу маны героя. Округление вниз
+  - doc_id: fizmig:1.6
+    quote: +35% к максимальному запасу маны героя | +50% к максимальному запасу маны героя
+  - doc_id: hota_doc:ru:general-gameplay/secondary-skills
+    quote: Навык интеллект увеличивает количество маны героя на 20%–35%–50% вместо 25%–50%–100%.
+  - doc_id: hota_doc:en:general-gameplay/secondary-skills
+    quote: Intelligence increases hero spell points by 20%–35%–50% instead of 25%–50%–100%.
+  other_version_evidence:
+  - doc_id: fizmig:1.6
+    quote: Интеллект повышает максимальный запас маны героя на 25%, 50% или 100% в зависимости от уровня его развития
+  entities:
+  - skill:intelligence
+- id: q103
+  category: version
+  question: На сколько клеток Разведка увеличивает радиус обзора в SoD?
+  question_en: By how many cells does Scouting extend the sight radius in SoD?
+  version: SoD
+  answer: На 1, 2 или 3 клетки (радиус 6, 7 или 8).
+  other_version_answer: на 1, 3 или 5 клеток (HotA)
+  evidence:
+  - doc_id: fizmig:1.6
+    quote: Разведка увеличивает радиус обзора героя на 1, 2 или 3 клетки (до 6, 7 или 8 клеток) в зависимости от уровня его развития.
+  - doc_id: fizmig:5.5/ОТКРЫТИЕ_КАРТЫ_И_РАЗВЕДКА
+    quote: Навык Разведки увеличивает радиус на 1/2/3 клетки
+  other_version_evidence:
+  - doc_id: fizmig:1.6
+    quote: Герой открывает Терру Инкогнита вокруг себя в радиусе 6 клеток (диаметр 13)
+  - doc_id: fizmig:1.6
+    quote: То же, но в радиусе 8 клеток (диаметр 17) | То же, но в радиусе 10 клеток (диаметр 21)
+  - doc_id: hota_doc:ru:general-gameplay/secondary-skills
+    quote: Навык разведка увеличивает радиус обзора героя на 1/3/5 вместо 1/2/3.
+  - doc_id: hota_doc:en:general-gameplay/secondary-skills
+    quote: Scouting skill now adds +1/+3/+5 cells to hero sight radius instead of +1/+2+/3.
+  entities:
+  - skill:scouting
+- id: q104
+  category: version
+  question: На сколько клеток Разведка увеличивает радиус обзора в HotA?
+  question_en: By how many cells does Scouting extend the sight radius in HotA?
+  version: HotA
+  answer: На 1, 3 или 5 клеток (радиус 6, 8 или 10 при базовых 5).
+  other_version_answer: на 1, 2 или 3 клетки (SoD)
+  evidence:
+  - doc_id: fizmig:1.6
+    quote: Герой открывает Терру Инкогнита вокруг себя в радиусе 6 клеток (диаметр 13)
+  - doc_id: fizmig:1.6
+    quote: То же, но в радиусе 8 клеток (диаметр 17) | То же, но в радиусе 10 клеток (диаметр 21)
+  - doc_id: hota_doc:ru:general-gameplay/secondary-skills
+    quote: Навык разведка увеличивает радиус обзора героя на 1/3/5 вместо 1/2/3.
+  - doc_id: hota_doc:en:general-gameplay/secondary-skills
+    quote: Scouting skill now adds +1/+3/+5 cells to hero sight radius instead of +1/+2+/3.
+  other_version_evidence:
+  - doc_id: fizmig:1.6
+    quote: Разведка увеличивает радиус обзора героя на 1, 2 или 3 клетки (до 6, 7 или 8 клеток) в зависимости от уровня его развития.
+  - doc_id: fizmig:5.5/ОТКРЫТИЕ_КАРТЫ_И_РАЗВЕДКА
+    quote: Навык Разведки увеличивает радиус на 1/2/3 клетки
+  entities:
+  - skill:scouting
+- id: q105
+  category: version
+  question: Какой ресурс, кроме золота, на самом деле даёт Нага-банк в SoD?
+  question_en: Which resource besides gold does the Naga Bank actually give in SoD?
+  version: SoD
+  answer: 'Серу (баг): вместо самоцветов, обещанных в справке Редактора карт, — 8/12/16/24 серы.'
+  other_version_answer: самоцветы (HotA, исправлено)
+  evidence:
+  - doc_id: fizmig:5.1/СОКРОВИЩНИЦЫ
+    quote: Вместо самоцветов Банк наг даёт серу в том же количестве (баг), хотя в справке Редактора карт сказано о самоцветах
+  - doc_id: fizmig:5.1/ПОЛУЧЕНИЕ_РЕСУРСОВ
+    quote: Нага-банк | 4000 / 6000 / 8000 / 12000 золота [SoD] Вместо самоцветов – + 8 / 12 / 16 / 24 самоцвета сера (баг)
+  - doc_id: fizmig:10.4/4._МЕЛКИЕ_БАГИ_И_НЕДОРАБОТКИ
+    quote: Банк наг даёт серу в качестве награды, хотя в справке Редактора карт сказано о самоцветах.
+  - doc_id: fizmig:5.1/Сводная_таблица_объектов
+    quote: Сражение с Нагами за золото и [SoD] самоцветы ( сера вместо самоцветов)
+  other_version_evidence:
+  - doc_id: hota_doc:ru:orignal-game-bug-fixing/fixes-introduced-in-hdhd
+    quote: Нага-Банк даёт драгоценные камни вместо серы в качестве награды
+  - doc_id: hota_doc:en:orignal-game-bug-fixing/fixes-introduced-in-hdhd
+    quote: Naga Bank gives gems instead of sulfur as a reward
+  - doc_id: fizmig:5.1/СОКРОВИЩНИЦЫ
+    quote: '| 15% | 5 по 2 Наги | Охрана: группа (10-19) Наги | 4000 золота 8 самоцветов |'
+  entities:
+  - map_object:naga-bank
+- id: q106
+  category: version
+  question: Какой ресурс, кроме золота, даёт Нага-банк в HotA?
+  question_en: Which resource besides gold does the Naga Bank give in HotA?
+  version: HotA
+  answer: 'Самоцветы (драгоценные камни), как и задумывали разработчики: баг с серой исправлен.'
+  other_version_answer: серу вместо самоцветов (SoD, баг)
+  evidence:
+  - doc_id: hota_doc:ru:orignal-game-bug-fixing/fixes-introduced-in-hdhd
+    quote: Нага-Банк даёт драгоценные камни вместо серы в качестве награды
+  - doc_id: hota_doc:en:orignal-game-bug-fixing/fixes-introduced-in-hdhd
+    quote: Naga Bank gives gems instead of sulfur as a reward
+  - doc_id: fizmig:5.1/СОКРОВИЩНИЦЫ
+    quote: '| 15% | 5 по 2 Наги | Охрана: группа (10-19) Наги | 4000 золота 8 самоцветов |'
+  - doc_id: fizmig:5.1/ПОЛУЧЕНИЕ_РЕСУРСОВ
+    quote: Нага-банк | 4000 / 6000 / 8000 / 12000 золота [SoD] Вместо самоцветов – + 8 / 12 / 16 / 24 самоцвета сера (баг)
+  - doc_id: fizmig:5.1/Сводная_таблица_объектов
+    quote: Сражение с Нагами за золото и [SoD] самоцветы ( сера вместо самоцветов)
+  other_version_evidence:
+  - doc_id: fizmig:5.1/СОКРОВИЩНИЦЫ
+    quote: Вместо самоцветов Банк наг даёт серу в том же количестве (баг), хотя в справке Редактора карт сказано о самоцветах
+  - doc_id: fizmig:5.1/ПОЛУЧЕНИЕ_РЕСУРСОВ
+    quote: Нага-банк | 4000 / 6000 / 8000 / 12000 золота [SoD] Вместо самоцветов – + 8 / 12 / 16 / 24 самоцвета сера (баг)
+  - doc_id: fizmig:10.4/4._МЕЛКИЕ_БАГИ_И_НЕДОРАБОТКИ
+    quote: Банк наг даёт серу в качестве награды, хотя в справке Редактора карт сказано о самоцветах.
+  entities:
+  - map_object:naga-bank
+- id: q107
+  category: version
+  question: Во сколько раз Стена огня Луны сильнее обычной в SoD?
+  question_en: How much stronger is Luna's Fire Wall than usual in SoD?
+  version: SoD
+  answer: 'В 2 раза: 2 × (10 × СМ + 50) урона с Экспертной Магией огня.'
+  other_version_answer: на 25% сильнее (HotA)
+  evidence:
+  - doc_id: fizmig:2.2/СТЕНА_ОГНЯ_(Лунение)
+    quote: 'Стена огня Луны в 2 раза сильнее, чем у других героев: 2*(10*СМ+50) урона с Экспертной Магией огня'
+  other_version_evidence:
+  - doc_id: fizmig:2.2/СТЕНА_ОГНЯ_(Лунение)
+    quote: 'Её Стена огня на 25% сильнее, чем у других героев: 1,25*(15*СМ+50) урона с Экспертной Магией огня.'
+  entities:
+  - hero:luna
+  - spell:fire-wall
+- id: q108
+  category: version
+  question: Насколько Стена огня Луны сильнее обычной в HotA?
+  question_en: How much stronger is Luna's Fire Wall than usual in HotA?
+  version: HotA
+  answer: 'На 25%: 1,25 × (15 × СМ + 50) урона с Экспертной Магией огня.'
+  other_version_answer: в 2 раза (SoD)
+  evidence:
+  - doc_id: fizmig:2.2/СТЕНА_ОГНЯ_(Лунение)
+    quote: 'Её Стена огня на 25% сильнее, чем у других героев: 1,25*(15*СМ+50) урона с Экспертной Магией огня.'
+  other_version_evidence:
+  - doc_id: fizmig:2.2/СТЕНА_ОГНЯ_(Лунение)
+    quote: 'Стена огня Луны в 2 раза сильнее, чем у других героев: 2*(10*СМ+50) урона с Экспертной Магией огня'
+  entities:
+  - hero:luna
+  - spell:fire-wall
+- id: q109
+  category: version
+  question: Работает ли отрицательная удача в SoD?
+  question_en: Does negative luck work in SoD?
+  version: SoD
+  answer: 'Нет: отрицательная удача не реализована, минимальная удача существ равна 0.'
+  other_version_answer: да, с шансом 1/12, 1/6 или 1/4 отряд наносит половинный урон (HotA)
+  evidence:
+  - doc_id: fizmig:1.4/УДАЧА
+    quote: Отрицательная удача не реализована.
+  - doc_id: fizmig:10.12
+    quote: Отрицательная удача должна была заставлять отряды наносить половинный урон. Но почему-то этот момент не был реализован.
+  other_version_evidence:
+  - doc_id: hota_doc:ru:general-gameplay/combat
+    quote: 'Введена отрицательная удача. При отрицательной удаче отряд имеет шанс, зависящий от степени отрицательной удачи (-1: 1/12, -2: 1/6, -3: 1/4) нанести половинный урон.'
+  - doc_id: hota_doc:en:general-gameplay/combat
+    quote: 'Negative luck was introduced. While under effects of negative luck the stack has a chance (-1: 1/12 -2: 1/6, -3: 1/4) to cause half the damage.'
+  - doc_id: fizmig:1.4/УДАЧА
+    quote: '| [HotA] -1 | «Плохая удача» | 8,3% (1/12) |'
+  - doc_id: fizmig:10.13
+    quote: 'Удача: Введена отрицательная Удача. При срабатывании отряд имеет шанс нанести половинный урон'
+  entities:
+  - interface:luck
+- id: q110
+  category: version
+  question: Как работает отрицательная удача в HotA?
+  question_en: How does negative luck work in HotA?
+  version: HotA
+  answer: При удаче −1, −2, −3 отряд с шансом 1/12, 1/6 или 1/4 наносит половинный урон.
+  other_version_answer: не реализована (SoD)
+  evidence:
+  - doc_id: hota_doc:ru:general-gameplay/combat
+    quote: 'Введена отрицательная удача. При отрицательной удаче отряд имеет шанс, зависящий от степени отрицательной удачи (-1: 1/12, -2: 1/6, -3: 1/4) нанести половинный урон.'
+  - doc_id: hota_doc:en:general-gameplay/combat
+    quote: 'Negative luck was introduced. While under effects of negative luck the stack has a chance (-1: 1/12 -2: 1/6, -3: 1/4) to cause half the damage.'
+  - doc_id: fizmig:1.4/УДАЧА
+    quote: '| [HotA] -1 | «Плохая удача» | 8,3% (1/12) |'
+  - doc_id: fizmig:10.13
+    quote: 'Удача: Введена отрицательная Удача. При срабатывании отряд имеет шанс нанести половинный урон'
+  other_version_evidence:
+  - doc_id: fizmig:1.4/УДАЧА
+    quote: Отрицательная удача не реализована.
+  - doc_id: fizmig:10.12
+    quote: Отрицательная удача должна была заставлять отряды наносить половинный урон. Но почему-то этот момент не был реализован.
+  entities:
+  - interface:luck
+- id: q111
+  category: version
+  question: Сколько стоит нанять Феникса в SoD?
+  question_en: How much does a Phoenix cost in SoD?
+  version: SoD
+  answer: 2000 золота и 1 ртуть.
+  other_version_answer: 3000 золота и 1 ртуть (HotA)
+  evidence:
+  - doc_id: fizmig:3.1/Существа_Сопряжения
+    quote: Феникс | 7 | 30 | 40 | 21 | 18 | 200 | 21 | [SoD] 2 | 3000 / [SoD] 2000 | 1 ртуть
+  other_version_evidence:
+  - doc_id: hota_doc:ru:town-gameplay/conflux
+    quote: Цена найма Фениксов увеличена с 2000 золота + 1 ртуть до 3000 золота + 1 ртуть.
+  - doc_id: hota_doc:en:town-gameplay/conflux
+    quote: Cost of Phoenixes increased from 2000 gold + 1 mercury to 3000 gold + 1 mercury.
+  entities:
+  - creature:phoenix
+  notes: обе цены в одной ячейке таблицы FizMiG
+- id: q112
+  category: version
+  question: Сколько стоит нанять Феникса в HotA?
+  question_en: How much does a Phoenix cost in HotA?
+  version: HotA
+  answer: 3000 золота и 1 ртуть.
+  other_version_answer: 2000 золота и 1 ртуть (SoD)
+  evidence:
+  - doc_id: fizmig:3.1/Существа_Сопряжения
+    quote: Феникс | 7 | 30 | 40 | 21 | 18 | 200 | 21 | [SoD] 2 | 3000 / [SoD] 2000 | 1 ртуть
+  - doc_id: hota_doc:ru:town-gameplay/conflux
+    quote: Цена найма Фениксов увеличена с 2000 золота + 1 ртуть до 3000 золота + 1 ртуть.
+  - doc_id: hota_doc:en:town-gameplay/conflux
+    quote: Cost of Phoenixes increased from 2000 gold + 1 mercury to 3000 gold + 1 mercury.
+  other_version_evidence:
+  - doc_id: fizmig:3.1/Существа_Сопряжения
+    quote: Феникс | 7 | 30 | 40 | 21 | 18 | 200 | 21 | [SoD] 2 | 3000 / [SoD] 2000 | 1 ртуть
+  entities:
+  - creature:phoenix
+  notes: обе цены в одной ячейке таблицы FizMiG
+- id: q113
+  category: version
+  question: Какой урон наносит Армагеддон в SoD?
+  question_en: How much damage does Armageddon deal in SoD?
+  version: SoD
+  answer: СМ × 50 + 30 / 60 / 120 в зависимости от уровня Магии огня.
+  other_version_answer: СМ × 40 + 30 / 60 / 120 (HotA)
+  evidence:
+  - doc_id: fizmig:2.1/Магия_огня
+    quote: Армагеддон наносит СМ*50+30, СМ*50+60 или СМ*50+120 урона
+  other_version_evidence:
+  - doc_id: fizmig:2.1/Магия_огня
+    quote: Наносит СМ*40 + 30 урона всем существам на поле боя.
+  - doc_id: hota_doc:ru:general-gameplay/spells
+    quote: Урон заклинания Армагеддон уменьшен с 50*(сила магии) + 30/30/60/120 до 40*(сила магии) + 30/30/60/120.
+  - doc_id: hota_doc:en:general-gameplay/spells
+    quote: The damage of Armageddon spell reduced form 50*(spell power) + 30/30/60/120 to 40*(spell power) + 30/30/60/120.
+  entities:
+  - spell:armageddon
+- id: q114
+  category: version
+  question: Какой урон наносит Армагеддон в HotA?
+  question_en: How much damage does Armageddon deal in HotA?
+  version: HotA
+  answer: СМ × 40 + 30 / 60 / 120 в зависимости от уровня Магии огня.
+  other_version_answer: СМ × 50 + 30 / 60 / 120 (SoD)
+  evidence:
+  - doc_id: fizmig:2.1/Магия_огня
+    quote: Наносит СМ*40 + 30 урона всем существам на поле боя.
+  - doc_id: hota_doc:ru:general-gameplay/spells
+    quote: Урон заклинания Армагеддон уменьшен с 50*(сила магии) + 30/30/60/120 до 40*(сила магии) + 30/30/60/120.
+  - doc_id: hota_doc:en:general-gameplay/spells
+    quote: The damage of Armageddon spell reduced form 50*(spell power) + 30/30/60/120 to 40*(spell power) + 30/30/60/120.
+  other_version_evidence:
+  - doc_id: fizmig:2.1/Магия_огня
+    quote: Армагеддон наносит СМ*50+30, СМ*50+60 или СМ*50+120 урона
+  entities:
+  - spell:armageddon
+- id: q115
+  category: version
+  question: Сколько золота и дней нужно, чтобы отстроить жилище 7 уровня в Башне в SoD?
+  question_en: How much gold and how many days does it take to build the level 7 dwelling in a Tower town in SoD?
+  version: SoD
+  answer: 19500 золота (с учётом всех требуемых строений) и 7 дней; нужны Алтарь желаний и Золотой павильон.
+  other_version_answer: 14000 золота и 5 дней (HotA)
+  evidence:
+  - doc_id: fizmig:6.2/БАШНЯ~2
+    quote: '| 7 | 19500 / 35 / 45 / 7 / 7 / 13 / 23 | 7 | Алтарь желаний, Золотой павильон |'
+  other_version_evidence:
+  - doc_id: fizmig:6.2/БАШНЯ
+    quote: '| 7 | 14000 / 25 / 35 / 2 / 2 / 8 / 18 | 5 | Золотой павильон |'
+  entities:
+  - town:tower
+  notes: стоимость накопительная; порядок ресурсов после золота не проверен
+- id: q116
+  category: version
+  question: Сколько золота и дней нужно, чтобы отстроить жилище 7 уровня в Башне в HotA?
+  question_en: How much gold and how many days does it take to build the level 7 dwelling in a Tower town in HotA?
+  version: HotA
+  answer: 14000 золота (с учётом всех требуемых строений) и 5 дней; нужен Золотой павильон.
+  other_version_answer: 19500 золота и 7 дней (SoD)
+  evidence:
+  - doc_id: fizmig:6.2/БАШНЯ
+    quote: '| 7 | 14000 / 25 / 35 / 2 / 2 / 8 / 18 | 5 | Золотой павильон |'
+  other_version_evidence:
+  - doc_id: fizmig:6.2/БАШНЯ~2
+    quote: '| 7 | 19500 / 35 / 45 / 7 / 7 / 13 / 23 | 7 | Алтарь желаний, Золотой павильон |'
+  entities:
+  - town:tower
+  notes: стоимость накопительная; порядок ресурсов после золота не проверен
+- id: q117
+  category: version
+  question: Какие стартовые вторичные навыки у Брона в SoD?
+  question_en: What are Bron's starting skills in SoD?
+  version: SoD
+  answer: Доспехи и Сопротивление.
+  other_version_answer: Доспехи и Помехи (HotA)
+  evidence:
+  - doc_id: fizmig:1.2/КРЕПОСТЬ._Повелители_зверей
+    quote: Брон | Василиски | - | Доспехи Помехи [SoD] Сопротивление
+  other_version_evidence:
+  - doc_id: hota_doc:ru:town-gameplay/fortress
+    quote: Стартовый навык героя Брон изменён с сопротивления на помехи.
+  - doc_id: hota_doc:en:town-gameplay/fortress
+    quote: Bron starting skill was changed from Resistance to Interference.
+  entities:
+  - hero:bron
+- id: q118
+  category: version
+  question: Какие стартовые вторичные навыки у Брона в HotA?
+  question_en: What are Bron's starting skills in HotA?
+  version: HotA
+  answer: Доспехи и Помехи (Сопротивление заменено на Помехи).
+  other_version_answer: Доспехи и Сопротивление (SoD)
+  evidence:
+  - doc_id: hota_doc:ru:town-gameplay/fortress
+    quote: Стартовый навык героя Брон изменён с сопротивления на помехи.
+  - doc_id: hota_doc:en:town-gameplay/fortress
+    quote: Bron starting skill was changed from Resistance to Interference.
+  - doc_id: fizmig:1.2/КРЕПОСТЬ._Повелители_зверей
+    quote: Брон | Василиски | - | Доспехи Помехи [SoD] Сопротивление
+  other_version_evidence:
+  - doc_id: fizmig:1.2/КРЕПОСТЬ._Повелители_зверей
+    quote: Брон | Василиски | - | Доспехи Помехи [SoD] Сопротивление
+  entities:
+  - hero:bron
+- id: q119
+  category: multi_hop
+  question: Какая скорость у существ, которых усиливает специализация Генриетты?
+  question_en: What speed do the creatures boosted by Henrietta's specialty have?
+  version: null
+  answer: 'Генриетта специализируется на Полуросликах: +1 к скорости. Полурослик: 5 + 1 = 6; Полурослик-гренадёр: 6 + 1 = 7.'
+  evidence:
+  - doc_id: hota_doc:ru:factory/heroes/henrietta
+    quote: 'Специализация: Полурослики. Увеличивает скорость Полуросликов и Полуросликов-Гренадёров на 1'
+    fact: специализация
+  - doc_id: hota_doc:en:factory/heroes/henrietta
+    quote: Increases Speed of any Halflings or Halfling Grenadiers by 1
+    fact: специализация
+  - doc_id: fizmig:3.1/Существа_Фабрики
+    quote: Полурослик | 1 | 1 | 3 | 4 | 2 | 4 | 5 | 15 | 40
+    fact: Полурослик
+  - doc_id: fizmig:3.1/Существа_Фабрики
+    quote: Полурослик-гренадёр | 1 | 2 | 3 | 5 | 2 | 4 | 6 | 15 | 60
+    fact: Полурослик-гренадёр
+  - doc_id: fizmig:1.2/ФАБРИКА._Наёмники
+    quote: Генриетта | Полурослики | - | Лидерство Удача | 1700
+    fact: специализация
+  - doc_id: fizmig:7.2/ФАБРИКА
+    quote: 'Атака: 4 5 Защита: 2 2 Здоровье: 4 4 Скорость: 5 6'
+    fact: Полурослик
+  - doc_id: fizmig:7.2/ФАБРИКА
+    quote: 'Атака: 4 5 Защита: 2 2 Здоровье: 4 4 Скорость: 5 6'
+    fact: Полурослик-гренадёр
+  entities:
+  - hero:henrietta
+  - creature:halfling
+- id: q120
+  category: multi_hop
+  question: Сколько маны стоит заклинание, на котором специализируется Аделаида?
+  question_en: How much mana does the spell Adelaide specializes in cost?
+  version: null
+  answer: Аделаида — специалист по Кольцу холода; оно стоит 12 маны.
+  evidence:
+  - doc_id: fizmig:1.3/Специалисты_по_заклинаниям
+    quote: Кольцо холода | [HotA] Аделаида Глаций | Специализация увеличивает урон Кольца холода на 10%
+    fact: специализация
+  - doc_id: fizmig:2.1/Магия_воды
+    quote: Кольцо холода* (ударное) (магия холода) | 3 | Б | 12 |
+    fact: цена Кольца холода
+  - doc_id: fizmig:1.2/ЗАМОК._Священники
+    quote: Аделаида | Кольцо холода | Кольцо холода
+    fact: специализация
+  entities:
+  - hero:adelaide
+  - spell:frost-ring
+- id: q121
+  category: multi_hop
+  question: Какая скорость у существ, на которых специализируется Эдрик?
+  question_en: What speed do the creatures Edric specializes in have?
+  version: null
+  answer: 'Эдрик — специалист по Грифонам: у Грифона скорость 6, у Королевского грифона 9; специализация по существу добавляет им +1.'
+  evidence:
+  - doc_id: fizmig:1.3/Специалисты_по_существам
+    quote: Грифон Королевский грифон | 8 / 8 9 / 9 | Эдрик
+    fact: специализация
+  - doc_id: fizmig:3.1/Существа_Замка
+    quote: Грифон | 3 | 3 | 6 | 8 | 8 | 25 | 6 | 7 | 200
+    fact: Грифон
+  - doc_id: fizmig:3.1/Существа_Замка
+    quote: Королевский грифон | 3 | 3 | 6 | 9 | 9 | 25 | 9 | 7 | 240
+    fact: Королевский грифон
+  - doc_id: fizmig:2.2/МЕДЛИТЕЛЬНОСТЬ
+    quote: Специализация по существу (+1 к скорости профильных существ)
+    fact: бонус специализации
+  - doc_id: fizmig:1.3/Специалисты_по_существам
+    quote: повышает скорость профильного существа в армии, включая улучшенное, на 1
+    fact: бонус специализации
+  - doc_id: fizmig:1.3/Специалисты_по_существам
+    quote: Общим бонусом для специализаций по существам является повышение скорости на 1
+    fact: бонус специализации
+  - doc_id: fizmig:7.2/ЗАМОК
+    quote: 'Атака: 8 9 Защита: 8 9 Здоровье: 25 25 Скорость: 6 9'
+    fact: Грифон
+  - doc_id: fizmig:7.2/ЗАМОК
+    quote: 'Атака: 8 9 Защита: 8 9 Здоровье: 25 25 Скорость: 6 9'
+    fact: Королевский грифон
+  - doc_id: fizmig:1.2/ЗАМОК._Рыцари
+    quote: Эдрик | Грифоны
+    fact: специализация
+  entities:
+  - hero:edric
+  - creature:griffin
+- id: q122
+  category: multi_hop
+  question: Какая защита будет у Аспида после Преобразователя скелетов?
+  question_en: What defense does a Haspid have after going through the Skeleton Transformer?
+  version: null
+  answer: Аспид превращается в Костяного дракона, у которого защита 15.
+  evidence:
+  - doc_id: hota_doc:ru:cove/units/haspid
+    quote: Превращается в Костяного Дракона Преобразователем Скелетов.
+    fact: превращение
+  - doc_id: hota_doc:en:cove/units/haspid
+    quote: Turns into a Bone Dragon with Skeleton Transformer.
+    fact: превращение
+  - doc_id: fizmig:3.1/Существа_Некрополиса
+    quote: Костяной дракон | 7 | 25 | 50 | 17 | 15 | 150 | 9 | 1 | 1800
+    fact: защита Костяного дракона
+  - doc_id: fizmig:7.2/НЕКРОПОЛИС
+    quote: 'Атака: 17 19 Защита: 15 17 Здоровье: 150 200 Скорость: 9 14'
+    fact: защита Костяного дракона
+  entities:
+  - creature:haspid
+  - creature:bone-dragon
+  - map_object:skeleton-transformer
+- id: q123
+  category: multi_hop
+  question: Сколько здоровья будет у Архангела, если герой носит Кольцо жизни и Склянку жизненной силы?
+  question_en: How much health will an Archangel have if the hero wears the Ring of Life and the Vial of Lifeblood?
+  version: null
+  answer: 250 + 1 + 2 = 253.
+  evidence:
+  - doc_id: fizmig:3.1/Существа_Замка
+    quote: Архангел | 7 | 50 | 50 | 30 | 30 | 250
+    fact: здоровье Архангела
+  - doc_id: fizmig:4.1/Артефакты,_влияющие_на_здоровье_существ
+    quote: Кольцо жизни | 5000 | Кольцо | Малый | +1 к здоровью всех существ героя.
+    fact: Кольцо жизни
+  - doc_id: fizmig:4.1/Артефакты,_влияющие_на_здоровье_существ
+    quote: Склянка жизненной силы | 10000 | Разное | Великий | +2 к здоровью всех существ героя.
+    fact: Склянка жизненной силы
+  - doc_id: fizmig:7.2/ЗАМОК
+    quote: 'Атака: 20 30 Защита: 20 30 Здоровье: 200 250 Скорость: 12 18'
+    fact: здоровье Архангела
+  entities:
+  - creature:archangel
+  - artifact:ring-of-life
+  - artifact:vial-of-lifeblood
+- id: q124
+  category: multi_hop
+  question: Сколько очков хода по суше вместе дают Перчатки всадника и Сапоги-скороходы в HotA?
+  question_en: How many land movement points do the Equestrian's Gloves and the Boots of Speed give together in HotA?
+  version: HotA
+  answer: 200 + 400 = 600 очков хода в день.
+  other_version_answer: 300 + 600 = 900 (SoD)
+  evidence:
+  - doc_id: fizmig:4.1/Артефакты,_влияющие_на_скорость_существ_или_очки_хода_героя
+    quote: Перчатки всадника | 3000 | Кольцо | Малый | +200 очков хода по суше к ежедневному запасу героя
+    fact: Перчатки всадника
+  - doc_id: fizmig:4.1/Артефакты,_влияющие_на_скорость_существ_или_очки_хода_героя
+    quote: Сапоги-скороходы Сапоги скорости | 6000 | Ноги | Малый | +400 очков хода по суше к ежедневному запасу героя
+    fact: Сапоги-скороходы
+  - doc_id: fizmig:5.5/ЗАПАС_ХОДА
+    quote: '| Перчатки всадника | +200 по суше [SoD] +300 по суше |'
+    fact: Перчатки всадника
+  - doc_id: fizmig:5.5/ЗАПАС_ХОДА
+    quote: '| Сапоги-скороходы | +400 по суше [SoD] +600 по суше |'
+    fact: Сапоги-скороходы
+  other_version_evidence:
+  - doc_id: fizmig:4.1/Артефакты,_влияющие_на_скорость_существ_или_очки_хода_героя
+    quote: '[SoD] +300 очков хода по суше'
+  - doc_id: fizmig:4.1/Артефакты,_влияющие_на_скорость_существ_или_очки_хода_героя
+    quote: '[SoD] +600 очков хода по суше'
+  entities:
+  - artifact:equestrian-s-gloves
+  - artifact:boots-of-speed
+- id: q125
+  category: multi_hop
+  question: На сколько процентов растёт урон в ближнем бою у Тавина 10 уровня с его стартовым Нападением?
+  question_en: By what percentage does a level 10 Tavin with his starting Offense raise melee damage?
+  version: null
+  answer: 'Стартовое Нападение базовое: 10%. Специализация: ×(1 + 10 × 0,05) = ×1,5. Итого +15%.'
+  evidence:
+  - doc_id: hota_doc:ru:factory/heroes/tavin
+    quote: 'Нападение: базовый уровень.'
+    fact: стартовое Нападение
+  - doc_id: hota_doc:ru:factory/heroes/tavin
+    quote: Увеличивает эффект навыка нападения на 5% за каждый уровень героя.
+    fact: специализация
+  - doc_id: fizmig:1.3/Специалисты_по_вторичным_навыкам
+    quote: k – увеличение наносимого существами урона в ближнем бою, равное 10%, 20% или 30% в зависимости от уровня Нападения.
+    fact: Нападение 10%
+  - doc_id: hota_doc:en:factory/heroes/tavin
+    quote: 'Offense: basic.'
+    fact: стартовое Нападение
+  - doc_id: fizmig:1.2/ФАБРИКА._Наёмники
+    quote: Тавин | Нападение | - | Нападение Разведка | 1560
+    fact: стартовое Нападение
+  - doc_id: hota_doc:en:factory/heroes/tavin
+    quote: Receives a 5% per level bonus to Offense skill percentage.
+    fact: специализация
+  - doc_id: fizmig:1.6/НАПАДЕНИЕ_ПРОТИВ_ДОСПЕХОВ
+    quote: Итоговый бонус навыка будет равен k * (1 + N * 0,05), где k – процент навыка; N – уровень героя.
+    fact: специализация
+  - doc_id: fizmig:1.6
+    quote: '| Нападение* Оружие | Базовый наносимый существами урон | +10% к наносимому существами урону в ближнем бою |'
+    fact: Нападение 10%
+  - doc_id: fizmig:1.2/ФАБРИКА._Наёмники
+    quote: Тавин | Нападение
+    fact: специализация
+  entities:
+  - hero:tavin
+  - skill:offense
+- id: q126
+  category: multi_hop
+  question: Какая скорость у существ, на которых специализируется Валеска?
+  question_en: What speed do the creatures Valeska specializes in have?
+  version: null
+  answer: 'Валеска — специалист по Арбалетчикам: у Арбалетчика скорость 4, у Искусного арбалетчика 6; специализация по существу добавляет им +1.'
+  evidence:
+  - doc_id: fizmig:1.2/ЗАМОК._Рыцари
+    quote: Валеска | Арбалетчики
+    fact: специализация
+  - doc_id: fizmig:3.1/Существа_Замка
+    quote: Арбалетчик | 2 | 2 | 3 | 6 | 3 | 10 | 4 | 9 | 100
+    fact: Арбалетчик
+  - doc_id: fizmig:3.1/Существа_Замка
+    quote: Искусный арбалетчик | 2 | 2 | 3 | 6 | 3 | 10 | 6 | 9 | 150
+    fact: Искусный арбалетчик
+  - doc_id: fizmig:2.2/МЕДЛИТЕЛЬНОСТЬ
+    quote: Специализация по существу (+1 к скорости профильных существ)
+    fact: бонус специализации
+  - doc_id: fizmig:1.3/Специалисты_по_существам
+    quote: повышает скорость профильного существа в армии, включая улучшенное, на 1
+    fact: бонус специализации
+  - doc_id: fizmig:1.3/Специалисты_по_существам
+    quote: Общим бонусом для специализаций по существам является повышение скорости на 1
+    fact: бонус специализации
+  - doc_id: fizmig:7.2/ЗАМОК
+    quote: 'Атака: 6 6 Защита: 3 3 Здоровье: 10 10 Скорость: 4 6'
+    fact: Арбалетчик
+  - doc_id: fizmig:7.2/ЗАМОК
+    quote: 'Атака: 6 6 Защита: 3 3 Здоровье: 10 10 Скорость: 4 6'
+    fact: Искусный арбалетчик
+  - doc_id: fizmig:1.3/Специалисты_по_существам
+    quote: Арбалетчик Искусный арбалетчик | 6 / 3 | Валеска
+    fact: специализация
+  entities:
+  - hero:valeska
+  - creature:archer
+  - creature:marksman
+- id: q127
+  category: multi_hop
+  question: Какая скорость будет у Механиков под командованием Сэм?
+  question_en: What speed do Mechanics have under Sam's command?
+  version: null
+  answer: 'Базовая скорость Механика 6, специализация Сэм даёт +1: итого 7 (у Инженеров 7 + 1 = 8).'
+  evidence:
+  - doc_id: hota_doc:ru:factory/heroes/sam
+    quote: 'Специализация: Механики. Увеличивает скорость Механиков и Инженеров на 1'
+    fact: специализация
+  - doc_id: hota_doc:en:factory/heroes/sam
+    quote: Increases Speed of any Mechanics or Engineers by 1
+    fact: специализация
+  - doc_id: fizmig:3.1/Существа_Фабрики
+    quote: Механик | 2 | 3 | 4 | 6 | 5 | 14 | 6 | 8 | 140
+    fact: скорость Механика
+  - doc_id: hota_doc:ru:factory/units/mechanic
+    quote: 'Здоровье: 14. - Скорость: 6.'
+    fact: скорость Механика
+  - doc_id: fizmig:7.2/ФАБРИКА
+    quote: 'Атака: 6 7 Защита: 5 5 Здоровье: 14 16 Скорость: 6 7'
+    fact: скорость Механика
+  - doc_id: fizmig:1.2/ФАБРИКА._Наёмники
+    quote: Сэм | Механики
+    fact: специализация
+  - doc_id: fizmig:1.3/Специалисты_по_существам
+    quote: Механик Инженер | 6 / 5 7 / 5 | [HotA] Сэм
+    fact: специализация
+  entities:
+  - hero:sam
+  - creature:mechanic
+- id: q128
+  category: multi_hop
+  question: На сколько клеток стартовый навык и специализация увеличивают обзор Мириам 12 уровня?
+  question_en: By how many cells do her starting skill and specialty extend a level 12 Miriam's sight?
+  version: HotA
+  answer: Базовая Разведка в HotA даёт +1; специализация — +1 за каждые 6 уровней, то есть +2. Итого +3 клетки.
+  evidence:
+  - doc_id: hota_doc:ru:cove/heroes/miriam
+    quote: 'Специализация: Разведка. При наличии навыка разведки увеличивает радиус обзора на 1 за каждые 6 уровней героя.'
+    fact: специализация
+  - doc_id: hota_doc:ru:cove/heroes/miriam
+    quote: 'Разведка: базовый уровень.'
+    fact: стартовая Разведка
+  - doc_id: hota_doc:en:cove/heroes/miriam
+    quote: Increases the scouting range by 1 for every 6 levels of the hero
+    fact: специализация
+  - doc_id: hota_doc:ru:general-gameplay/secondary-skills
+    quote: Навык разведка увеличивает радиус обзора героя на 1/3/5 вместо 1/2/3.
+    fact: Разведка в HotA
+  - doc_id: hota_doc:en:cove/heroes/miriam
+    quote: 'Scouting: basic.'
+    fact: стартовая Разведка
+  - doc_id: fizmig:1.2/ПРИЧАЛ._Капитаны
+    quote: Мириам | Разведка | - | Логистика Разведка | 1711
+    fact: стартовая Разведка
+  - doc_id: fizmig:1.3/Специалисты_по_вторичным_навыкам
+    quote: '[HotA] Разведка | [HotA] Мириам Беатрис Вайнона | Специализация увеличивает радиус обзора героя на 1 клетку каждые 6 уровней, начиная с уровня 6.'
+    fact: специализация
+  - doc_id: hota_doc:en:general-gameplay/secondary-skills
+    quote: Scouting skill now adds +1/+3/+5 cells to hero sight radius instead of +1/+2+/3.
+    fact: Разведка в HotA
+  - doc_id: fizmig:1.2/ПРИЧАЛ._Капитаны
+    quote: Мириам | Разведка
+    fact: специализация
+  entities:
+  - hero:miriam
+  - skill:scouting
+- id: q129
+  category: multi_hop
+  question: Что даёт строение Грааля в городе, где нанимают Аспидов?
+  question_en: What does the Grail building of the town that recruits Haspids give?
+  version: null
+  answer: 'Аспиды — существа Причала; его Грааль — Путеводная звезда: +5000 золота в день, прирост ×1,5, любая земля становится родной для существ Причала.'
+  evidence:
+  - doc_id: fizmig:3.1/Существа_Причала
+    quote: Аспид | 7 | 30 | 55 | 29 | 20 | 300 | 12 | 1 | 4000 | 2 серы
+    fact: город Аспидов
+  - doc_id: hota_doc:ru:cove/structures/lodestar
+    quote: Приносит 5000 золота в день, увеличивает прирост существ в 1.5 раза (с округлением вниз), а также делает любую землю для всех дружественных и вражеских существ Причала родной
+    fact: Путеводная звезда
+  - doc_id: hota_doc:en:cove/structures/lodestar
+    quote: Makes any terrain native to Cove
+    fact: Путеводная звезда
+  - doc_id: fizmig:6.1/ПРИЧАЛ
+    quote: '| Ул.Водоворот змеев | 15000 / 15 / 15 / -20 / -- | Жилище Аспидов |'
+    fact: город Аспидов
+  - doc_id: fizmig:6.1/ПРИЧАЛ
+    quote: Путеводная звезда | +5000 золота в день. +50% к итоговому приросту всех существ города. Любой тип земли становится родным для всех существ Причала на карте
+    fact: Путеводная звезда
+  entities:
+  - creature:haspid
+  - town:cove
+- id: q130
+  category: multi_hop
+  question: Сколько здоровья у одного существа из охраны Нага-банка в варианте с шансом 15%?
+  question_en: How much health does one guard of the Naga Bank have in the 15% variant?
+  version: null
+  answer: Охрана — Наги (5 отрядов по 2); у Наги 110 здоровья.
+  evidence:
+  - doc_id: fizmig:5.1/СОКРОВИЩНИЦЫ
+    quote: '| 15% | 5 по 2 Наги | Охрана: группа (10-19) Наги |'
+    fact: охрана
+  - doc_id: fizmig:3.1/Существа_Башни
+    quote: Нага | 6 | 20 | 20 | 16 | 13 | 110 | 5 | 2 | 1100
+    fact: здоровье Наги
+  - doc_id: fizmig:7.2/БАШНЯ
+    quote: 'Атака: 16 16 Защита: 13 13 Здоровье: 110 110 Скорость: 5 7'
+    fact: здоровье Наги
+  entities:
+  - map_object:naga-bank
+  - creature:naga
+  notes: в таблице два варианта с шансом 15%; во втором есть и Королевы наг (тоже 110 здоровья)
+- id: q131
+  category: multi_hop
+  question: Сколько маны стоит стартовое заклинание Андала?
+  question_en: How much mana does Andal's starting spell cost?
+  version: null
+  answer: Стартовое заклинание — Медлительность, 6 маны.
+  evidence:
+  - doc_id: hota_doc:ru:cove/heroes/andal
+    quote: 'Начальное заклинание: Медлительность.'
+    fact: стартовое заклинание
+  - doc_id: hota_doc:en:cove/heroes/andal
+    quote: 'Starting spell: Slow.'
+    fact: стартовое заклинание
+  - doc_id: fizmig:2.1/Магия_земли
+    quote: Медлительность* | 1 | Б | 6 | СМ |
+    fact: цена Медлительности
+  - doc_id: fizmig:1.2/ПРИЧАЛ._Навигаторы
+    quote: Андал | Кристаллы | Медлительность
+    fact: стартовое заклинание
+  entities:
+  - hero:andal
+  - spell:slow
+- id: q132
+  category: multi_hop
+  question: Какого уровня стартовое заклинание Вехр и сколько маны оно стоит?
+  question_en: What level is Vehr's starting spell and how much mana does it cost?
+  version: null
+  answer: 'Просмотр земли: заклинание 1 уровня, 2 маны.'
+  evidence:
+  - doc_id: hota_doc:ru:bulwark/heroes/vehr
+    quote: 'Начальное заклинание: Просмотр Земли.'
+    fact: стартовое заклинание
+  - doc_id: hota_doc:en:bulwark/heroes/vehr
+    quote: 'Starting spell: View Earth.'
+    fact: стартовое заклинание
+  - doc_id: fizmig:2.1/Магия_земли
+    quote: Просмотр земли | 1 | П | 2 | - |
+    fact: Просмотр земли
+  - doc_id: fizmig:1.2/КРОНВЕРК._Старейшины
+    quote: Вехр | Золото | Просмотр земли
+    fact: стартовое заклинание
+  entities:
+  - hero:vehr
+  - spell:view-earth
+- id: q133
+  category: multi_hop
+  question: Сколько здоровья у существ, которых создаёт Преобразователь скелетов?
+  question_en: How much health do the creatures made by the Skeleton Transformer have?
+  version: null
+  answer: Он превращает существ в Скелетов; у Скелета 6 здоровья.
+  evidence:
+  - doc_id: hota_doc:ru:objects-on-the-map/skeleton-transformer
+    quote: Позволяет превращать любых существ в Скелетов.
+    fact: превращение
+  - doc_id: hota_doc:en:objects-on-the-map/skeleton-transformer
+    quote: A visiting hero will be allowed to turn any creatures into Skeletons.
+    fact: превращение
+  - doc_id: fizmig:3.1/Существа_Некрополиса
+    quote: Скелет | 1 | 1 | 3 | 5 | 4 | 6 | 4 | 12 | 60
+    fact: здоровье Скелета
+  - doc_id: fizmig:7.2/НЕКРОПОЛИС
+    quote: 'Атака: 5 6 Защита: 4 6 Здоровье: 6 6 Скорость: 4 5'
+    fact: здоровье Скелета
+  entities:
+  - map_object:skeleton-transformer
+  - creature:skeleton
+- id: q134
+  category: no_answer
+  question: Сколько стоит Heroes of Might and Magic III Complete в Steam?
+  question_en: How much does Heroes of Might and Magic III Complete cost on Steam?
+  version: null
+  answer: 'Ответа нет в корпусе: цен и магазинов в нём нет.'
+  evidence: []
+  entities: []
+- id: q135
+  category: no_answer
+  question: Есть ли официальная версия Horn of the Abyss для Android?
+  question_en: Is there an official Horn of the Abyss version for Android?
+  version: null
+  answer: 'Ответа нет в корпусе: мобильные платформы не описаны.'
+  evidence: []
+  entities: []
+- id: q136
+  category: no_answer
+  question: Кто написал музыку к Heroes of Might and Magic III?
+  question_en: Who composed the music for Heroes of Might and Magic III?
+  version: null
+  answer: 'Ответа нет в корпусе: об авторах музыки ничего нет.'
+  evidence: []
+  entities: []
+- id: q137
+  category: no_answer
+  question: Какие характеристики у Драколича?
+  question_en: What are the Dracolich's stats?
+  version: null
+  answer: 'Ответа нет в корпусе: такого существа в Heroes 3 и HotA нет.'
+  evidence: []
+  entities: []
+- id: q138
+  category: no_answer
+  question: Что даёт артефакт Экскалибур?
+  question_en: What does the Excalibur artifact give?
+  version: null
+  answer: 'Ответа нет в корпусе: такого артефакта нет.'
+  evidence: []
+  entities: []
+- id: q139
+  category: no_answer
+  question: Сколько здоровья у Огненного дракона?
+  question_en: How much health does a Fire Dragon have?
+  version: null
+  answer: 'Ответа нет в корпусе: такого существа нет.'
+  evidence: []
+  entities: []
+  notes: в корпусе есть бета-имя Fire Dragon Flies (Стрекозы), это не дракон
+- id: q140
+  category: no_answer
+  question: Какие заклинания входят в школу Магии света?
+  question_en: Which spells belong to the school of Light Magic?
+  version: null
+  answer: 'Ответа нет в корпусе: в Heroes 3 четыре школы магии, Магии света среди них нет.'
+  evidence: []
+  entities: []
+- id: q141
+  category: no_answer
+  question: Где в Heroes 3 добывают мифрил?
+  question_en: Where do you mine mithril in Heroes 3?
+  version: null
+  answer: 'Ответа нет в корпусе: мифрила среди ресурсов нет.'
+  evidence: []
+  entities: []
+- id: q142
+  category: no_answer
+  question: Выходила ли Heroes of Might and Magic III на PlayStation?
+  question_en: Was Heroes of Might and Magic III released on PlayStation?
+  version: null
+  answer: 'Ответа нет в корпусе: консольные версии не описаны.'
+  evidence: []
+  entities: []
+- id: q143
+  category: no_answer
+  question: Какая оценка у Heroes 3 на Metacritic?
+  question_en: What is Heroes 3's Metacritic score?
+  version: null
+  answer: 'Ответа нет в корпусе: оценок прессы нет.'
+  evidence: []
+  entities: []
+- id: q144
+  category: no_answer
+  question: Какие характеристики у Кракена?
+  question_en: What are the Kraken's stats?
+  version: null
+  answer: 'Ответа нет в корпусе: такого существа нет.'
+  evidence: []
+  entities: []
+- id: q145
+  category: no_answer
+  question: Чем система навыков Heroes VI отличается от Heroes VII?
+  question_en: How does the skill system of Heroes VI differ from Heroes VII?
+  version: null
+  answer: 'Ответа нет в корпусе: другие части серии не описаны.'
+  evidence: []
+  entities: []
+- id: q146
+  category: no_answer
+  question: Каким богам-драконам поклоняются в мире Асхан?
+  question_en: Which dragon gods are worshipped in Ashan?
+  version: null
+  answer: 'Ответа нет в корпусе: мир Асхан относится к другим частям серии.'
+  evidence: []
+  entities: []
+- id: q147
+  category: no_answer
+  question: Сколько здоровья у Дракона хаоса?
+  question_en: How much health does a Chaos Dragon have?
+  version: null
+  answer: 'Ответа нет в корпусе: такого существа нет.'
+  evidence: []
+  entities: []
+- id: q148
+  category: no_answer
+  question: Какие существа есть у фракции Сильван?
+  question_en: Which creatures does the Sylvan faction have?
+  version: null
+  answer: 'Ответа нет в корпусе: такой фракции в Heroes 3 нет.'
+  evidence: []
+  entities: []
+- id: q149
+  category: no_answer
+  question: Как установить HotA на iPhone?
+  question_en: How do you install HotA on an iPhone?
+  version: null
+  answer: 'Ответа нет в корпусе: мобильные платформы не описаны.'
+  evidence: []
+  entities: []
+- id: q150
+  category: no_answer
+  question: Сколько стоит лицензионная копия Heroes 3 в рублях?
+  question_en: How much does a licensed copy of Heroes 3 cost in rubles?
+  version: null
+  answer: 'Ответа нет в корпусе: цен нет.'
+  evidence: []
+  entities: []
+- id: q151
+  category: no_answer
+  question: 'Когда выходит Heroes of Might and Magic: Olden Era?'
+  question_en: 'When does Heroes of Might and Magic: Olden Era come out?'
+  version: null
+  answer: 'Ответа нет в корпусе: другие игры серии не описаны.'
+  evidence: []
+  entities: []
+- id: q152
+  category: no_answer
+  question: Что делает заклинание Небесный щит?
+  question_en: What does the Celestial Shield spell do?
+  version: null
+  answer: 'Ответа нет в корпусе: такого заклинания нет.'
+  evidence: []
+  entities: []
+- id: q153
+  category: no_answer
+  question: Кто был сценаристом кампаний Heroes 3?
+  question_en: Who wrote the Heroes 3 campaign scripts?
+  version: null
+  answer: 'Ответа нет в корпусе: авторы сюжета не указаны.'
+  evidence: []
+  entities: []
+- id: q154
+  category: no_answer
+  question: Какие характеристики у Самурая в HotA?
+  question_en: What are the Samurai's stats in HotA?
+  version: null
+  answer: 'Ответа нет в корпусе: такого существа нет.'
+  evidence: []
+  entities: []
+- id: q155
+  category: no_answer
+  question: Какой урон у лазерной пушки Фабрики?
+  question_en: How much damage does the Factory's laser cannon deal?
+  version: null
+  answer: 'Ответа нет в корпусе: у Фабрики есть Пушка и Тепловой луч, но не лазерная пушка.'
+  evidence: []
+  entities: []
+  notes: 'ловушка: похожие сущности (Пушка, Тепловой луч) в корпусе есть'
+- id: q156
+  category: no_answer
+  question: Сколько стоит подписка на HotA в долларах?
+  question_en: How much does a HotA subscription cost in dollars?
+  version: null
+  answer: 'Ответа нет в корпусе: цен нет.'
+  evidence: []
+  entities: []
+- id: q157
+  category: no_answer
+  question: Какие ниндзя-юниты есть в Heroes 3?
+  question_en: Which ninja units are there in Heroes 3?
+  version: null
+  answer: 'Ответа нет в корпусе: таких существ нет.'
+  evidence: []
+  entities: []

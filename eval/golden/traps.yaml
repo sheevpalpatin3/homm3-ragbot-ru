@@ -1,0 +1,273 @@
+# Questions about entities that do not exist, each named like one that does; built by
+# scripts/build_traps.py. Do not edit by hand: change the script and rebuild.
+questions:
+- id: t001
+  category: no_answer
+  question: Сколько здоровья у Ледяного дракона?
+  question_en: How much health does the Ice Dragon have?
+  version: null
+  answer: 'Ответа нет в корпусе: такого существа нет.'
+  notes: 'похожие: Лазурный, Кристальный дракон'
+  evidence: []
+  entities: []
+- id: t002
+  category: no_answer
+  question: Какая защита у Огненного голема?
+  question_en: What defense does the Fire Golem have?
+  version: null
+  answer: 'Ответа нет в корпусе: такого существа нет.'
+  notes: 'похожие: Каменный, Железный, Золотой, Алмазный голем'
+  evidence: []
+  entities: []
+- id: t003
+  category: no_answer
+  question: Какая атака у Теневого титана?
+  question_en: What attack does the Shadow Titan have?
+  version: null
+  answer: 'Ответа нет в корпусе: такого существа нет.'
+  notes: 'похожие: Титан, Гигант'
+  evidence: []
+  entities: []
+- id: t004
+  category: no_answer
+  question: Какая скорость у Морского дракона?
+  question_en: What speed does the Sea Dragon have?
+  version: null
+  answer: 'Ответа нет в корпусе: такого существа нет.'
+  notes: 'похожие: Морской змей'
+  evidence: []
+  entities: []
+- id: t005
+  category: no_answer
+  question: Сколько стоит нанять Древнего феникса?
+  question_en: How much does it cost to recruit an Ancient Phoenix?
+  version: null
+  answer: 'Ответа нет в корпусе: такого существа нет.'
+  notes: 'похожие: Феникс, Древний бегемот'
+  evidence: []
+  entities: []
+- id: t006
+  category: no_answer
+  question: Какие способности у Короля бесов?
+  question_en: What abilities does the Imp King have?
+  version: null
+  answer: 'Ответа нет в корпусе: такого существа нет.'
+  notes: 'похожие: Бес, Король минотавров'
+  evidence: []
+  entities: []
+- id: t007
+  category: no_answer
+  question: Сколько здоровья у Боевого грифона?
+  question_en: How much health does the War Griffin have?
+  version: null
+  answer: 'Ответа нет в корпусе: такого существа нет.'
+  notes: 'похожие: Королевский грифон, Боевой единорог'
+  evidence: []
+  entities: []
+- id: t008
+  category: no_answer
+  question: Какая атака у Медного голема?
+  question_en: What attack does the Copper Golem have?
+  version: null
+  answer: 'Ответа нет в корпусе: такого существа нет.'
+  notes: 'похожие: Железный, Золотой голем'
+  evidence: []
+  entities: []
+- id: t009
+  category: no_answer
+  question: Какие способности у Чёрного единорога?
+  question_en: What abilities does the Black Unicorn have?
+  version: null
+  answer: 'Ответа нет в корпусе: такого существа нет.'
+  notes: 'похожие: Единорог, Боевой единорог, Чёрный дракон'
+  evidence: []
+  entities: []
+- id: t010
+  category: no_answer
+  question: Сколько здоровья у Огра-воеводы?
+  question_en: How much health does the Ogre Warlord have?
+  version: null
+  answer: 'Ответа нет в корпусе: такого существа нет.'
+  notes: 'похожие: Огр-маг, Ётун-воевода'
+  evidence: []
+  entities: []
+- id: t011
+  category: no_answer
+  question: Какая скорость у Небесного рыцаря?
+  question_en: What speed does the Sky Knight have?
+  version: null
+  answer: 'Ответа нет в корпусе: такого существа нет.'
+  notes: 'похожие: Чёрный рыцарь, Рыцарь ужаса'
+  evidence: []
+  entities: []
+- id: t012
+  category: no_answer
+  question: Какие заклинания колдует Вампир-маг?
+  question_en: What spells does the Vampire Mage cast?
+  version: null
+  answer: 'Ответа нет в корпусе: такого существа нет.'
+  notes: 'похожие: Вампир-лорд, Маг'
+  evidence: []
+  entities: []
+- id: t013
+  category: no_answer
+  question: Какой урон наносит заклинание Ледяная стена?
+  question_en: How much damage does the Ice Wall spell deal?
+  version: null
+  answer: 'Ответа нет в корпусе: такого заклинания нет.'
+  notes: 'похожие: Огненная стена, Ледяная молния'
+  evidence: []
+  entities: []
+- id: t014
+  category: no_answer
+  question: Что делает заклинание Каменный щит?
+  question_en: What does the Stone Shield spell do?
+  version: null
+  answer: 'Ответа нет в корпусе: такого заклинания нет.'
+  notes: 'похожие: Каменная кожа, Щит'
+  evidence: []
+  entities: []
+- id: t015
+  category: no_answer
+  question: Сколько маны стоит заклинание Огненный дождь?
+  question_en: How much mana does the Fire Rain spell cost?
+  version: null
+  answer: 'Ответа нет в корпусе: такого заклинания нет.'
+  notes: 'похожие: Метеоритный дождь, Огненный шар'
+  evidence: []
+  entities: []
+- id: t016
+  category: no_answer
+  question: Какой урон наносит заклинание Кольцо огня?
+  question_en: How much damage does the Ring of Fire spell deal?
+  version: null
+  answer: 'Ответа нет в корпусе: такого заклинания нет.'
+  notes: 'похожие: Кольцо холода'
+  evidence: []
+  entities: []
+- id: t017
+  category: no_answer
+  question: Каких существ призывает заклинание Призыв драконов?
+  question_en: Which creatures does the Summon Dragons spell summon?
+  version: null
+  answer: 'Ответа нет в корпусе: такого заклинания нет.'
+  notes: 'похожие: Призыв элементалей'
+  evidence: []
+  entities: []
+- id: t018
+  category: no_answer
+  question: На сколько заклинание Ускорение времени повышает скорость?
+  question_en: How much does the Time Haste spell increase speed?
+  version: null
+  answer: 'Ответа нет в корпусе: такого заклинания нет.'
+  notes: 'похожие: Ускорение'
+  evidence: []
+  entities: []
+- id: t019
+  category: no_answer
+  question: Что даёт артефакт Кольцо бессмертия?
+  question_en: What does the Ring of Immortality artifact give?
+  version: null
+  answer: 'Ответа нет в корпусе: такого артефакта нет.'
+  notes: 'похожие: Кольцо жизни, Кольцо жизненной силы'
+  evidence: []
+  entities: []
+- id: t020
+  category: no_answer
+  question: Что даёт артефакт Плащ невидимости?
+  question_en: What does the Cloak of Invisibility artifact give?
+  version: null
+  answer: 'Ответа нет в корпусе: такого артефакта нет.'
+  notes: 'похожие: Плащ короля нежити, Плащ отречения'
+  evidence: []
+  entities: []
+- id: t021
+  category: no_answer
+  question: Какой бонус даёт артефакт Шлем тьмы?
+  question_en: What bonus does the Helm of Darkness artifact give?
+  version: null
+  answer: 'Ответа нет в корпусе: такого артефакта нет.'
+  notes: 'похожие: Шлем хаоса, Вуаль тьмы'
+  evidence: []
+  entities: []
+- id: t022
+  category: no_answer
+  question: Сколько атаки дают Перчатки силы?
+  question_en: How much attack do the Gauntlets of Strength give?
+  version: null
+  answer: 'Ответа нет в корпусе: такого артефакта нет.'
+  notes: 'похожие: Перчатки всадника'
+  evidence: []
+  entities: []
+- id: t023
+  category: no_answer
+  question: Какие заклинания входят в школу Магии хаоса?
+  question_en: Which spells belong to the school of Chaos Magic?
+  version: null
+  answer: 'Ответа нет в корпусе: такой школы магии нет.'
+  notes: 'похожие: Магия огня, воздуха, воды, земли'
+  evidence: []
+  entities: []
+- id: t024
+  category: no_answer
+  question: Что даёт посещение Храма хаоса?
+  question_en: What does visiting the Temple of Chaos give?
+  version: null
+  answer: 'Ответа нет в корпусе: такого объекта нет.'
+  notes: 'похожие: Храм, Храм огня'
+  evidence: []
+  entities: []
+- id: t025
+  category: no_answer
+  question: Какая скорость у существ, на которых специализируется Морвен?
+  question_en: What speed do the creatures Morven specializes in have?
+  version: null
+  answer: 'Ответа нет в корпусе: такого героя нет.'
+  notes: 'форма многошагового вопроса: специализация героя'
+  evidence: []
+  entities: []
+- id: t026
+  category: no_answer
+  question: Сколько маны стоит заклинание, на котором специализируется Ульрих?
+  question_en: How much mana does the spell Ulrich specializes in cost?
+  version: null
+  answer: 'Ответа нет в корпусе: такого героя нет.'
+  notes: 'форма многошагового вопроса: специализация героя'
+  evidence: []
+  entities: []
+- id: t027
+  category: no_answer
+  question: Сколько маны стоит стартовое заклинание Бальтазара?
+  question_en: How much mana does Balthazar's starting spell cost?
+  version: null
+  answer: 'Ответа нет в корпусе: такого героя нет.'
+  notes: 'форма многошагового вопроса: стартовое заклинание героя'
+  evidence: []
+  entities: []
+- id: t028
+  category: no_answer
+  question: Какая скорость у существ, на которых специализируется Изольда?
+  question_en: What speed do the creatures Isolde specializes in have?
+  version: null
+  answer: 'Ответа нет в корпусе: такого героя нет.'
+  notes: 'форма многошагового вопроса: специализация героя'
+  evidence: []
+  entities: []
+- id: t029
+  category: no_answer
+  question: Какая защита будет у отряда «Песчаный дракон» после Преобразователя скелетов?
+  question_en: What defense will a stack of “Sand Dragon” have after the Skeleton Transformer?
+  version: null
+  answer: 'Ответа нет в корпусе: такого существа нет.'
+  notes: 'форма многошагового вопроса: Преобразователь скелетов; похожие: Ржавый, Костяной дракон'
+  evidence: []
+  entities: []
+- id: t030
+  category: no_answer
+  question: Что даёт строение Грааля в городе, где нанимают существо «Каменный тролль»?
+  question_en: What does the Grail structure give in the town where the creature “Stone Troll” is recruited?
+  version: null
+  answer: 'Ответа нет в корпусе: такого существа нет.'
+  notes: 'форма многошагового вопроса: город существа; похожие: Каменный голем, Каменная горгулья'
+  evidence: []
+  entities: []

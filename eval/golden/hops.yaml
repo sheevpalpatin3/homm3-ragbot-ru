@@ -1,0 +1,960 @@
+# Two-hop questions whose second link the question does not name, built by scripts/build_hops.py
+#. Do not edit by hand: change the script and rebuild.
+questions:
+- id: h001
+  category: town_grail
+  question: Что даёт строение Грааля в городе, где нанимают существо «Искусный арбалетчик»?
+  question_en: What does the Grail structure give in the town where the creature “Marksman” is recruited?
+  version: null
+  answer: Искусный арбалетчик — существо города Замок; его строение Грааля — Колосс +2 к боевому духу всех дружественных героев.
+  expect_names:
+  - &id001
+    - Колосс
+  evidence:
+  - doc_id: fizmig:3.1/Существа_Замка
+    quote: Искусный арбалетчик | 2
+    fact: город существа
+  - doc_id: fizmig:4.4/КАК_ПОСТРОИТЬ_ХРАМ_ГРААЛЯ
+    quote: Колосс +2 к боевому духу всех дружественных героев
+    fact: строение Грааля
+  entities:
+  - creature:marksman
+- id: h002
+  category: town_grail
+  question: Что даёт строение Грааля в городе, где нанимают существо «Копейщик»?
+  question_en: What does the Grail structure give in the town where the creature “Pikemen” is recruited?
+  version: null
+  answer: Копейщик — существо города Замок; его строение Грааля — Колосс +2 к боевому духу всех дружественных героев.
+  expect_names:
+  - *id001
+  evidence:
+  - doc_id: fizmig:3.1/Существа_Замка
+    quote: Копейщик | 1
+    fact: город существа
+  - doc_id: fizmig:4.4/КАК_ПОСТРОИТЬ_ХРАМ_ГРААЛЯ
+    quote: Колосс +2 к боевому духу всех дружественных героев
+    fact: строение Грааля
+  entities:
+  - creature:pikemen
+- id: h003
+  category: town_grail
+  question: Что даёт строение Грааля в городе, где нанимают существо «Дендроид»?
+  question_en: What does the Grail structure give in the town where the creature “Dendroid Guard” is recruited?
+  version: null
+  answer: Дендроид — существо города Оплот; его строение Грааля — Хранитель духа +2 к удаче всех дружественных героев.
+  expect_names:
+  - &id002
+    - Хранитель духа
+  evidence:
+  - doc_id: fizmig:3.1/Существа_Оплота
+    quote: Дендроид (Дендроид-страж) | 5
+    fact: город существа
+  - doc_id: fizmig:4.4/КАК_ПОСТРОИТЬ_ХРАМ_ГРААЛЯ
+    quote: Хранитель духа +2 к удаче всех дружественных героев
+    fact: строение Грааля
+  entities:
+  - creature:dendroid-guard
+- id: h004
+  category: town_grail
+  question: Что даёт строение Грааля в городе, где нанимают существо «Боевой единорог»?
+  question_en: What does the Grail structure give in the town where the creature “War Unicorn” is recruited?
+  version: null
+  answer: Боевой единорог — существо города Оплот; его строение Грааля — Хранитель духа +2 к удаче всех дружественных героев.
+  expect_names:
+  - *id002
+  evidence:
+  - doc_id: fizmig:3.1/Существа_Оплота
+    quote: Боевой единорог | 6
+    fact: город существа
+  - doc_id: fizmig:4.4/КАК_ПОСТРОИТЬ_ХРАМ_ГРААЛЯ
+    quote: Хранитель духа +2 к удаче всех дружественных героев
+    fact: строение Грааля
+  entities:
+  - creature:war-unicorn
+- id: h005
+  category: town_grail
+  question: Что даёт строение Грааля в городе, где нанимают существо «Гремлин»?
+  question_en: What does the Grail structure give in the town where the creature “Gremlin” is recruited?
+  version: null
+  answer: Гремлин — существо города Башня; его строение Грааля — Небесный корабль Открывает всю карту..
+  expect_names:
+  - &id003
+    - Небесный корабль
+  evidence:
+  - doc_id: fizmig:3.1/Существа_Башни
+    quote: Гремлин | 1
+    fact: город существа
+  - doc_id: fizmig:4.4/КАК_ПОСТРОИТЬ_ХРАМ_ГРААЛЯ
+    quote: Небесный корабль Открывает всю карту.
+    fact: строение Грааля
+  entities:
+  - creature:gremlin
+- id: h006
+  category: town_grail
+  question: Что даёт строение Грааля в городе, где нанимают существо «Каменная горгулья»?
+  question_en: What does the Grail structure give in the town where the creature “Stone Gargoyle” is recruited?
+  version: null
+  answer: Каменная горгулья — существо города Башня; его строение Грааля — Небесный корабль Открывает всю карту..
+  expect_names:
+  - *id003
+  evidence:
+  - doc_id: fizmig:3.1/Существа_Башни
+    quote: Каменная горгулья | 2
+    fact: город существа
+  - doc_id: fizmig:4.4/КАК_ПОСТРОИТЬ_ХРАМ_ГРААЛЯ
+    quote: Небесный корабль Открывает всю карту.
+    fact: строение Грааля
+  entities:
+  - creature:stone-gargoyle
+- id: h007
+  category: town_grail
+  question: Что даёт строение Грааля в городе, где нанимают существо «Магог»?
+  question_en: What does the Grail structure give in the town where the creature “Magog” is recruited?
+  version: null
+  answer: Магог — существо города Инферно; его строение Грааля — Огненное божество (Бог огня) Каждая неделя становится Неделей
+    беса.
+  expect_names:
+  - &id004
+    - Огненное божество
+    - Бог огня
+  evidence:
+  - doc_id: fizmig:3.1/Существа_Инферно
+    quote: Магог | 2
+    fact: город существа
+  - doc_id: fizmig:4.4/КАК_ПОСТРОИТЬ_ХРАМ_ГРААЛЯ
+    quote: Огненное божество (Бог огня) Каждая неделя становится Неделей беса
+    fact: строение Грааля
+  entities:
+  - creature:magog
+- id: h008
+  category: town_grail
+  question: Что даёт строение Грааля в городе, где нанимают существо «Бес»?
+  question_en: What does the Grail structure give in the town where the creature “Imp” is recruited?
+  version: null
+  answer: Бес — существо города Инферно; его строение Грааля — Огненное божество (Бог огня) Каждая неделя становится Неделей
+    беса.
+  expect_names:
+  - *id004
+  evidence:
+  - doc_id: fizmig:3.1/Существа_Инферно
+    quote: Бес | 1
+    fact: город существа
+  - doc_id: fizmig:4.4/КАК_ПОСТРОИТЬ_ХРАМ_ГРААЛЯ
+    quote: Огненное божество (Бог огня) Каждая неделя становится Неделей беса
+    fact: строение Грааля
+  entities:
+  - creature:imp
+- id: h009
+  category: town_grail
+  question: Что даёт строение Грааля в городе, где нанимают существо «Скелет»?
+  question_en: What does the Grail structure give in the town where the creature “Skeleton” is recruited?
+  version: null
+  answer: Скелет — существо города Некрополис; его строение Грааля — Темница душ +20% к навыку Некромантии всех героев игрока.
+  expect_names:
+  - &id005
+    - Темница душ
+  evidence:
+  - doc_id: fizmig:3.1/Существа_Некрополиса
+    quote: Скелет | 1
+    fact: город существа
+  - doc_id: fizmig:4.4/КАК_ПОСТРОИТЬ_ХРАМ_ГРААЛЯ
+    quote: Темница душ +20% к навыку Некромантии всех героев игрока
+    fact: строение Грааля
+  entities:
+  - creature:skeleton
+- id: h010
+  category: town_grail
+  question: Что даёт строение Грааля в городе, где нанимают существо «Чёрный рыцарь»?
+  question_en: What does the Grail structure give in the town where the creature “Black Knight” is recruited?
+  version: null
+  answer: Чёрный рыцарь — существо города Некрополис; его строение Грааля — Темница душ +20% к навыку Некромантии всех героев
+    игрока.
+  expect_names:
+  - *id005
+  evidence:
+  - doc_id: fizmig:3.1/Существа_Некрополиса
+    quote: Чёрный рыцарь | 6
+    fact: город существа
+  - doc_id: fizmig:4.4/КАК_ПОСТРОИТЬ_ХРАМ_ГРААЛЯ
+    quote: Темница душ +20% к навыку Некромантии всех героев игрока
+    fact: строение Грааля
+  entities:
+  - creature:black-knight
+- id: h011
+  category: town_grail
+  question: Что даёт строение Грааля в городе, где нанимают существо «Гарпия»?
+  question_en: What does the Grail structure give in the town where the creature “Harpy” is recruited?
+  version: null
+  answer: Гарпия — существо города Темница; его строение Грааля — Хранитель земли +12 к силе магии героя при обороне.
+  expect_names:
+  - &id006
+    - Хранитель земли
+  evidence:
+  - doc_id: fizmig:3.1/Существа_Темницы
+    quote: Гарпия | 2
+    fact: город существа
+  - doc_id: fizmig:4.4/КАК_ПОСТРОИТЬ_ХРАМ_ГРААЛЯ
+    quote: Хранитель земли +12 к силе магии героя при обороне
+    fact: строение Грааля
+  entities:
+  - creature:harpy
+- id: h012
+  category: town_grail
+  question: Что даёт строение Грааля в городе, где нанимают существо «Скорпикора»?
+  question_en: What does the Grail structure give in the town where the creature “Scorpicore” is recruited?
+  version: null
+  answer: Скорпикора — существо города Темница; его строение Грааля — Хранитель земли +12 к силе магии героя при обороне.
+  expect_names:
+  - *id006
+  evidence:
+  - doc_id: fizmig:3.1/Существа_Темницы
+    quote: Скорпикора | 6
+    fact: город существа
+  - doc_id: fizmig:4.4/КАК_ПОСТРОИТЬ_ХРАМ_ГРААЛЯ
+    quote: Хранитель земли +12 к силе магии героя при обороне
+    fact: строение Грааля
+  entities:
+  - creature:scorpicore
+- id: h013
+  category: town_grail
+  question: Что даёт строение Грааля в городе, где нанимают существо «Орк-вождь»?
+  question_en: What does the Grail structure give in the town where the creature “Orc Chieftain” is recruited?
+  version: null
+  answer: Орк-вождь — существо города Цитадель; его строение Грааля — Памятник полководцам (Памятник богам войны) +20 к атаке
+    героя при обороне.
+  expect_names:
+  - &id007
+    - Памятник полководцам
+    - Памятник богам войны
+  evidence:
+  - doc_id: fizmig:3.1/Существа_Цитадели
+    quote: Орк-вождь | 3
+    fact: город существа
+  - doc_id: fizmig:4.4/КАК_ПОСТРОИТЬ_ХРАМ_ГРААЛЯ
+    quote: Памятник полководцам (Памятник богам войны) +20 к атаке героя при обороне
+    fact: строение Грааля
+  entities:
+  - creature:orc-chieftain
+- id: h014
+  category: town_grail
+  question: Что даёт строение Грааля в городе, где нанимают существо «Налётчик»?
+  question_en: What does the Grail structure give in the town where the creature “Wolf Raider” is recruited?
+  version: null
+  answer: Налётчик — существо города Цитадель; его строение Грааля — Памятник полководцам (Памятник богам войны) +20 к атаке
+    героя при обороне.
+  expect_names:
+  - *id007
+  evidence:
+  - doc_id: fizmig:3.1/Существа_Цитадели
+    quote: Налётчик | 2
+    fact: город существа
+  - doc_id: fizmig:4.4/КАК_ПОСТРОИТЬ_ХРАМ_ГРААЛЯ
+    quote: Памятник полководцам (Памятник богам войны) +20 к атаке героя при обороне
+    fact: строение Грааля
+  entities:
+  - creature:wolf-raider
+- id: h015
+  category: town_grail
+  question: Что даёт строение Грааля в городе, где нанимают существо «Гнолл-мародёр»?
+  question_en: What does the Grail structure give in the town where the creature “Gnoll Marauder” is recruited?
+  version: null
+  answer: Гнолл-мародёр — существо города Крепость; его строение Грааля — Плотоядное растение +10 к атаке и защите героя при
+    обороне.
+  expect_names:
+  - &id008
+    - Плотоядное растение
+  evidence:
+  - doc_id: fizmig:3.1/Существа_Крепости
+    quote: Гнолл-мародёр | 1
+    fact: город существа
+  - doc_id: fizmig:4.4/КАК_ПОСТРОИТЬ_ХРАМ_ГРААЛЯ
+    quote: Плотоядное растение +10 к атаке и защите героя при обороне
+    fact: строение Грааля
+  entities:
+  - creature:gnoll-marauder
+- id: h016
+  category: town_grail
+  question: Что даёт строение Грааля в городе, где нанимают существо «Василиск»?
+  question_en: What does the Grail structure give in the town where the creature “Basilisk” is recruited?
+  version: null
+  answer: Василиск — существо города Крепость; его строение Грааля — Плотоядное растение +10 к атаке и защите героя при обороне.
+  expect_names:
+  - *id008
+  evidence:
+  - doc_id: fizmig:3.1/Существа_Крепости
+    quote: Василиск | 4
+    fact: город существа
+  - doc_id: fizmig:4.4/КАК_ПОСТРОИТЬ_ХРАМ_ГРААЛЯ
+    quote: Плотоядное растение +10 к атаке и защите героя при обороне
+    fact: строение Грааля
+  entities:
+  - creature:basilisk
+- id: h017
+  category: town_grail
+  question: Что даёт строение Грааля в городе, где нанимают существо «Элементаль энергии»?
+  question_en: What does the Grail structure give in the town where the creature “Energy Elemental” is recruited?
+  version: null
+  answer: Элементаль энергии — существо города Сопряжение; его строение Грааля — Северное сияние (Радуга) Позволяет героям
+    изучить все игровые заклинания.
+  expect_names:
+  - &id009
+    - Северное сияние
+    - Радуга
+  evidence:
+  - doc_id: fizmig:3.1/Существа_Сопряжения
+    quote: Элементаль энергии (Энергетический элементаль) | 4
+    fact: город существа
+  - doc_id: fizmig:4.4/КАК_ПОСТРОИТЬ_ХРАМ_ГРААЛЯ
+    quote: Северное сияние (Радуга) Позволяет героям изучить все игровые заклинания
+    fact: строение Грааля
+  entities:
+  - creature:energy-elemental
+- id: h018
+  category: town_grail
+  question: Что даёт строение Грааля в городе, где нанимают существо «Элементаль магии»?
+  question_en: What does the Grail structure give in the town where the creature “Magic Elemental” is recruited?
+  version: null
+  answer: Элементаль магии — существо города Сопряжение; его строение Грааля — Северное сияние (Радуга) Позволяет героям изучить
+    все игровые заклинания.
+  expect_names:
+  - *id009
+  evidence:
+  - doc_id: fizmig:3.1/Существа_Сопряжения
+    quote: Элементаль магии (Магический элементаль) | 6
+    fact: город существа
+  - doc_id: fizmig:4.4/КАК_ПОСТРОИТЬ_ХРАМ_ГРААЛЯ
+    quote: Северное сияние (Радуга) Позволяет героям изучить все игровые заклинания
+    fact: строение Грааля
+  entities:
+  - creature:magic-elemental
+- id: h019
+  category: town_grail
+  question: Что даёт строение Грааля в городе, где нанимают существо «Корсар»?
+  question_en: What does the Grail structure give in the town where the creature “Corsair” is recruited?
+  version: null
+  answer: Корсар — существо города Причал; его строение Грааля — Путеводная звезда Любой тип земли становится родным для всех
+    существ Причала.
+  expect_names:
+  - &id010
+    - Путеводная звезда
+  evidence:
+  - doc_id: fizmig:3.1/Существа_Причала
+    quote: Корсар | 3
+    fact: город существа
+  - doc_id: fizmig:4.4/КАК_ПОСТРОИТЬ_ХРАМ_ГРААЛЯ
+    quote: Путеводная звезда Любой тип земли становится родным для всех существ Причала
+    fact: строение Грааля
+  - doc_id: hota_doc:ru:cove/structures/lodestar
+    quote: Строение Грааля
+    fact: строение Грааля
+  entities:
+  - creature:corsair
+- id: h020
+  category: town_grail
+  question: Что даёт строение Грааля в городе, где нанимают существо «Пират»?
+  question_en: What does the Grail structure give in the town where the creature “Pirate” is recruited?
+  version: null
+  answer: Пират — существо города Причал; его строение Грааля — Путеводная звезда Любой тип земли становится родным для всех
+    существ Причала.
+  expect_names:
+  - *id010
+  evidence:
+  - doc_id: fizmig:3.1/Существа_Причала
+    quote: Пират | 3
+    fact: город существа
+  - doc_id: fizmig:4.4/КАК_ПОСТРОИТЬ_ХРАМ_ГРААЛЯ
+    quote: Путеводная звезда Любой тип земли становится родным для всех существ Причала
+    fact: строение Грааля
+  - doc_id: hota_doc:ru:cove/structures/lodestar
+    quote: Строение Грааля
+    fact: строение Грааля
+  entities:
+  - creature:pirate
+- id: h021
+  category: town_grail
+  question: Что даёт строение Грааля в городе, где нанимают существо «Коатль»?
+  question_en: What does the Grail structure give in the town where the creature “Couatl” is recruited?
+  version: null
+  answer: Коатль — существо города Фабрика; его строение Грааля — Громоотвод В каждом бою игрока.
+  expect_names:
+  - &id011
+    - Громоотвод
+  evidence:
+  - doc_id: fizmig:3.1/Существа_Фабрики
+    quote: Коатль | 7
+    fact: город существа
+  - doc_id: fizmig:4.4/КАК_ПОСТРОИТЬ_ХРАМ_ГРААЛЯ
+    quote: Громоотвод В каждом бою игрока
+    fact: строение Грааля
+  - doc_id: hota_doc:ru:factory/structures/lightning-rod
+    quote: Строение Грааля
+    fact: строение Грааля
+  entities:
+  - creature:couatl
+- id: h022
+  category: town_grail
+  question: Что даёт строение Грааля в городе, где нанимают существо «Броненосец»?
+  question_en: What does the Grail structure give in the town where the creature “Armadillo” is recruited?
+  version: null
+  answer: Броненосец — существо города Фабрика; его строение Грааля — Громоотвод В каждом бою игрока.
+  expect_names:
+  - *id011
+  evidence:
+  - doc_id: fizmig:3.1/Существа_Фабрики
+    quote: Броненосец | 3
+    fact: город существа
+  - doc_id: fizmig:4.4/КАК_ПОСТРОИТЬ_ХРАМ_ГРААЛЯ
+    quote: Громоотвод В каждом бою игрока
+    fact: строение Грааля
+  - doc_id: hota_doc:ru:factory/structures/lightning-rod
+    quote: Строение Грааля
+    fact: строение Грааля
+  entities:
+  - creature:armadillo
+- id: h023
+  category: town_grail
+  question: Что даёт строение Грааля в городе, где нанимают существо «Стальной эльф»?
+  question_en: What does the Grail structure give in the town where the creature “Steel Elf” is recruited?
+  version: null
+  answer: Стальной эльф — существо города Кронверк; его строение Грааля — Духи Праотцев +20 к защите героя при обороне.
+  expect_names:
+  - &id012
+    - Духи Праотцев
+  evidence:
+  - doc_id: fizmig:3.1/Существа_Кронверка
+    quote: Стальной эльф | 3
+    fact: город существа
+  - doc_id: fizmig:4.4/КАК_ПОСТРОИТЬ_ХРАМ_ГРААЛЯ
+    quote: Духи Праотцев +20 к защите героя при обороне
+    fact: строение Грааля
+  - doc_id: hota_doc:ru:bulwark/structures/spirits-of-the-forebears
+    quote: Строение Грааля
+    fact: строение Грааля
+  entities:
+  - creature:steel-elf
+- id: h024
+  category: town_grail
+  question: Что даёт строение Грааля в городе, где нанимают существо «Архар»?
+  question_en: What does the Grail structure give in the town where the creature “Argali” is recruited?
+  version: null
+  answer: Архар — существо города Кронверк; его строение Грааля — Духи Праотцев +20 к защите героя при обороне.
+  expect_names:
+  - *id012
+  evidence:
+  - doc_id: fizmig:3.1/Существа_Кронверка
+    quote: Архар | 2
+    fact: город существа
+  - doc_id: fizmig:4.4/КАК_ПОСТРОИТЬ_ХРАМ_ГРААЛЯ
+    quote: Духи Праотцев +20 к защите героя при обороне
+    fact: строение Грааля
+  - doc_id: hota_doc:ru:bulwark/structures/spirits-of-the-forebears
+    quote: Строение Грааля
+    fact: строение Грааля
+  entities:
+  - creature:argali
+- id: h025
+  category: transformer
+  question: Какая атака будет у отряда «Зелёный дракон» после Преобразователя скелетов?
+  question_en: What attack will a stack of “Green Dragon” have after the Skeleton Transformer?
+  version: null
+  answer: 'Зелёный дракон превращается в Костяного дракона: атака 17.'
+  expect:
+  - 17
+  expect_names:
+  - - Костяной дракон
+  evidence:
+  - doc_id: fizmig:6.1/НЕКРОПОЛИС
+    quote: Все драконы, Гидры, Морские змеи, Коатли и их улучшения преобразовываются в Костяных драконов
+    fact: превращение
+  - doc_id: fizmig:5.1/ПОЛУЧЕНИЕ_СУЩЕСТВ
+    quote: все драконы (Зелёный, Красный, Костяной, Сказочный, Ржавый и Лазурный), Гидры, Морские змеи и их улучшения преобразовываются
+      в Костяных драконов
+    fact: превращение
+  - doc_id: fizmig:3.1/Существа_Некрополиса
+    quote: Костяной дракон | 7 | 25 | 50 | 17
+    fact: 'атака: Костяной дракон'
+  - doc_id: fizmig:7.2/НЕКРОПОЛИС
+    quote: 'Атака: 17 19 Защита: 15 17 Здоровье: 150 200 Скорость: 9 14'
+    fact: 'атака: Костяной дракон'
+  entities:
+  - creature:green-dragon
+- id: h026
+  category: transformer
+  question: Какая защита будет у отряда «Золотой дракон» после Преобразователя скелетов?
+  question_en: What defense will a stack of “Gold Dragon” have after the Skeleton Transformer?
+  version: null
+  answer: 'Золотой дракон превращается в Костяного дракона: защита 15.'
+  expect:
+  - 15
+  expect_names:
+  - - Костяной дракон
+  evidence:
+  - doc_id: fizmig:6.1/НЕКРОПОЛИС
+    quote: Все драконы, Гидры, Морские змеи, Коатли и их улучшения преобразовываются в Костяных драконов
+    fact: превращение
+  - doc_id: fizmig:5.1/ПОЛУЧЕНИЕ_СУЩЕСТВ
+    quote: все драконы (Зелёный, Красный, Костяной, Сказочный, Ржавый и Лазурный), Гидры, Морские змеи и их улучшения преобразовываются
+      в Костяных драконов
+    fact: превращение
+  - doc_id: fizmig:3.1/Существа_Некрополиса
+    quote: Костяной дракон | 7 | 25 | 50 | 17 | 15
+    fact: 'защита: Костяной дракон'
+  - doc_id: fizmig:7.2/НЕКРОПОЛИС
+    quote: 'Атака: 17 19 Защита: 15 17 Здоровье: 150 200 Скорость: 9 14'
+    fact: 'защита: Костяной дракон'
+  entities:
+  - creature:gold-dragon
+- id: h027
+  category: transformer
+  question: Сколько здоровья будет у каждого существа отряда «Красный дракон» после Преобразователя скелетов?
+  question_en: How much health will each creature of a stack of “Red Dragon” have after the Skeleton Transformer?
+  version: null
+  answer: 'Красный дракон превращается в Костяного дракона: здоровье 150.'
+  expect:
+  - 150
+  expect_names:
+  - - Костяной дракон
+  evidence:
+  - doc_id: fizmig:6.1/НЕКРОПОЛИС
+    quote: Все драконы, Гидры, Морские змеи, Коатли и их улучшения преобразовываются в Костяных драконов
+    fact: превращение
+  - doc_id: fizmig:5.1/ПОЛУЧЕНИЕ_СУЩЕСТВ
+    quote: все драконы (Зелёный, Красный, Костяной, Сказочный, Ржавый и Лазурный), Гидры, Морские змеи и их улучшения преобразовываются
+      в Костяных драконов
+    fact: превращение
+  - doc_id: fizmig:3.1/Существа_Некрополиса
+    quote: Костяной дракон | 7 | 25 | 50 | 17 | 15 | 150
+    fact: 'здоровье: Костяной дракон'
+  - doc_id: fizmig:7.2/НЕКРОПОЛИС
+    quote: 'Атака: 17 19 Защита: 15 17 Здоровье: 150 200 Скорость: 9 14'
+    fact: 'здоровье: Костяной дракон'
+  entities:
+  - creature:red-dragon
+- id: h028
+  category: transformer
+  question: Какая скорость будет у отряда «Чёрный дракон» после Преобразователя скелетов?
+  question_en: What speed will a stack of “Black Dragon” have after the Skeleton Transformer?
+  version: null
+  answer: 'Чёрный дракон превращается в Костяного дракона: скорость 9.'
+  expect:
+  - 9
+  expect_names:
+  - - Костяной дракон
+  evidence:
+  - doc_id: fizmig:6.1/НЕКРОПОЛИС
+    quote: Все драконы, Гидры, Морские змеи, Коатли и их улучшения преобразовываются в Костяных драконов
+    fact: превращение
+  - doc_id: fizmig:5.1/ПОЛУЧЕНИЕ_СУЩЕСТВ
+    quote: все драконы (Зелёный, Красный, Костяной, Сказочный, Ржавый и Лазурный), Гидры, Морские змеи и их улучшения преобразовываются
+      в Костяных драконов
+    fact: превращение
+  - doc_id: fizmig:3.1/Существа_Некрополиса
+    quote: Костяной дракон | 7 | 25 | 50 | 17 | 15 | 150 | 9
+    fact: 'скорость: Костяной дракон'
+  - doc_id: fizmig:7.2/НЕКРОПОЛИС
+    quote: 'Атака: 17 19 Защита: 15 17 Здоровье: 150 200 Скорость: 9 14'
+    fact: 'скорость: Костяной дракон'
+  entities:
+  - creature:black-dragon
+- id: h029
+  category: transformer
+  question: Какая атака будет у отряда «Сказочный дракон» после Преобразователя скелетов?
+  question_en: What attack will a stack of “Faerie Dragon” have after the Skeleton Transformer?
+  version: null
+  answer: 'Сказочный дракон превращается в Костяного дракона: атака 17.'
+  expect:
+  - 17
+  expect_names:
+  - - Костяной дракон
+  evidence:
+  - doc_id: fizmig:6.1/НЕКРОПОЛИС
+    quote: Все драконы, Гидры, Морские змеи, Коатли и их улучшения преобразовываются в Костяных драконов
+    fact: превращение
+  - doc_id: fizmig:5.1/ПОЛУЧЕНИЕ_СУЩЕСТВ
+    quote: все драконы (Зелёный, Красный, Костяной, Сказочный, Ржавый и Лазурный), Гидры, Морские змеи и их улучшения преобразовываются
+      в Костяных драконов
+    fact: превращение
+  - doc_id: fizmig:3.1/Существа_Некрополиса
+    quote: Костяной дракон | 7 | 25 | 50 | 17
+    fact: 'атака: Костяной дракон'
+  - doc_id: fizmig:7.2/НЕКРОПОЛИС
+    quote: 'Атака: 17 19 Защита: 15 17 Здоровье: 150 200 Скорость: 9 14'
+    fact: 'атака: Костяной дракон'
+  entities:
+  - creature:faerie-dragon
+- id: h030
+  category: transformer
+  question: Какая защита будет у отряда «Ржавый дракон» после Преобразователя скелетов?
+  question_en: What defense will a stack of “Rust Dragon” have after the Skeleton Transformer?
+  version: null
+  answer: 'Ржавый дракон превращается в Костяного дракона: защита 15.'
+  expect:
+  - 15
+  expect_names:
+  - - Костяной дракон
+  evidence:
+  - doc_id: fizmig:6.1/НЕКРОПОЛИС
+    quote: Все драконы, Гидры, Морские змеи, Коатли и их улучшения преобразовываются в Костяных драконов
+    fact: превращение
+  - doc_id: fizmig:5.1/ПОЛУЧЕНИЕ_СУЩЕСТВ
+    quote: все драконы (Зелёный, Красный, Костяной, Сказочный, Ржавый и Лазурный), Гидры, Морские змеи и их улучшения преобразовываются
+      в Костяных драконов
+    fact: превращение
+  - doc_id: fizmig:3.1/Существа_Некрополиса
+    quote: Костяной дракон | 7 | 25 | 50 | 17 | 15
+    fact: 'защита: Костяной дракон'
+  - doc_id: fizmig:7.2/НЕКРОПОЛИС
+    quote: 'Атака: 17 19 Защита: 15 17 Здоровье: 150 200 Скорость: 9 14'
+    fact: 'защита: Костяной дракон'
+  entities:
+  - creature:rust-dragon
+- id: h031
+  category: transformer
+  question: Сколько здоровья будет у каждого существа отряда «Лазурный дракон» после Преобразователя скелетов?
+  question_en: How much health will each creature of a stack of “Azure Dragon” have after the Skeleton Transformer?
+  version: null
+  answer: 'Лазурный дракон превращается в Костяного дракона: здоровье 150.'
+  expect:
+  - 150
+  expect_names:
+  - - Костяной дракон
+  evidence:
+  - doc_id: fizmig:6.1/НЕКРОПОЛИС
+    quote: Все драконы, Гидры, Морские змеи, Коатли и их улучшения преобразовываются в Костяных драконов
+    fact: превращение
+  - doc_id: fizmig:5.1/ПОЛУЧЕНИЕ_СУЩЕСТВ
+    quote: все драконы (Зелёный, Красный, Костяной, Сказочный, Ржавый и Лазурный), Гидры, Морские змеи и их улучшения преобразовываются
+      в Костяных драконов
+    fact: превращение
+  - doc_id: fizmig:3.1/Существа_Некрополиса
+    quote: Костяной дракон | 7 | 25 | 50 | 17 | 15 | 150
+    fact: 'здоровье: Костяной дракон'
+  - doc_id: fizmig:7.2/НЕКРОПОЛИС
+    quote: 'Атака: 17 19 Защита: 15 17 Здоровье: 150 200 Скорость: 9 14'
+    fact: 'здоровье: Костяной дракон'
+  entities:
+  - creature:azure-dragon
+- id: h032
+  category: transformer
+  question: Какая скорость будет у отряда «Гидра» после Преобразователя скелетов?
+  question_en: What speed will a stack of “Hydra” have after the Skeleton Transformer?
+  version: null
+  answer: 'Гидра превращается в Костяного дракона: скорость 9.'
+  expect:
+  - 9
+  expect_names:
+  - - Костяной дракон
+  evidence:
+  - doc_id: fizmig:6.1/НЕКРОПОЛИС
+    quote: Все драконы, Гидры, Морские змеи, Коатли и их улучшения преобразовываются в Костяных драконов
+    fact: превращение
+  - doc_id: fizmig:5.1/ПОЛУЧЕНИЕ_СУЩЕСТВ
+    quote: все драконы (Зелёный, Красный, Костяной, Сказочный, Ржавый и Лазурный), Гидры, Морские змеи и их улучшения преобразовываются
+      в Костяных драконов
+    fact: превращение
+  - doc_id: fizmig:3.1/Существа_Некрополиса
+    quote: Костяной дракон | 7 | 25 | 50 | 17 | 15 | 150 | 9
+    fact: 'скорость: Костяной дракон'
+  - doc_id: fizmig:7.2/НЕКРОПОЛИС
+    quote: 'Атака: 17 19 Защита: 15 17 Здоровье: 150 200 Скорость: 9 14'
+    fact: 'скорость: Костяной дракон'
+  entities:
+  - creature:hydra
+- id: h033
+  category: transformer
+  question: Какая атака будет у отряда «Гидра хаоса» после Преобразователя скелетов?
+  question_en: What attack will a stack of “Chaos Hydra” have after the Skeleton Transformer?
+  version: null
+  answer: 'Гидра хаоса превращается в Костяного дракона: атака 17.'
+  expect:
+  - 17
+  expect_names:
+  - - Костяной дракон
+  evidence:
+  - doc_id: fizmig:6.1/НЕКРОПОЛИС
+    quote: Все драконы, Гидры, Морские змеи, Коатли и их улучшения преобразовываются в Костяных драконов
+    fact: превращение
+  - doc_id: fizmig:5.1/ПОЛУЧЕНИЕ_СУЩЕСТВ
+    quote: все драконы (Зелёный, Красный, Костяной, Сказочный, Ржавый и Лазурный), Гидры, Морские змеи и их улучшения преобразовываются
+      в Костяных драконов
+    fact: превращение
+  - doc_id: fizmig:3.1/Существа_Некрополиса
+    quote: Костяной дракон | 7 | 25 | 50 | 17
+    fact: 'атака: Костяной дракон'
+  - doc_id: fizmig:7.2/НЕКРОПОЛИС
+    quote: 'Атака: 17 19 Защита: 15 17 Здоровье: 150 200 Скорость: 9 14'
+    fact: 'атака: Костяной дракон'
+  entities:
+  - creature:chaos-hydra
+- id: h034
+  category: transformer
+  question: Какая защита будет у отряда «Коатль» после Преобразователя скелетов?
+  question_en: What defense will a stack of “Couatl” have after the Skeleton Transformer?
+  version: null
+  answer: 'Коатль превращается в Костяного дракона: защита 15.'
+  expect:
+  - 15
+  expect_names:
+  - - Костяной дракон
+  evidence:
+  - doc_id: fizmig:6.1/НЕКРОПОЛИС
+    quote: Все драконы, Гидры, Морские змеи, Коатли и их улучшения преобразовываются в Костяных драконов
+    fact: превращение
+  - doc_id: fizmig:5.1/ПОЛУЧЕНИЕ_СУЩЕСТВ
+    quote: все драконы (Зелёный, Красный, Костяной, Сказочный, Ржавый и Лазурный), Гидры, Морские змеи и их улучшения преобразовываются
+      в Костяных драконов
+    fact: превращение
+  - doc_id: fizmig:3.1/Существа_Некрополиса
+    quote: Костяной дракон | 7 | 25 | 50 | 17 | 15
+    fact: 'защита: Костяной дракон'
+  - doc_id: fizmig:7.2/НЕКРОПОЛИС
+    quote: 'Атака: 17 19 Защита: 15 17 Здоровье: 150 200 Скорость: 9 14'
+    fact: 'защита: Костяной дракон'
+  entities:
+  - creature:couatl
+- id: h035
+  category: transformer
+  question: Сколько здоровья будет у каждого существа отряда «Багровый коатль» после Преобразователя скелетов?
+  question_en: How much health will each creature of a stack of “Crimson Couatl” have after the Skeleton Transformer?
+  version: null
+  answer: 'Багровый коатль превращается в Костяного дракона: здоровье 150.'
+  expect:
+  - 150
+  expect_names:
+  - - Костяной дракон
+  evidence:
+  - doc_id: fizmig:6.1/НЕКРОПОЛИС
+    quote: Все драконы, Гидры, Морские змеи, Коатли и их улучшения преобразовываются в Костяных драконов
+    fact: превращение
+  - doc_id: fizmig:5.1/ПОЛУЧЕНИЕ_СУЩЕСТВ
+    quote: все драконы (Зелёный, Красный, Костяной, Сказочный, Ржавый и Лазурный), Гидры, Морские змеи и их улучшения преобразовываются
+      в Костяных драконов
+    fact: превращение
+  - doc_id: fizmig:3.1/Существа_Некрополиса
+    quote: Костяной дракон | 7 | 25 | 50 | 17 | 15 | 150
+    fact: 'здоровье: Костяной дракон'
+  - doc_id: fizmig:7.2/НЕКРОПОЛИС
+    quote: 'Атака: 17 19 Защита: 15 17 Здоровье: 150 200 Скорость: 9 14'
+    fact: 'здоровье: Костяной дракон'
+  entities:
+  - creature:crimson-couatl
+- id: h036
+  category: transformer
+  question: Какая скорость будет у отряда «Гремлин» после Преобразователя скелетов?
+  question_en: What speed will a stack of “Gremlin” have after the Skeleton Transformer?
+  version: null
+  answer: 'Гремлин превращается в Скелета: скорость 4.'
+  expect:
+  - 4
+  evidence:
+  - doc_id: fizmig:6.1/НЕКРОПОЛИС
+    quote: Позволяет преобразовывать существ героя-гостя в Скелетов
+    fact: превращение
+  - doc_id: fizmig:5.1/ПОЛУЧЕНИЕ_СУЩЕСТВ
+    quote: Все остальные существа преобразовываются в Скелетов
+    fact: превращение
+  - doc_id: fizmig:3.1/Существа_Некрополиса
+    quote: Скелет | 1 | 1 | 3 | 5 | 4 | 6 | 4
+    fact: 'скорость: Скелет'
+  entities:
+  - creature:gremlin
+- id: h037
+  category: transformer
+  question: Какая атака будет у отряда «Горный баран» после Преобразователя скелетов?
+  question_en: What attack will a stack of “Mountain Ram” have after the Skeleton Transformer?
+  version: null
+  answer: 'Горный баран превращается в Скелета: атака 5.'
+  expect:
+  - 5
+  evidence:
+  - doc_id: fizmig:6.1/НЕКРОПОЛИС
+    quote: Позволяет преобразовывать существ героя-гостя в Скелетов
+    fact: превращение
+  - doc_id: fizmig:5.1/ПОЛУЧЕНИЕ_СУЩЕСТВ
+    quote: Все остальные существа преобразовываются в Скелетов
+    fact: превращение
+  - doc_id: fizmig:3.1/Существа_Некрополиса
+    quote: Скелет | 1 | 1 | 3 | 5
+    fact: 'атака: Скелет'
+  entities:
+  - creature:mountain-ram
+- id: h038
+  category: transformer
+  question: Какая защита будет у отряда «Искусный арбалетчик» после Преобразователя скелетов?
+  question_en: What defense will a stack of “Marksman” have after the Skeleton Transformer?
+  version: null
+  answer: 'Искусный арбалетчик превращается в Скелета: защита 4.'
+  expect:
+  - 4
+  evidence:
+  - doc_id: fizmig:6.1/НЕКРОПОЛИС
+    quote: Позволяет преобразовывать существ героя-гостя в Скелетов
+    fact: превращение
+  - doc_id: fizmig:5.1/ПОЛУЧЕНИЕ_СУЩЕСТВ
+    quote: Все остальные существа преобразовываются в Скелетов
+    fact: превращение
+  - doc_id: fizmig:3.1/Существа_Некрополиса
+    quote: Скелет | 1 | 1 | 3 | 5 | 4
+    fact: 'защита: Скелет'
+  entities:
+  - creature:marksman
+- id: h039
+  category: transformer
+  question: Сколько здоровья будет у каждого существа отряда «Полурослик-гренадёр» после Преобразователя скелетов?
+  question_en: How much health will each creature of a stack of “Halfling Grenadier” have after the Skeleton Transformer?
+  version: null
+  answer: 'Полурослик-гренадёр превращается в Скелета: здоровье 6.'
+  expect:
+  - 6
+  evidence:
+  - doc_id: fizmig:6.1/НЕКРОПОЛИС
+    quote: Позволяет преобразовывать существ героя-гостя в Скелетов
+    fact: превращение
+  - doc_id: fizmig:5.1/ПОЛУЧЕНИЕ_СУЩЕСТВ
+    quote: Все остальные существа преобразовываются в Скелетов
+    fact: превращение
+  - doc_id: fizmig:3.1/Существа_Некрополиса
+    quote: Скелет | 1 | 1 | 3 | 5 | 4 | 6
+    fact: 'здоровье: Скелет'
+  entities:
+  - creature:halfling-grenadier
+- id: h040
+  category: transformer
+  question: Какая скорость будет у отряда «Мамонт» после Преобразователя скелетов?
+  question_en: What speed will a stack of “Mammoth” have after the Skeleton Transformer?
+  version: null
+  answer: 'Мамонт превращается в Скелета: скорость 4.'
+  expect:
+  - 4
+  evidence:
+  - doc_id: fizmig:6.1/НЕКРОПОЛИС
+    quote: Позволяет преобразовывать существ героя-гостя в Скелетов
+    fact: превращение
+  - doc_id: fizmig:5.1/ПОЛУЧЕНИЕ_СУЩЕСТВ
+    quote: Все остальные существа преобразовываются в Скелетов
+    fact: превращение
+  - doc_id: fizmig:3.1/Существа_Некрополиса
+    quote: Скелет | 1 | 1 | 3 | 5 | 4 | 6 | 4
+    fact: 'скорость: Скелет'
+  entities:
+  - creature:mammoth
+- id: h041
+  category: transformer
+  question: Какая атака будет у отряда «Мечник» после Преобразователя скелетов?
+  question_en: What attack will a stack of “Swordsman” have after the Skeleton Transformer?
+  version: null
+  answer: 'Мечник превращается в Скелета: атака 5.'
+  expect:
+  - 5
+  evidence:
+  - doc_id: fizmig:6.1/НЕКРОПОЛИС
+    quote: Позволяет преобразовывать существ героя-гостя в Скелетов
+    fact: превращение
+  - doc_id: fizmig:5.1/ПОЛУЧЕНИЕ_СУЩЕСТВ
+    quote: Все остальные существа преобразовываются в Скелетов
+    fact: превращение
+  - doc_id: fizmig:3.1/Существа_Некрополиса
+    quote: Скелет | 1 | 1 | 3 | 5
+    fact: 'атака: Скелет'
+  entities:
+  - creature:swordsman
+- id: h042
+  category: transformer
+  question: Какая защита будет у отряда «Отродье пропасти» после Преобразователя скелетов?
+  question_en: What defense will a stack of “Pit Fiend” have after the Skeleton Transformer?
+  version: null
+  answer: 'Отродье пропасти превращается в Скелета: защита 4.'
+  expect:
+  - 4
+  evidence:
+  - doc_id: fizmig:6.1/НЕКРОПОЛИС
+    quote: Позволяет преобразовывать существ героя-гостя в Скелетов
+    fact: превращение
+  - doc_id: fizmig:5.1/ПОЛУЧЕНИЕ_СУЩЕСТВ
+    quote: Все остальные существа преобразовываются в Скелетов
+    fact: превращение
+  - doc_id: fizmig:3.1/Существа_Некрополиса
+    quote: Скелет | 1 | 1 | 3 | 5 | 4
+    fact: 'защита: Скелет'
+  entities:
+  - creature:pit-fiend
+- id: h043
+  category: transformer
+  question: Сколько здоровья будет у каждого существа отряда «Гарпия-ведьма» после Преобразователя скелетов?
+  question_en: How much health will each creature of a stack of “Harpy Hag” have after the Skeleton Transformer?
+  version: null
+  answer: 'Гарпия-ведьма превращается в Скелета: здоровье 6.'
+  expect:
+  - 6
+  evidence:
+  - doc_id: fizmig:6.1/НЕКРОПОЛИС
+    quote: Позволяет преобразовывать существ героя-гостя в Скелетов
+    fact: превращение
+  - doc_id: fizmig:5.1/ПОЛУЧЕНИЕ_СУЩЕСТВ
+    quote: Все остальные существа преобразовываются в Скелетов
+    fact: превращение
+  - doc_id: fizmig:3.1/Существа_Некрополиса
+    quote: Скелет | 1 | 1 | 3 | 5 | 4 | 6
+    fact: 'здоровье: Скелет'
+  entities:
+  - creature:harpy-hag
+- id: h044
+  category: transformer
+  question: Какая скорость будет у отряда «Жрица моря» после Преобразователя скелетов?
+  question_en: What speed will a stack of “Sea Witch” have after the Skeleton Transformer?
+  version: null
+  answer: 'Жрица моря превращается в Скелета: скорость 4.'
+  expect:
+  - 4
+  evidence:
+  - doc_id: fizmig:6.1/НЕКРОПОЛИС
+    quote: Позволяет преобразовывать существ героя-гостя в Скелетов
+    fact: превращение
+  - doc_id: fizmig:5.1/ПОЛУЧЕНИЕ_СУЩЕСТВ
+    quote: Все остальные существа преобразовываются в Скелетов
+    fact: превращение
+  - doc_id: fizmig:3.1/Существа_Некрополиса
+    quote: Скелет | 1 | 1 | 3 | 5 | 4 | 6 | 4
+    fact: 'скорость: Скелет'
+  entities:
+  - creature:sea-witch
+- id: h045
+  category: transformer
+  question: Какая атака будет у отряда «Стальной эльф» после Преобразователя скелетов?
+  question_en: What attack will a stack of “Steel Elf” have after the Skeleton Transformer?
+  version: null
+  answer: 'Стальной эльф превращается в Скелета: атака 5.'
+  expect:
+  - 5
+  evidence:
+  - doc_id: fizmig:6.1/НЕКРОПОЛИС
+    quote: Позволяет преобразовывать существ героя-гостя в Скелетов
+    fact: превращение
+  - doc_id: fizmig:5.1/ПОЛУЧЕНИЕ_СУЩЕСТВ
+    quote: Все остальные существа преобразовываются в Скелетов
+    fact: превращение
+  - doc_id: fizmig:3.1/Существа_Некрополиса
+    quote: Скелет | 1 | 1 | 3 | 5
+    fact: 'атака: Скелет'
+  entities:
+  - creature:steel-elf
+- id: h046
+  category: transformer
+  question: Какая защита будет у отряда «Цербер» после Преобразователя скелетов?
+  question_en: What defense will a stack of “Cerberus” have after the Skeleton Transformer?
+  version: null
+  answer: 'Цербер превращается в Скелета: защита 4.'
+  expect:
+  - 4
+  evidence:
+  - doc_id: fizmig:6.1/НЕКРОПОЛИС
+    quote: Позволяет преобразовывать существ героя-гостя в Скелетов
+    fact: превращение
+  - doc_id: fizmig:5.1/ПОЛУЧЕНИЕ_СУЩЕСТВ
+    quote: Все остальные существа преобразовываются в Скелетов
+    fact: превращение
+  - doc_id: fizmig:3.1/Существа_Некрополиса
+    quote: Скелет | 1 | 1 | 3 | 5 | 4
+    fact: 'защита: Скелет'
+  entities:
+  - creature:cerberus

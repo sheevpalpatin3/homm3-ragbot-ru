@@ -1,0 +1,32 @@
+# The service around the assistant (src/h3rag/api/app.py). The access code and the limits
+# are environment settings (src/h3rag/api/guard.py): they differ between a local run and a shared one.
+
+# the page's example questions; answered in advance at start (prewarm), so a click on one gets its answer at once
+examples:
+  - "Какой процент убитых поднимает Некромантия в SoD?"
+  - "Сколько здоровья лечит Палатка первой помощи без навыка?"
+  - "Кто дороже: Монах или Маг?"
+  - "Что делает заклинание Спешка?"
+  - "Какая скорость у существ, на которых специализируется Генриетта?"
+  - "What does the Shackles of War artifact do?"
+  - "Что даёт артефакт Экскалибур?"
+prewarm_examples: true   # H3RAG_PREWARM=0 turns it off
+
+# searched once at start, before the first visitor: the first search of a process was 2-7 s, the next ~0.5 s
+warmup:
+  - "Сколько здоровья у Архангела?"
+  - "What does the Haste spell do?"
+
+# answers on disk, keyed by the whole request (the question and its sources): a repeat costs nothing.
+# H3RAG_ANSWER_CACHE moves it; an empty value turns it off. Not the evaluation's cache (configs/eval.yaml).
+answer_cache: data/api/answers
+
+# a context found by /search waits this long for the /ask that follows it with the same body
+context_ttl_s: 120
+
+# the model's calls: a hung call ends after timeout_s and is tried once more (the SDK default is 10 minutes);
+# three at once were measured (4-10 s each), more are not let out together
+llm:
+  timeout: 30
+  max_retries: 1
+  concurrency: 3

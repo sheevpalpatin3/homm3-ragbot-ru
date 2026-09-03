@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>h3rag — справочник по механикам Heroes III</title>
+<meta name="description" content="Ответы на вопросы о механиках Heroes of Might and Magic III (SoD и HotA) по справочнику FizMiG и документации HotA, со ссылками на страницы.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 4 56 16v18c0 14-10 23-24 26C18 57 8 48 8 34V16z' fill='%23a8741a'/%3E%3Cpath d='M32 14 46 21v12c0 9-6 15-14 17-8-2-14-8-14-17V21z' fill='%23f6e7c6'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap top-row">
+    <a class="brand" href="/" aria-label="h3rag — на главную">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 4 56 16v18c0 14-10 23-24 26C18 57 8 48 8 34V16z"/><path class="inner" d="M32 14 46 21v12c0 9-6 15-14 17-8-2-14-8-14-17V21z"/></svg>
+      <span>h3rag</span>
+    </a>
+    <button id="about-open" class="link" type="button">О проекте</button>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <h1>Справочник по механикам Heroes of Might and Magic III</h1>
+    <p>Спросите о существах, заклинаниях, артефактах, навыках или правилах карты — в SoD или в HotA.
+      Ответ строится только по справочнику FizMiG и документации HotA, со ссылкой на каждую страницу.</p>
+  </section>
+
+  <section id="gate" class="card gate hidden" aria-labelledby="gate-title">
+    <h2 id="gate-title">Код доступа</h2>
+    <p>Сервис открыт для друзей автора. Введите код, который вам прислали, — он запомнится в этом браузере.</p>
+    <form id="gate-form" class="gate-form">
+      <input id="gate-code" type="password" autocomplete="current-password" placeholder="код" required>
+      <button class="primary" type="submit">Войти</button>
+    </form>
+    <p id="gate-error" class="error hidden">Код не подошёл.</p>
+  </section>
+
+  <section class="card ask" aria-label="Вопрос">
+    <form id="ask-form">
+      <label for="q" class="sr-only">Вопрос</label>
+      <textarea id="q" rows="2" maxlength="500" placeholder="Например: какой процент убитых поднимает Некромантия в SoD?"></textarea>
+      <div class="controls">
+        <div class="seg" id="version" role="radiogroup" aria-label="Версия игры">
+          <button type="button" role="radio" aria-checked="true" data-v="" class="on">Авто</button>
+          <button type="button" role="radio" aria-checked="false" data-v="SoD">SoD</button>
+          <button type="button" role="radio" aria-checked="false" data-v="HotA">HotA</button>
+          <button type="button" role="radio" aria-checked="false" data-v="any">Обе</button>
+        </div>
+        <button id="ask-btn" class="primary" type="submit">Спросить</button>
+      </div>
+      <p class="hint" id="version-hint">Авто — версия из вопроса («в HotA», «in SoD»). Если правила версий различаются, ответ будет для обеих.</p>
+    </form>
+    <div class="examples" id="examples" aria-label="Примеры вопросов"></div>
+  </section>
+
+  <section id="result" class="hidden" aria-live="polite">
+    <div class="card answer-card">
+      <div id="status" class="status"></div>
+      <div id="answer" class="answer"></div>
+      <div id="meta" class="meta"></div>
+      <div id="rate" class="rate hidden">
+        <span>Ответ помог?</span>
+        <button type="button" data-r="up" aria-label="Да">👍</button>
+        <button type="button" data-r="down" aria-label="Нет">👎</button>
+        <span id="rate-thanks" class="muted hidden">Спасибо, учту.</span>
+      </div>
+    </div>
+    <h2 class="section-title" id="sources-title">Источники</h2>
+    <div id="sources" class="sources"></div>
+    <div id="quote-tip" class="quote-tip hidden" role="tooltip"></div>
+  </section>
+
+  <section id="history-box" class="history hidden" aria-labelledby="history-title">
+    <h2 class="section-title" id="history-title">Вы спрашивали</h2>
+    <ul id="history"></ul>
+  </section>
+</main>
+
+<dialog id="about" aria-labelledby="about-title">
+  <div class="about">
+    <h2 id="about-title">О проекте</h2>
+    <p>Учебный проект: ассистент по механикам Heroes III, который отвечает только по найденным
+      источникам и сам говорит, когда ответа в них нет.</p>
+    <h3>Как получается ответ</h3>
+    <ol>
+      <li>Вопрос ищется среди ~5 100 фрагментов справочника FizMiG 2.94 и документации HotA тремя
+        способами сразу: по смыслу (Qwen3-Embedding), по словам (BM25) и по названиям существ,
+        героев, заклинаний.</li>
+      <li>Если вопрос о версии, правила другой версии отфильтровываются.</li>
+      <li>Модель-реранкер (bge-reranker-v2-m3) перечитывает 20 лучших фрагментов вместе с вопросом.</li>
+      <li>Пять лучших получает языковая модель. Сначала она дословно выписывает фразы, на которых
+        держится ответ, потом пишет короткий ответ со ссылками или отказывается. Код находит каждую
+        фразу в её источнике; наведите на номер ссылки — фраза появится.</li>
+      <li>Если вопрос в два шага — о специализации или стартовом заклинании героя, о Преобразователе
+        скелетов, о городе существа, — модель может сама поискать ещё до трёх раз: найденные источники
+        продолжают нумерацию, а под ответом видно, что она искала.</li>
+    </ol>
+    <h3>Насколько ему можно верить</h3>
+    <p>На 157 проверочных вопросах: верный ответ — 94% по-русски и 91% по-английски; 98% ответов
+      опираются только на источники; на 24 вопроса, ответа на которые в источниках нет, все 24 раза
+      честный отказ. На 46 вопросах в два шага («что даёт строение Грааля в городе, где нанимают
+      Гарпий») собственный поиск модели поднял долю верных ответов с 17% до 98%. Слабее всего вопросы о
+      различиях версий и вопросы на английском.</p>
+    <p class="muted">Ответы пишет языковая модель — проверяйте по ссылкам на страницы.</p>
+    <form method="dialog"><button class="primary" type="submit">Понятно</button></form>
+  </div>
+</dialog>
+
+<footer class="wrap foot">
+  Источники: справочник <a href="https://vk.com/fizmig" rel="noopener" target="_blank">FizMiG</a> 2.94
+  (© AmberSoler) и <a href="https://h3hota.com/ru/documentation" rel="noopener" target="_blank">документация
+  Horn of the Abyss</a>. Вопросы и оценки ответов сохраняются без данных о вас — чтобы улучшать
+  ответы.
+</footer>
+
+<script src="/static/app.js"></script>
+</body>
+</html>

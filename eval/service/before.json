@@ -1,0 +1,130 @@
+{
+ "name": "before",
+ "created_at": "2026-10-21T02:37:52+00:00",
+ "ready_s": 34.0,
+ "health": {
+  "status": "ok",
+  "retriever": "hybrid:dense+sparse:snowball[ru]+entities>versions:detect+filter+boost:0.05>rerank:bge-reranker-v2-m3@20+rrf:1",
+  "collections": [
+   "7495f172ea2d__qwen3-embedding-0.6b",
+   "7495f172ea2d__bm25-snowball"
+  ],
+  "generator": "claude-sonnet-5",
+  "llm_key": true
+ },
+ "searches": [
+  {
+   "question": "Сколько здоровья у Архангела?",
+   "ms": 2279,
+   "retrieve_ms": 2264
+  },
+  {
+   "question": "Как работает Мораль?",
+   "ms": 557,
+   "retrieve_ms": 553
+  },
+  {
+   "question": "What does the Armageddon spell do?",
+   "ms": 504,
+   "retrieve_ms": 502
+  },
+  {
+   "question": "Сколько стоит Чёрный дракон?",
+   "ms": 563,
+   "retrieve_ms": 560
+  },
+  {
+   "question": "Что даёт навык Логистика?",
+   "ms": 626,
+   "retrieve_ms": 623
+  },
+  {
+   "question": "Как работает удача в HotA?",
+   "ms": 750,
+   "retrieve_ms": 747
+  },
+  {
+   "question": "Какая скорость у Феникса?",
+   "ms": 583,
+   "retrieve_ms": 580
+  },
+  {
+   "question": "Что делает артефакт Сапоги-скороходы?",
+   "ms": 670,
+   "retrieve_ms": 667
+  },
+  {
+   "question": "Сколько урона наносит Молния?",
+   "ms": 517,
+   "retrieve_ms": 515
+  },
+  {
+   "question": "Какой прирост у Грифонов?",
+   "ms": 345,
+   "retrieve_ms": 342
+  }
+ ],
+ "visit": {
+  "question": "Сколько золота стоит Архангел?",
+  "status": 200,
+  "to_sources_ms": 535,
+  "to_answer_ms": 7261,
+  "ask_ms": 6726,
+  "search_retrieve_ms": 513,
+  "ask_retrieve_ms": 444,
+  "generate_ms": 6269,
+  "cached": null,
+  "refusal": false
+ },
+ "repeat": {
+  "question": "Сколько золота стоит Архангел?",
+  "status": 200,
+  "to_sources_ms": 770,
+  "to_answer_ms": 6945,
+  "ask_ms": 6175,
+  "search_retrieve_ms": 755,
+  "ask_retrieve_ms": 595,
+  "generate_ms": 5576,
+  "cached": null,
+  "refusal": false
+ },
+ "at_once": [
+  {
+   "question": "Какая атака у Чёрного дракона?",
+   "status": 200,
+   "to_sources_ms": 1381,
+   "to_answer_ms": 10977,
+   "ask_ms": 9596,
+   "search_retrieve_ms": 571,
+   "ask_retrieve_ms": 1139,
+   "generate_ms": 7109,
+   "cached": null,
+   "refusal": false
+  },
+  {
+   "question": "Что даёт навык Мудрость?",
+   "status": 200,
+   "to_sources_ms": 811,
+   "to_answer_ms": 7035,
+   "ask_ms": 6224,
+   "search_retrieve_ms": 807,
+   "ask_retrieve_ms": 655,
+   "generate_ms": 4306,
+   "cached": null,
+   "refusal": false
+  },
+  {
+   "question": "Как работает заклинание Берсерк?",
+   "status": 200,
+   "to_sources_ms": 2068,
+   "to_answer_ms": 14442,
+   "ask_ms": 12374,
+   "search_retrieve_ms": 690,
+   "ask_retrieve_ms": 656,
+   "generate_ms": 9918,
+   "cached": null,
+   "refusal": false
+  }
+ ],
+ "at_once_wall_s": 14.8
+}

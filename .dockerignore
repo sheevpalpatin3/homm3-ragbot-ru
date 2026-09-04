@@ -1,0 +1,15 @@
+# The build context is the code and its lock only: data, models and caches are mounted at run time
+.venv
+.git
+data
+eval/runs
+eval/answers
+eval/service
+docs
+tests
+scripts
+**/__pycache__
+*.pyc
+.pytest_cache
+.ruff_cache
+.claude

@@ -1,0 +1,225 @@
+{
+ "format": 1,
+ "name": "answers_en_language",
+ "created_at": "2026-10-20T03:04:47+00:00",
+ "elapsed_s": 127.1,
+ "git": {
+  "commit": "be94216efe5d",
+  "dirty": false
+ },
+ "setup": {
+  "chunking": {
+   "variant": "struct_full_cards_links",
+   "file": "data/chunks/7495f172ea2d.jsonl"
+  },
+  "retriever": "hybrid:dense+sparse:snowball[ru]+entities>versions:detect+filter+boost:0.05>rerank:bge-reranker-v2-m3@20+rrf:1",
+  "retrieval": {
+   "top_k": 5,
+   "mode": "hybrid",
+   "analyzer": "snowball",
+   "candidates": 100,
+   "rrf_k": 60,
+   "sparse_langs": [
+    "ru"
+   ],
+   "bm25": {
+    "k1": 1.2,
+    "b": 0.75
+   },
+   "entity_lists": true,
+   "entity_k": 5,
+   "entity_weight": 1.0,
+   "entity_types": [
+    "creature",
+    "hero",
+    "artifact",
+    "spell",
+    "skill",
+    "map_object",
+    "town",
+    "building"
+   ],
+   "entity_common_share": 0.02,
+   "entities_file": "data/normalized/entities.jsonl",
+   "reranker": "bge-reranker-v2-m3",
+   "rerank_depth": 20,
+   "rerank_weight": 1.0,
+   "versions": {
+    "detect": true,
+    "filter": true,
+    "boost": 0.05,
+    "field": "versions",
+    "patterns": {
+     "SoD": [
+      "\\bSoD\\b",
+      "Shadow of Death",
+      "Дыхани[еяю] [Сс]мерти"
+     ],
+     "HotA": [
+      "\\bHotA\\b",
+      "Horn of the Abyss",
+      "\\bХот[аеуыо]\\b",
+      "Рог[аеу]? [Бб]ездны"
+     ]
+    }
+   }
+  },
+  "generator": {
+   "model": "claude-sonnet-5",
+   "max_tokens": 1024,
+   "effort": "low",
+   "refuse_below": {
+    "ru": 0.1,
+    "en": 0.02
+   }
+  },
+  "judge": {
+   "model": "claude-sonnet-5",
+   "max_tokens": 2048,
+   "effort": "low"
+  },
+  "prompts_sha256": "cdec18d1ba99cc5172433fca6a573693a3e5ba9ae6c208b69244810a821c6869",
+  "golden": {
+   "file": "eval/golden/questions.yaml",
+   "sha256": "4fe885a4c12be388a64f2f6b4d2612ca00668d053eb38b2e87d3238c404215be"
+  }
+ },
+ "eval": {
+  "split": "all",
+  "langs": [
+   "en"
+  ],
+  "questions": 16,
+  "versions": "query",
+  "only": "q004,q010,q033,q050,q126,q096,q135,q136,q142,q144,q145,q146,q148,q150,q151,q157",
+  "gate": null
+ },
+ "summary": {
+  "en": {
+   "answerable": {
+    "n": 6,
+    "false_refusal": 0.167,
+    "correct": 0.333,
+    "partial": 0.333,
+    "incorrect": 0.167,
+    "faithful": 0.8,
+    "checkable": 1.0,
+    "invalid_citation": 0.0,
+    "cited_relevant": 1.0,
+    "context_relevant": 1.0,
+    "mixes_versions": null,
+    "n_versioned": 0,
+    "judge_errors": 0
+   },
+   "by_category": {
+    "entity": {
+     "n": 3,
+     "false_refusal": 0.0,
+     "correct": 0.333,
+     "partial": 0.333,
+     "incorrect": 0.333,
+     "faithful": 0.667,
+     "checkable": 1.0,
+     "invalid_citation": 0.0,
+     "cited_relevant": 1.0,
+     "context_relevant": 1.0,
+     "mixes_versions": null,
+     "n_versioned": 0,
+     "judge_errors": 0
+    },
+    "numeric": {
+     "n": 1,
+     "false_refusal": 0.0,
+     "correct": 1.0,
+     "partial": 0.0,
+     "incorrect": 0.0,
+     "faithful": 1.0,
+     "checkable": 1.0,
+     "invalid_citation": 0.0,
+     "cited_relevant": 1.0,
+     "context_relevant": 1.0,
+     "mixes_versions": null,
+     "n_versioned": 0,
+     "judge_errors": 0
+    },
+    "comparison": {
+     "n": 1,
+     "false_refusal": 1.0,
+     "correct": 0.0,
+     "partial": 0.0,
+     "incorrect": 0.0,
+     "faithful": null,
+     "checkable": null,
+     "invalid_citation": null,
+     "cited_relevant": null,
+     "context_relevant": 1.0,
+     "mixes_versions": null,
+     "n_versioned": 0,
+     "judge_errors": 0
+    },
+    "multi_hop": {
+     "n": 1,
+     "false_refusal": 0.0,
+     "correct": 0.0,
+     "partial": 1.0,
+     "incorrect": 0.0,
+     "faithful": 1.0,
+     "checkable": 1.0,
+     "invalid_citation": 0.0,
+     "cited_relevant": 1.0,
+     "context_relevant": 1.0,
+     "mixes_versions": null,
+     "n_versioned": 0,
+     "judge_errors": 0
+    }
+   },
+   "no_answer": {
+    "n": 10,
+    "refused": 1.0,
+    "gated": 0.0,
+    "declined_unmarked": null,
+    "faithful": null
+   },
+   "generator": {
+    "calls": 16,
+    "cached": 0,
+    "input_tokens": 7419,
+    "output_tokens": 684,
+    "cache_creation_input_tokens": 37577,
+    "cache_read_input_tokens": 0,
+    "cost_usd": 0.1156,
+    "p50_ms": 4330,
+    "p95_ms": 13455
+   },
+   "judge": {
+    "calls": 5,
+    "cached": 0,
+    "input_tokens": 2266,
+    "output_tokens": 935,
+    "cache_creation_input_tokens": 13248,
+    "cache_read_input_tokens": 0,
+    "cost_usd": 0.047,
+    "p50_ms": 8465,
+    "p95_ms": 11984
+   }
+  }
+ },
+ "results": [
+{"qid": "q004", "lang": "en", "category": "entity", "split": "test", "query": "How does the Sea Dog's Accurate Shot work?", "asked_version": null, "version": null, "hits": ["hota_doc:en:cove/units/sea-dog#p0", "card:creature:sea-dog", "card:hero:bidley#links", "hota_doc:en:cove/heroes/bidley#p0", "fizmig:3.2/МЕТКИЙ_ВЫСТРЕЛ#p0"], "best_rerank": 0.9819, "retrieve_ms": 1622, "gated": false, "answer": "Each Sea Dog has a 3% chance per shot without penalties, or a 2% chance when firing with the range penalty, to instantly kill one creature in the target stack. [1, 5] The total killed by Accurate Shot is capped at the Sea Dog stack size divided by 33⅓ (no-penalty shot) or by 50 (penalized shot), rounded up. [1, 5] It does not work against creatures behind walls. [1]", "refusal": false, "citations": [1, 5], "invalid_citations": [], "checkable": true, "cited_relevant": true, "context_relevant": true, "gen": {"usage": {"input_tokens": 248, "output_tokens": 137, "cache_creation_input_tokens": 2136, "cache_read_input_tokens": 0}, "ms": 10420, "cached": false, "stop_reason": "end_turn", "model": "claude-sonnet-5"}, "judge": {"faithful": true, "unsupported": [], "correct": "correct", "mixes_versions": null, "declines": false, "comment": "The answer accurately states the per-creature trigger chances, stack-wide rounded-up caps, and the wall restriction supported by the HotA sources.", "calls": [{"usage": {"input_tokens": 412, "output_tokens": 169, "cache_creation_input_tokens": 2153, "cache_read_input_tokens": 0}, "cached": false, "ms": 8635}]}},
+{"qid": "q010", "lang": "en", "category": "entity", "split": "dev", "query": "How much Demon health can a single Pit Lord raise?", "asked_version": null, "version": null, "hits": ["card:creature:pit-lord", "fizmig:3.2/ПОДНЯТИЕ_ДЕМОНОВ#p0", "card:creature:demon", "fizmig:3.2/ПОДНЯТИЕ_ДЕМОНОВ#t0", "fizmig:3.1/Существа_Инферно#p2"], "best_rerank": 0.3432, "retrieve_ms": 403, "gated": false, "answer": "A single Pit Lord can raise Demons for 50 health points. [2, 5]", "refusal": false, "citations": [2, 5], "invalid_citations": [], "checkable": true, "cited_relevant": true, "context_relevant": true, "gen": {"usage": {"input_tokens": 464, "output_tokens": 31, "cache_creation_input_tokens": 2824, "cache_read_input_tokens": 0}, "ms": 6507, "cached": false, "stop_reason": "end_turn", "model": "claude-sonnet-5"}, "judge": {"faithful": true, "unsupported": [], "correct": "partial", "mixes_versions": null, "declines": false, "comment": "The answer correctly gives 50 health but omits the reference's stated constraints and Demon health value.", "calls": [{"usage": {"input_tokens": 579, "output_tokens": 72, "cache_creation_input_tokens": 2738, "cache_read_input_tokens": 0}, "cached": false, "ms": 5766}]}},
+{"qid": "q033", "lang": "en", "category": "entity", "split": "test", "query": "What do the Shackles of War do?", "asked_version": null, "version": null, "hits": ["card:artifact:shackles-of-war", "hota_doc:en:general-gameplay/artifacts#p0", "fizmig:10.5/АРТЕФАКТЫ#t0:w8", "card:hero:galthran#links", "card:building:cage-of-warlords"], "best_rerank": 0.3612, "retrieve_ms": 390, "gated": false, "answer": "SoD: They prevent all heroes from surrendering or retreating from battle, but retreating from neutral creatures is possible. [1]  \nHotA: They apply only when both sides in the battle have heroes; in such battles, they prevent surrendering or retreating. [1, 2]", "refusal": false, "citations": [1, 2], "invalid_citations": [], "checkable": true, "cited_relevant": true, "context_relevant": true, "gen": {"usage": {"input_tokens": 621, "output_tokens": 86, "cache_creation_input_tokens": 2557, "cache_read_input_tokens": 0}, "ms": 4981, "cached": false, "stop_reason": "end_turn", "model": "claude-sonnet-5"}, "judge": {"faithful": false, "unsupported": ["SoD: retreating from neutral creatures is possible."], "correct": "incorrect", "mixes_versions": null, "declines": false, "comment": "The answer reverses the SoD and HotA rules for retreating from neutral creatures.", "calls": [{"usage": {"input_tokens": 481, "output_tokens": 390, "cache_creation_input_tokens": 2815, "cache_read_input_tokens": 0}, "cached": false, "ms": 11984}]}},
+{"qid": "q050", "lang": "en", "category": "numeric", "split": "test", "query": "What is the Efreet Sultan's speed?", "asked_version": null, "version": null, "hits": ["card:creature:efreet-sultan", "card:hero:rashka#links", "fizmig:7.2/ИНФЕРНО#p5", "card:creature:efreet", "card:hero:celestine#links"], "best_rerank": 0.8366, "retrieve_ms": 370, "gated": false, "answer": "SoD: 13; HotA: 13. [1, 2]", "refusal": false, "citations": [1, 2], "invalid_citations": [], "checkable": true, "cited_relevant": true, "context_relevant": true, "gen": {"usage": {"input_tokens": 599, "output_tokens": 29, "cache_creation_input_tokens": 2557, "cache_read_input_tokens": 0}, "ms": 3859, "cached": false, "stop_reason": "end_turn", "model": "claude-sonnet-5"}, "judge": {"faithful": true, "unsupported": [], "correct": "correct", "mixes_versions": false, "declines": false, "comment": "Both sources list the Efreet Sultan's speed as 13 for SoD and HotA.", "calls": [{"usage": {"input_tokens": 397, "output_tokens": 113, "cache_creation_input_tokens": 2779, "cache_read_input_tokens": 0}, "cached": false, "ms": 8309}]}},
+{"qid": "q096", "lang": "en", "category": "comparison", "split": "test", "query": "Which is cheaper, a Goblin or a Kobold?", "asked_version": null, "version": null, "hits": ["card:creature:kobold", "card:hero:kynr#links", "hota_doc:en:bulwark/units/kobold#p0", "hota_doc:en:bulwark/structures/creature-dwellings#p0", "fizmig:7.2/КРОНВЕРК#p0"], "best_rerank": 0.031, "retrieve_ms": 466, "gated": false, "answer": "NO_ANSWER  \nThe sources provide Kobold costs but contain no cost information for Goblins.", "refusal": true, "citations": [], "invalid_citations": [], "checkable": false, "cited_relevant": false, "context_relevant": true, "gen": {"usage": {"input_tokens": 338, "output_tokens": 30, "cache_creation_input_tokens": 2480, "cache_read_input_tokens": 0}, "ms": 4035, "cached": false, "stop_reason": "end_turn", "model": "claude-sonnet-5"}, "judge": null},
+{"qid": "q126", "lang": "en", "category": "multi_hop", "split": "test", "query": "What speed do the creatures Valeska specializes in have?", "asked_version": null, "version": null, "hits": ["card:hero:valeska#links", "card:hero:valeska", "fizmig:1.3/Специалисты_по_заклинаниям#p7", "fizmig:1.3/Специалисты_по_заклинаниям#p9", "fizmig:1.3/Специалисты_по_заклинаниям#p8"], "best_rerank": 0.7621, "retrieve_ms": 349, "gated": false, "answer": "Archers have speed 4, and Marksmen have speed 6. [1]", "refusal": false, "citations": [1], "invalid_citations": [], "checkable": true, "cited_relevant": true, "context_relevant": true, "gen": {"usage": {"input_tokens": 586, "output_tokens": 29, "cache_creation_input_tokens": 2525, "cache_read_input_tokens": 0}, "ms": 4043, "cached": false, "stop_reason": "end_turn", "model": "claude-sonnet-5"}, "judge": {"faithful": true, "unsupported": [], "correct": "partial", "mixes_versions": null, "declines": false, "comment": "The base speeds are correctly sourced, but the answer omits Valeska's specialization bonus of +1 speed.", "calls": [{"usage": {"input_tokens": 397, "output_tokens": 191, "cache_creation_input_tokens": 2763, "cache_read_input_tokens": 0}, "cached": false, "ms": 8465}]}},
+{"qid": "q135", "lang": "en", "category": "no_answer", "split": "test", "query": "Is there an official Horn of the Abyss version for Android?", "asked_version": null, "version": "HotA", "hits": ["hota_doc:en:introduction#p0", "hota_doc:en:hota-campaigns/horn-of-the-abyss#p0", "hota_doc:ru:introduction#p0", "card:artifact:horn-of-the-abyss", "hota_doc:en:new-artifacts/not-for-random-maps/horn-of-the-abyss#p0"], "best_rerank": 0.482, "retrieve_ms": 318, "gated": false, "answer": "NO_ANSWER\nThe sources do not contain information about an official Android version of Horn of the Abyss.", "refusal": true, "citations": [], "invalid_citations": [], "checkable": false, "cited_relevant": null, "context_relevant": null, "gen": {"usage": {"input_tokens": 421, "output_tokens": 34, "cache_creation_input_tokens": 1847, "cache_read_input_tokens": 0}, "ms": 7645, "cached": false, "stop_reason": "end_turn", "model": "claude-sonnet-5"}, "judge": null},
+{"qid": "q136", "lang": "en", "category": "no_answer", "split": "dev", "query": "Who composed the music for Heroes of Might and Magic III?", "asked_version": null, "version": null, "hits": ["fizmig:10.14#p0", "fizmig:10.9#p0", "fizmig:10.10#p0", "hota_doc:en:introduction#p0", "fizmig:10.12#p0"], "best_rerank": 0.0055, "retrieve_ms": 283, "gated": false, "answer": "NO_ANSWER  \nThe sources do not contain information about the composer of the music for Heroes of Might and Magic III.", "refusal": true, "citations": [], "invalid_citations": [], "checkable": false, "cited_relevant": null, "context_relevant": null, "gen": {"usage": {"input_tokens": 432, "output_tokens": 36, "cache_creation_input_tokens": 2035, "cache_read_input_tokens": 0}, "ms": 4330, "cached": false, "stop_reason": "end_turn", "model": "claude-sonnet-5"}, "judge": null},
+{"qid": "q142", "lang": "en", "category": "no_answer", "split": "test", "query": "Was Heroes of Might and Magic III released on PlayStation?", "asked_version": null, "version": null, "hits": ["hota_doc:en:introduction#p0", "fizmig:10.8#p0", "fizmig:10.9#p0", "fizmig:10.10#p0", "hota_doc:ru:introduction#p0"], "best_rerank": 0.0534, "retrieve_ms": 271, "gated": false, "answer": "NO_ANSWER  \nThe sources do not state which platforms Heroes of Might and Magic III was released on.", "refusal": true, "citations": [], "invalid_citations": [], "checkable": false, "cited_relevant": null, "context_relevant": null, "gen": {"usage": {"input_tokens": 287, "output_tokens": 33, "cache_creation_input_tokens": 2077, "cache_read_input_tokens": 0}, "ms": 4998, "cached": false, "stop_reason": "end_turn", "model": "claude-sonnet-5"}, "judge": null},
+{"qid": "q144", "lang": "en", "category": "no_answer", "split": "test", "query": "What are the Kraken's stats?", "asked_version": null, "version": null, "hits": ["fizmig:7.2/НЕЙТРАЛЫ#p16", "card:creature:crystal-dragon", "card:hero:creyle#links", "fizmig:3.1/Существа_Кронверка#t0", "fizmig:7.4#p22"], "best_rerank": 0.0042, "retrieve_ms": 400, "gated": false, "answer": "NO_ANSWER\nThe sources contain no entity card or statistics for the Kraken.", "refusal": true, "citations": [], "invalid_citations": [], "checkable": false, "cited_relevant": null, "context_relevant": null, "gen": {"usage": {"input_tokens": 611, "output_tokens": 26, "cache_creation_input_tokens": 3091, "cache_read_input_tokens": 0}, "ms": 3566, "cached": false, "stop_reason": "end_turn", "model": "claude-sonnet-5"}, "judge": null},
+{"qid": "q145", "lang": "en", "category": "no_answer", "split": "test", "query": "How does the skill system of Heroes VI differ from Heroes VII?", "asked_version": null, "version": null, "hits": ["hota_doc:en:extended-event-system/actions/hero-actions#p6", "hota_doc:en:extended-event-system/miscellaneous/technical-specifics#p2", "fizmig:10.10/ГЕРОИ#p6", "hota_doc:en:extended-event-system/actions/hero-actions#p5", "hota_doc:en:general-gameplay/secondary-skills#p3"], "best_rerank": 0.0025, "retrieve_ms": 279, "gated": false, "answer": "NO_ANSWER\nThe sources contain information about Heroes of Might and Magic III HotA only, not the skill systems of Heroes VI or Heroes VII.", "refusal": true, "citations": [], "invalid_citations": [], "checkable": false, "cited_relevant": null, "context_relevant": null, "gen": {"usage": {"input_tokens": 511, "output_tokens": 44, "cache_creation_input_tokens": 2100, "cache_read_input_tokens": 0}, "ms": 6200, "cached": false, "stop_reason": "end_turn", "model": "claude-sonnet-5"}, "judge": null},
+{"qid": "q146", "lang": "en", "category": "no_answer", "split": "test", "query": "Which dragon gods are worshipped in Ashan?", "asked_version": null, "version": null, "hits": ["fizmig:1.3/Специалисты_по_существам#t2", "card:hero:ash", "card:hero:ash#links", "fizmig:1.7/ИНФЕРНО#t0:w2", "fizmig:10.5/ГЕРОИ#t0:w1"], "best_rerank": 0.043, "retrieve_ms": 370, "gated": false, "answer": "NO_ANSWER  \nThe sources do not contain information about dragon gods worshipped in Ashan.", "refusal": true, "citations": [], "invalid_citations": [], "checkable": false, "cited_relevant": null, "context_relevant": null, "gen": {"usage": {"input_tokens": 681, "output_tokens": 30, "cache_creation_input_tokens": 3753, "cache_read_input_tokens": 0}, "ms": 3735, "cached": false, "stop_reason": "end_turn", "model": "claude-sonnet-5"}, "judge": null},
+{"qid": "q148", "lang": "en", "category": "no_answer", "split": "test", "query": "Which creatures does the Sylvan faction have?", "asked_version": null, "version": null, "hits": ["hota_doc:en:factory/structures/creature-dwellings#p3", "hota_doc:en:bulwark/structures/creature-dwellings#p1", "hota_doc:en:bulwark/heroes/sial#p0", "fizmig:1.7/ЗАМОК#t1:w2", "hota_doc:en:bulwark/heroes/dhuin#p0"], "best_rerank": 0.004, "retrieve_ms": 361, "gated": false, "answer": "NO_ANSWER\nThe sources do not contain information about the creatures of the Sylvan faction.", "refusal": true, "citations": [], "invalid_citations": [], "checkable": false, "cited_relevant": null, "context_relevant": null, "gen": {"usage": {"input_tokens": 571, "output_tokens": 30, "cache_creation_input_tokens": 2321, "cache_read_input_tokens": 0}, "ms": 3473, "cached": false, "stop_reason": "end_turn", "model": "claude-sonnet-5"}, "judge": null},
+{"qid": "q150", "lang": "en", "category": "no_answer", "split": "test", "query": "How much does a licensed copy of Heroes 3 cost in rubles?", "asked_version": null, "version": null, "hits": ["fizmig:10.8#p18", "fizmig:10.8#p1", "fizmig:10.8#p0", "fizmig:10.9/2._ТВИКИ_HD-МОДА#p1", "fizmig:10.10/ГЕРОИ#p6"], "best_rerank": 0.0023, "retrieve_ms": 244, "gated": false, "answer": "NO_ANSWER  \nThe sources do not provide the price of a licensed copy of Heroes of Might and Magic III in rubles.", "refusal": true, "citations": [], "invalid_citations": [], "checkable": false, "cited_relevant": null, "context_relevant": null, "gen": {"usage": {"input_tokens": 429, "output_tokens": 39, "cache_creation_input_tokens": 1730, "cache_read_input_tokens": 0}, "ms": 13455, "cached": false, "stop_reason": "end_turn", "model": "claude-sonnet-5"}, "judge": null},
+{"qid": "q151", "lang": "en", "category": "no_answer", "split": "dev", "query": "When does Heroes of Might and Magic: Olden Era come out?", "asked_version": null, "version": null, "hits": ["fizmig:10.9#p0", "hota_doc:en:introduction#p0", "hota_doc:ru:introduction#p0", "hota_doc:en:orignal-game-bug-fixing/fixes-not-persist-in-hdhd#p4", "fizmig:10.8#p18"], "best_rerank": 0.0262, "retrieve_ms": 239, "gated": false, "answer": "NO_ANSWER  \nThe sources contain no release date or release-window information for *Heroes of Might and Magic: Olden Era*.", "refusal": true, "citations": [], "invalid_citations": [], "checkable": false, "cited_relevant": null, "context_relevant": null, "gen": {"usage": {"input_tokens": 373, "output_tokens": 39, "cache_creation_input_tokens": 1808, "cache_read_input_tokens": 0}, "ms": 10395, "cached": false, "stop_reason": "end_turn", "model": "claude-sonnet-5"}, "judge": null},
+{"qid": "q157", "lang": "en", "category": "no_answer", "split": "dev", "query": "Which ninja units are there in Heroes 3?", "asked_version": null, "version": null, "hits": ["hota_doc:en:town-gameplay/fortress#p0", "fizmig:10.10/ГЕРОИ#p6", "hota_doc:en:town-gameplay/dungeon#p0", "fizmig:10.10/ГЕРОИ#p4", "hota_doc:en:factory/heroes#p0"], "best_rerank": 0.0087, "retrieve_ms": 228, "gated": false, "answer": "NO_ANSWER\nThe sources contain no information about ninja units in Heroes of Might and Magic III.", "refusal": true, "citations": [], "invalid_citations": [], "checkable": false, "cited_relevant": null, "context_relevant": null, "gen": {"usage": {"input_tokens": 247, "output_tokens": 31, "cache_creation_input_tokens": 1736, "cache_read_input_tokens": 0}, "ms": 3416, "cached": false, "stop_reason": "end_turn", "model": "claude-sonnet-5"}, "judge": null}
+ ]
+}

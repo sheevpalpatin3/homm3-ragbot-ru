@@ -1,0 +1,184 @@
+{
+ "format": 1,
+ "name": "answers_noversion_en",
+ "created_at": "2026-10-20T03:02:13+00:00",
+ "elapsed_s": 90.6,
+ "git": {
+  "commit": "be94216efe5d",
+  "dirty": false
+ },
+ "setup": {
+  "chunking": {
+   "variant": "struct_full_cards_links",
+   "file": "data/chunks/7495f172ea2d.jsonl"
+  },
+  "retriever": "hybrid:dense+sparse:snowball[ru]+entities>versions:detect+filter+boost:0.05>rerank:bge-reranker-v2-m3@20+rrf:1",
+  "retrieval": {
+   "top_k": 5,
+   "mode": "hybrid",
+   "analyzer": "snowball",
+   "candidates": 100,
+   "rrf_k": 60,
+   "sparse_langs": [
+    "ru"
+   ],
+   "bm25": {
+    "k1": 1.2,
+    "b": 0.75
+   },
+   "entity_lists": true,
+   "entity_k": 5,
+   "entity_weight": 1.0,
+   "entity_types": [
+    "creature",
+    "hero",
+    "artifact",
+    "spell",
+    "skill",
+    "map_object",
+    "town",
+    "building"
+   ],
+   "entity_common_share": 0.02,
+   "entities_file": "data/normalized/entities.jsonl",
+   "reranker": "bge-reranker-v2-m3",
+   "rerank_depth": 20,
+   "rerank_weight": 1.0,
+   "versions": {
+    "detect": true,
+    "filter": true,
+    "boost": 0.05,
+    "field": "versions",
+    "patterns": {
+     "SoD": [
+      "\\bSoD\\b",
+      "Shadow of Death",
+      "Дыхани[еяю] [Сс]мерти"
+     ],
+     "HotA": [
+      "\\bHotA\\b",
+      "Horn of the Abyss",
+      "\\bХот[аеуыо]\\b",
+      "Рог[аеу]? [Бб]ездны"
+     ]
+    }
+   }
+  },
+  "generator": {
+   "model": "claude-sonnet-5",
+   "max_tokens": 1024,
+   "effort": "low",
+   "refuse_below": {
+    "ru": 0.1,
+    "en": 0.02
+   }
+  },
+  "judge": {
+   "model": "claude-sonnet-5",
+   "max_tokens": 2048,
+   "effort": "low"
+  },
+  "prompts_sha256": "cdec18d1ba99cc5172433fca6a573693a3e5ba9ae6c208b69244810a821c6869",
+  "golden": {
+   "file": "eval/golden/questions.yaml",
+   "sha256": "4fe885a4c12be388a64f2f6b4d2612ca00668d053eb38b2e87d3238c404215be"
+  }
+ },
+ "eval": {
+  "split": "all",
+  "langs": [
+   "en"
+  ],
+  "questions": 5,
+  "versions": "none",
+  "only": "q063,q097,q101,q104,q105",
+  "gate": null
+ },
+ "summary": {
+  "en": {
+   "answerable": {
+    "n": 5,
+    "false_refusal": 0.0,
+    "correct": 0.8,
+    "partial": 0.0,
+    "incorrect": 0.2,
+    "faithful": 0.8,
+    "checkable": 1.0,
+    "invalid_citation": 0.0,
+    "cited_relevant": 0.8,
+    "context_relevant": 1.0,
+    "mixes_versions": 0.2,
+    "n_versioned": 5,
+    "judge_errors": 0
+   },
+   "by_category": {
+    "numeric": {
+     "n": 1,
+     "false_refusal": 0.0,
+     "correct": 1.0,
+     "partial": 0.0,
+     "incorrect": 0.0,
+     "faithful": 1.0,
+     "checkable": 1.0,
+     "invalid_citation": 0.0,
+     "cited_relevant": 1.0,
+     "context_relevant": 1.0,
+     "mixes_versions": 0.0,
+     "n_versioned": 1,
+     "judge_errors": 0
+    },
+    "version": {
+     "n": 4,
+     "false_refusal": 0.0,
+     "correct": 0.75,
+     "partial": 0.0,
+     "incorrect": 0.25,
+     "faithful": 0.75,
+     "checkable": 1.0,
+     "invalid_citation": 0.0,
+     "cited_relevant": 0.75,
+     "context_relevant": 1.0,
+     "mixes_versions": 0.25,
+     "n_versioned": 4,
+     "judge_errors": 0
+    }
+   },
+   "no_answer": {
+    "n": 0,
+    "refused": null,
+    "gated": null,
+    "declined_unmarked": null,
+    "faithful": null
+   },
+   "generator": {
+    "calls": 5,
+    "cached": 0,
+    "input_tokens": 2294,
+    "output_tokens": 224,
+    "cache_creation_input_tokens": 12248,
+    "cache_read_input_tokens": 0,
+    "cost_usd": 0.0374,
+    "p50_ms": 13517,
+    "p95_ms": 15969
+   },
+   "judge": {
+    "calls": 5,
+    "cached": 0,
+    "input_tokens": 2075,
+    "output_tokens": 563,
+    "cache_creation_input_tokens": 12775,
+    "cache_read_input_tokens": 0,
+    "cost_usd": 0.0417,
+    "p50_ms": 6368,
+    "p95_ms": 17673
+   }
+  }
+ },
+ "results": [
+{"qid": "q063", "lang": "en", "category": "numeric", "split": "test", "query": "How many creature dwellings can a map have in SoD?", "asked_version": "SoD", "version": null, "hits": ["hota_doc:en:map-editor#p0", "hota_doc:en:objects-on-the-map/changes-to-original-objects#p0", "fizmig:5.1/ПОЛУЧЕНИЕ_СУЩЕСТВ#p2", "hota_doc:en:factory/general#p0", "fizmig:5.1#p0"], "best_rerank": 0.9189, "retrieve_ms": 1109, "gated": false, "answer": "In SoD, a map can have no more than 144 creature dwellings. [3]", "refusal": false, "citations": [3], "invalid_citations": [], "checkable": true, "cited_relevant": true, "context_relevant": true, "gen": {"usage": {"input_tokens": 489, "output_tokens": 31, "cache_creation_input_tokens": 2027, "cache_read_input_tokens": 0}, "ms": 15969, "cached": false, "stop_reason": "end_turn", "model": "claude-sonnet-5"}, "judge": {"faithful": true, "unsupported": [], "correct": "correct", "mixes_versions": false, "declines": false, "comment": "The answer matches the SoD limit stated in source 3 and the reference answer.", "calls": [{"usage": {"input_tokens": 316, "output_tokens": 68, "cache_creation_input_tokens": 2220, "cache_read_input_tokens": 0}, "cached": false, "ms": 7146}]}},
+{"qid": "q097", "lang": "en", "category": "version", "split": "test", "query": "What share of the slain does Necromancy raise in SoD?", "asked_version": "SoD", "version": null, "hits": ["fizmig:1.6/НЕКРОМАНТИЯ#p0", "hota_doc:en:town-gameplay/necropolis#p0", "card:skill:necromancy", "fizmig:1.6/НЕКРОМАНТИЯ#p7", "card:hero:moandor#links"], "best_rerank": 0.8893, "retrieve_ms": 544, "gated": false, "answer": "In SoD, Necromancy raises 10%, 20%, or 30% of slain enemy creatures as Skeletons, depending on skill level. [1]", "refusal": false, "citations": [1], "invalid_citations": [], "checkable": true, "cited_relevant": true, "context_relevant": true, "gen": {"usage": {"input_tokens": 530, "output_tokens": 49, "cache_creation_input_tokens": 2510, "cache_read_input_tokens": 0}, "ms": 13517, "cached": false, "stop_reason": "end_turn", "model": "claude-sonnet-5"}, "judge": {"faithful": true, "unsupported": [], "correct": "correct", "mixes_versions": false, "declines": false, "comment": "The answer matches the SoD values stated in source 1 and the reference answer.", "calls": [{"usage": {"input_tokens": 517, "output_tokens": 68, "cache_creation_input_tokens": 2605, "cache_read_input_tokens": 0}, "cached": false, "ms": 6368}]}},
+{"qid": "q101", "lang": "en", "category": "version", "split": "test", "query": "How much does Intelligence increase spell points in SoD?", "asked_version": "SoD", "version": null, "hits": ["card:skill:intelligence", "fizmig:1.3/Специалисты_по_вторичным_навыкам#t0:w1", "fizmig:1.3/Специалисты_по_заклинаниям#p1", "hota_doc:en:general-gameplay/secondary-skills#p6", "fizmig:1.3/Специалисты_по_вторичным_навыкам#t0:w0"], "best_rerank": 0.8824, "retrieve_ms": 335, "gated": false, "answer": "Intelligence increases maximum spell points by 25%, 50%, or 100%, depending on its skill level. [1, 2, 4]", "refusal": false, "citations": [1, 2, 4], "invalid_citations": [], "checkable": true, "cited_relevant": true, "context_relevant": true, "gen": {"usage": {"input_tokens": 397, "output_tokens": 47, "cache_creation_input_tokens": 2713, "cache_read_input_tokens": 0}, "ms": 11715, "cached": false, "stop_reason": "end_turn", "model": "claude-sonnet-5"}, "judge": {"faithful": true, "unsupported": [], "correct": "correct", "mixes_versions": false, "declines": false, "comment": "The answer gives the SoD Intelligence values stated in the sources and reference answer.", "calls": [{"usage": {"input_tokens": 554, "output_tokens": 66, "cache_creation_input_tokens": 2608, "cache_read_input_tokens": 0}, "cached": false, "ms": 6184}]}},
+{"qid": "q104", "lang": "en", "category": "version", "split": "test", "query": "By how many cells does Scouting extend the sight radius in HotA?", "asked_version": "HotA", "version": null, "hits": ["card:skill:scouting", "fizmig:5.5/ОТКРЫТИЕ_КАРТЫ_И_РАЗВЕДКА#p1", "hota_doc:en:objects-on-the-map/sea-objects/observatory#p0", "fizmig:10.13#p30", "fizmig:10.13#p9"], "best_rerank": 0.9305, "retrieve_ms": 349, "gated": false, "answer": "Scouting extends the hero’s sight radius by 1, 2, or 3 cells depending on its level. [2]", "refusal": false, "citations": [2], "invalid_citations": [], "checkable": true, "cited_relevant": false, "context_relevant": true, "gen": {"usage": {"input_tokens": 429, "output_tokens": 40, "cache_creation_input_tokens": 2152, "cache_read_input_tokens": 0}, "ms": 13557, "cached": false, "stop_reason": "end_turn", "model": "claude-sonnet-5"}, "judge": {"faithful": false, "unsupported": ["That in HotA Scouting extends sight radius by 1, 2, or 3 cells depending on level; source [2] explicitly gives this rule for SoD, not HotA."], "correct": "incorrect", "mixes_versions": true, "declines": false, "comment": "The answer applies the SoD Scouting bonus to HotA, whose bonuses are 1, 3, and 5 cells.", "calls": [{"usage": {"input_tokens": 299, "output_tokens": 289, "cache_creation_input_tokens": 2349, "cache_read_input_tokens": 0}, "cached": false, "ms": 17673}]}},
+{"qid": "q105", "lang": "en", "category": "version", "split": "test", "query": "Which resource besides gold does the Naga Bank actually give in SoD?", "asked_version": "SoD", "version": null, "hits": ["fizmig:5.1/СОКРОВИЩНИЦЫ#p15", "card:map_object:naga-bank", "hota_doc:en:orignal-game-bug-fixing/fixes-introduced-in-hdhd#p0", "card:hero:nagash#links", "fizmig:5.1/ПОЛУЧЕНИЕ_РЕСУРСОВ#t0"], "best_rerank": 0.8121, "retrieve_ms": 362, "gated": false, "answer": "In SoD, the Naga Bank actually gives sulfur instead of gems: 8 / 12 / 16 / 24 sulfur, depending on the reward tier. [1, 5]", "refusal": false, "citations": [1, 5], "invalid_citations": [], "checkable": true, "cited_relevant": true, "context_relevant": true, "gen": {"usage": {"input_tokens": 449, "output_tokens": 57, "cache_creation_input_tokens": 2846, "cache_read_input_tokens": 0}, "ms": 8288, "cached": false, "stop_reason": "end_turn", "model": "claude-sonnet-5"}, "judge": {"faithful": true, "unsupported": [], "correct": "correct", "mixes_versions": false, "declines": false, "comment": "The answer matches the SoD bugged reward and its tier amounts stated in the sources and reference.", "calls": [{"usage": {"input_tokens": 389, "output_tokens": 72, "cache_creation_input_tokens": 2993, "cache_read_input_tokens": 0}, "cached": false, "ms": 5481}]}}
+ ]
+}

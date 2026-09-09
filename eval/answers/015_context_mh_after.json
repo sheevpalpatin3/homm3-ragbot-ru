@@ -1,0 +1,210 @@
+{
+ "format": 1,
+ "name": "context_mh_after",
+ "created_at": "2026-10-25T05:54:57+00:00",
+ "elapsed_s": 110.0,
+ "git": {
+  "commit": "0a687c469cdc",
+  "dirty": false
+ },
+ "setup": {
+  "chunking": {
+   "variant": "struct_full_cards_rule_cards",
+   "file": "data/chunks/22bd564cd4bf.jsonl"
+  },
+  "retriever": "query:slang+typos+ellipsis+tiers:all>hybrid:dense+sparse:snowball[ru]+entities>versions:detect+filter+boost:0.05>rerank:bge-reranker-v2-m3@20+rrf:1>dedup:0.5@5",
+  "retrieval": {
+   "top_k": 5,
+   "mode": "hybrid",
+   "analyzer": "snowball",
+   "candidates": 100,
+   "rrf_k": 60,
+   "sparse_langs": [
+    "ru"
+   ],
+   "bm25": {
+    "k1": 1.2,
+    "b": 0.75
+   },
+   "entity_lists": true,
+   "entity_k": 5,
+   "entity_weight": 1.0,
+   "entity_types": [
+    "creature",
+    "hero",
+    "artifact",
+    "spell",
+    "skill",
+    "map_object",
+    "town",
+    "building"
+   ],
+   "entity_common_share": 0.02,
+   "entities_file": "data/normalized/entities.jsonl",
+   "query": {
+    "slang": "configs/slang.yaml",
+    "fuzzy": {
+     "limits": [
+      [
+       5,
+       1
+      ],
+      [
+       9,
+       2
+      ]
+     ]
+    },
+    "ellipsis": true,
+    "tiers": true,
+    "rewrite": "all"
+   },
+   "reranker": "bge-reranker-v2-m3",
+   "rerank_depth": 20,
+   "rerank_weight": 1.0,
+   "dedup": {
+    "threshold": 0.5
+   },
+   "versions": {
+    "detect": true,
+    "filter": true,
+    "boost": 0.05,
+    "field": "versions",
+    "cut": true,
+    "patterns": {
+     "SoD": [
+      "\\bSoD\\b",
+      "Shadow of Death",
+      "Дыхани[еяю] [Сс]мерти",
+      "\\bсод[еу]?\\b",
+      "\\bшадоу\\b",
+      "\\bв оригинал[еа]\\b",
+      "оригинальн\\w+ (?:игр|верси|геро)",
+      "\\bRoE\\b",
+      "Возрождени\\w+ Эрафии",
+      "\\bванил+\\w*"
+     ],
+     "HotA": [
+      "\\bHotA\\b",
+      "Horn of the Abyss",
+      "\\bХот[аеуыо]\\b",
+      "Рог[аеу]? [Бб]ездны",
+      "\\bхотк\\w*"
+     ]
+    }
+   }
+  },
+  "generator": {
+   "model": "claude-sonnet-5",
+   "max_tokens": 1024,
+   "effort": "low",
+   "refuse_below": null
+  },
+  "judge": {
+   "model": "claude-sonnet-5",
+   "max_tokens": 2048,
+   "effort": "low"
+  },
+  "prompts_sha256": "be058d677ba74f424360f71d11ee042821568a68578ec8e44dc99c98ae9c5362",
+  "golden": {
+   "file": "eval/golden/questions.yaml",
+   "sha256": "555b946011a4d02d69df07ad95c08d23bcfece1f5d40795180fe4e1ad8ee5fe4"
+  }
+ },
+ "eval": {
+  "set": "golden",
+  "version_cut": true,
+  "split": "all",
+  "langs": [
+   "ru"
+  ],
+  "questions": 15,
+  "versions": "query",
+  "only": "multi_hop",
+  "gate": null
+ },
+ "summary": {
+  "ru": {
+   "answerable": {
+    "n": 15,
+    "false_refusal": 0.067,
+    "correct": 0.8,
+    "partial": 0.067,
+    "incorrect": 0.067,
+    "faithful": 0.929,
+    "checkable": 1.0,
+    "invalid_citation": 0.0,
+    "cited_relevant": 0.929,
+    "context_relevant": 1.0,
+    "mixes_versions": 0.0,
+    "expect_found": null,
+    "n_versioned": 1,
+    "judge_errors": 0
+   },
+   "by_category": {
+    "multi_hop": {
+     "n": 15,
+     "false_refusal": 0.067,
+     "correct": 0.8,
+     "partial": 0.067,
+     "incorrect": 0.067,
+     "faithful": 0.929,
+     "checkable": 1.0,
+     "invalid_citation": 0.0,
+     "cited_relevant": 0.929,
+     "context_relevant": 1.0,
+     "mixes_versions": 0.0,
+     "expect_found": null,
+     "n_versioned": 1,
+     "judge_errors": 0
+    }
+   },
+   "no_answer": {
+    "n": 0,
+    "refused": null,
+    "gated": null,
+    "declined_unmarked": null,
+    "faithful": null
+   },
+   "generator": {
+    "calls": 12,
+    "cached": 3,
+    "input_tokens": 6275,
+    "output_tokens": 1847,
+    "cache_creation_input_tokens": 39444,
+    "cache_read_input_tokens": 0,
+    "cost_usd": 0.1296,
+    "p50_ms": 3976,
+    "p95_ms": 18534
+   },
+   "judge": {
+    "calls": 12,
+    "cached": 2,
+    "input_tokens": 5708,
+    "output_tokens": 2320,
+    "cache_creation_input_tokens": 38194,
+    "cache_read_input_tokens": 0,
+    "cost_usd": 0.1301,
+    "p50_ms": 4990,
+    "p95_ms": 10623
+   }
+  }
+ },
+ "results": [
+{"qid": "q119", "lang": "ru", "category": "multi_hop", "split": "test", "query": "Какая скорость у существ, которых усиливает специализация Генриетты?", "asked_version": null, "version": null, "hits": ["card:hero:henrietta#rule", "hota_doc:ru:factory/heroes/henrietta#p0", "fizmig:1.3/Специалисты_по_заклинаниям#p6", "card:hero:henrietta#links", "card:hero:cyra#rule"], "best_rerank": 0.9917, "retrieve_ms": 1114, "gated": false, "answer": "SoD: в источниках нет данных о Генриетте.  \nHotA: Полурослик имеет скорость 5, Полурослик-гренадёр — 6; специализация Генриетты повышает их скорость на 1, то есть до 6 и 7 соответственно. [2, 4]", "refusal": false, "citations": [2, 4], "invalid_citations": [], "checkable": true, "expect_found": null, "cited_relevant": true, "context_relevant": true, "gen": {"usage": {"input_tokens": 350, "output_tokens": 95, "cache_creation_input_tokens": 2868, "cache_read_input_tokens": 0}, "ms": 5738, "cached": false, "stop_reason": "end_turn", "model": "claude-sonnet-5"}, "judge": {"faithful": true, "unsupported": [], "correct": "correct", "mixes_versions": null, "declines": false, "comment": "Ответ верно указывает скорости обоих существ с учётом бонуса специализации Генриетты в HotA.", "calls": [{"usage": {"input_tokens": 384, "output_tokens": 163, "cache_creation_input_tokens": 2976, "cache_read_input_tokens": 0}, "cached": false, "ms": 5264}]}},
+{"qid": "q120", "lang": "ru", "category": "multi_hop", "split": "test", "query": "Сколько маны стоит заклинание, на котором специализируется Аделаида?", "asked_version": null, "version": null, "hits": ["card:hero:adelaide", "card:hero:adelaide#rule", "card:hero:adelaide#links", "fizmig:1.8#p9", "card:hero:andra#links"], "best_rerank": 0.8611, "retrieve_ms": 708, "gated": false, "answer": "Кольцо холода Аделаиды стоит 12 маны. [3]", "refusal": false, "citations": [3], "invalid_citations": [], "checkable": true, "expect_found": null, "cited_relevant": true, "context_relevant": true, "gen": {"usage": {"input_tokens": 345, "output_tokens": 29, "cache_creation_input_tokens": 2673, "cache_read_input_tokens": 0}, "ms": 3706, "cached": false, "stop_reason": "end_turn", "model": "claude-sonnet-5"}, "judge": {"faithful": true, "unsupported": [], "correct": "correct", "mixes_versions": null, "declines": false, "comment": "Ответ верно называет стоимость Кольца холода, указанную в источнике и эталонном ответе.", "calls": [{"usage": {"input_tokens": 335, "output_tokens": 78, "cache_creation_input_tokens": 2716, "cache_read_input_tokens": 0}, "cached": false, "ms": 4356}]}},
+{"qid": "q121", "lang": "ru", "category": "multi_hop", "split": "dev", "query": "Какая скорость у существ, на которых специализируется Эдрик?", "asked_version": null, "version": null, "hits": ["card:hero:edric#rule", "card:hero:edric#links", "card:hero:edric", "fizmig:1.3/Специалисты_по_заклинаниям#p6", "fizmig:1.7/ЗАМОК#t0"], "best_rerank": 0.9808, "retrieve_ms": 685, "gated": false, "answer": "Грифон: 7; Королевский грифон: 10 — их базовая скорость повышается специализацией Эдрика на 1. [1, 2]", "refusal": false, "citations": [1, 2], "invalid_citations": [], "checkable": true, "expect_found": null, "cited_relevant": true, "context_relevant": true, "gen": {"usage": {"input_tokens": 482, "output_tokens": 56, "cache_creation_input_tokens": 3114, "cache_read_input_tokens": 0}, "ms": 3693, "cached": false, "stop_reason": "end_turn", "model": "claude-sonnet-5"}, "judge": {"faithful": true, "unsupported": [], "correct": "partial", "mixes_versions": null, "declines": false, "comment": "Ответ верно указывает итоговую скорость с бонусом Эдрика, но не приводит базовые значения 6 и 9 из эталонного ответа.", "calls": [{"usage": {"input_tokens": 627, "output_tokens": 364, "cache_creation_input_tokens": 3056, "cache_read_input_tokens": 0}, "cached": false, "ms": 9363}]}},
+{"qid": "q122", "lang": "ru", "category": "multi_hop", "split": "test", "query": "Какая защита будет у Аспида после Преобразователя скелетов?", "asked_version": null, "version": null, "hits": ["card:creature:haspid", "hota_doc:ru:cove/units/haspid#p0", "fizmig:7.2/ПРИЧАЛ#p6", "card:building:skeleton-transformer", "fizmig:10.4/6._ИСПРАВЛЕННЫЕ_БАГИ_И_ОШИБКИ#p2"], "best_rerank": 0.8678, "retrieve_ms": 650, "gated": false, "answer": "NO_ANSWER\nВ источниках сказано, что Преобразователь скелетов превращает Аспида в Костяного Дракона, но защита Костяного Дракона не указана. [1, 4]", "refusal": true, "citations": [1, 4], "invalid_citations": [], "checkable": true, "expect_found": null, "cited_relevant": true, "context_relevant": true, "gen": {"usage": {"input_tokens": 490, "output_tokens": 75, "cache_creation_input_tokens": 2591, "cache_read_input_tokens": 0}, "ms": 3976, "cached": true, "stop_reason": "end_turn", "model": "claude-sonnet-5"}, "judge": null},
+{"qid": "q123", "lang": "ru", "category": "multi_hop", "split": "dev", "query": "Сколько здоровья будет у Архангела, если герой носит Кольцо жизни и Склянку жизненной силы?", "asked_version": null, "version": null, "hits": ["card:artifact:vial-of-lifeblood", "fizmig:4.1/Артефакты,_влияющие_на_здоровье_существ#t0", "card:creature:archangel", "fizmig:4.1/Сборные_артефакты#t0", "card:artifact:elixir-of-life"], "best_rerank": 0.8067, "retrieve_ms": 647, "gated": false, "answer": "253 здоровья: базовые 250, Кольцо жизни даёт +1, а Склянка жизненной силы — +2 ко здоровью всех существ героя. [2, 3]", "refusal": false, "citations": [2, 3], "invalid_citations": [], "checkable": true, "expect_found": null, "cited_relevant": true, "context_relevant": true, "gen": {"usage": {"input_tokens": 445, "output_tokens": 57, "cache_creation_input_tokens": 2118, "cache_read_input_tokens": 0}, "ms": 3781, "cached": false, "stop_reason": "end_turn", "model": "claude-sonnet-5"}, "judge": {"faithful": true, "unsupported": [], "correct": "correct", "mixes_versions": null, "declines": false, "comment": "Ответ верно складывает базовые 250 здоровья Архангела с бонусами +1 и +2.", "calls": [{"usage": {"input_tokens": 267, "output_tokens": 74, "cache_creation_input_tokens": 2347, "cache_read_input_tokens": 0}, "cached": false, "ms": 3329}]}},
+{"qid": "q124", "lang": "ru", "category": "multi_hop", "split": "dev", "query": "Сколько очков хода по суше вместе дают Перчатки всадника и Сапоги-скороходы в HotA?", "asked_version": "HotA", "version": "HotA", "hits": ["card:artifact:equestrian-s-gloves", "card:artifact:boots-of-speed", "fizmig:5.5/ЗАПАС_ХОДА#t4", "fizmig:5.5/ДВИЖЕНИЕ_ПО_ВОДЕ_И_ВЫЗОВ_КОРАБЛЯ#p20", "fizmig:4.1/Артефакты,_влияющие_на_скорость_существ_или_очки_хода_героя#t0:w0"], "best_rerank": 0.9876, "retrieve_ms": 695, "gated": false, "answer": "Перчатки всадника и Сапоги-скороходы вместе дают +600 очков хода по суше к ежедневному запасу героя. [1, 2, 3]", "refusal": false, "citations": [1, 2, 3], "invalid_citations": [], "checkable": true, "expect_found": null, "cited_relevant": true, "context_relevant": true, "gen": {"usage": {"input_tokens": 320, "output_tokens": 60, "cache_creation_input_tokens": 2730, "cache_read_input_tokens": 0}, "ms": 3865, "cached": false, "stop_reason": "end_turn", "model": "claude-sonnet-5"}, "judge": {"faithful": true, "unsupported": [], "correct": "correct", "mixes_versions": false, "declines": false, "comment": "Ответ верно суммирует бонусы HotA: 200 + 400 = 600 очков хода по суше.", "calls": [{"usage": {"input_tokens": 408, "output_tokens": 81, "cache_creation_input_tokens": 2717, "cache_read_input_tokens": 0}, "cached": false, "ms": 3487}]}},
+{"qid": "q125", "lang": "ru", "category": "multi_hop", "split": "test", "query": "На сколько процентов растёт урон в ближнем бою у Тавина 10 уровня с его стартовым Нападением?", "asked_version": null, "version": null, "hits": ["card:hero:tavin#rule", "card:hero:tavin#links", "card:hero:tavin", "fizmig:1.6/НАПАДЕНИЕ_ПРОТИВ_ДОСПЕХОВ#p0", "fizmig:7.4#p8"], "best_rerank": 0.9382, "retrieve_ms": 592, "gated": false, "answer": "У Тавина 10 уровня с базовым Нападением бонус к урону в ближнем бою составляет 15%: 10% × (1 + 10 × 0,05) = 15%. [1, 3]", "refusal": false, "citations": [1, 3], "invalid_citations": [], "checkable": true, "expect_found": null, "cited_relevant": true, "context_relevant": true, "gen": {"usage": {"input_tokens": 447, "output_tokens": 75, "cache_creation_input_tokens": 2584, "cache_read_input_tokens": 0}, "ms": 3718, "cached": false, "stop_reason": "end_turn", "model": "claude-sonnet-5"}, "judge": {"faithful": true, "unsupported": [], "correct": "correct", "mixes_versions": null, "declines": false, "comment": "Ответ верно применяет базовый эффект Нападения и формулу специализации Тавина для 10 уровня.", "calls": [{"usage": {"input_tokens": 345, "output_tokens": 120, "cache_creation_input_tokens": 2792, "cache_read_input_tokens": 0}, "cached": false, "ms": 4597}]}},
+{"qid": "q126", "lang": "ru", "category": "multi_hop", "split": "test", "query": "Какая скорость у существ, на которых специализируется Валеска?", "asked_version": null, "version": null, "hits": ["card:hero:valeska#rule", "card:hero:valeska#links", "card:hero:valeska", "fizmig:1.3/Специалисты_по_заклинаниям#p6", "fizmig:1.3/Специалисты_по_заклинаниям#p7"], "best_rerank": 0.9875, "retrieve_ms": 737, "gated": false, "answer": "Арбалетчик: 4; Искусный арбалетчик: 6. [2]  \nСпециализация Валески повышает скорость обоих существ на 1: Арбалетчик — 5, Искусный арбалетчик — 7. [1, 2]", "refusal": false, "citations": [1, 2], "invalid_citations": [], "checkable": true, "expect_found": null, "cited_relevant": true, "context_relevant": true, "gen": {"usage": {"input_tokens": 482, "output_tokens": 88, "cache_creation_input_tokens": 2560, "cache_read_input_tokens": 0}, "ms": 4299, "cached": false, "stop_reason": "end_turn", "model": "claude-sonnet-5"}, "judge": {"faithful": true, "unsupported": [], "correct": "correct", "mixes_versions": null, "declines": false, "comment": "Ответ верно приводит базовую скорость обоих существ и учитывает бонус специализации Валески +1 к скорости.", "calls": [{"usage": {"input_tokens": 386, "output_tokens": 139, "cache_creation_input_tokens": 2781, "cache_read_input_tokens": 0}, "cached": false, "ms": 4990}]}},
+{"qid": "q127", "lang": "ru", "category": "multi_hop", "split": "test", "query": "Какая скорость будет у Механиков под командованием Сэм?", "asked_version": null, "version": null, "hits": ["card:hero:sam", "card:hero:sam#links", "card:hero:sam#rule", "card:creature:mechanic", "fizmig:7.2/ФАБРИКА#p1"], "best_rerank": 0.7202, "retrieve_ms": 576, "gated": false, "answer": "Скорость Механиков под командованием Сэм — 7: базовая скорость 6 увеличивается специализацией на 1. [1, 4]", "refusal": false, "citations": [1, 4], "invalid_citations": [], "checkable": true, "expect_found": null, "cited_relevant": true, "context_relevant": true, "gen": {"usage": {"input_tokens": 428, "output_tokens": 51, "cache_creation_input_tokens": 2756, "cache_read_input_tokens": 0}, "ms": 4291, "cached": false, "stop_reason": "end_turn", "model": "claude-sonnet-5"}, "judge": {"faithful": true, "unsupported": [], "correct": "correct", "mixes_versions": null, "declines": false, "comment": "Ответ верно складывает базовую скорость Механика 6 и бонус специализации Сэм +1, получая 7.", "calls": [{"usage": {"input_tokens": 547, "output_tokens": 151, "cache_creation_input_tokens": 2714, "cache_read_input_tokens": 0}, "cached": false, "ms": 5790}]}},
+{"qid": "q128", "lang": "ru", "category": "multi_hop", "split": "test", "query": "На сколько клеток стартовый навык и специализация увеличивают обзор Мириам 12 уровня?", "asked_version": "HotA", "version": null, "hits": ["card:hero:miriam#rule", "card:hero:miriam#links", "fizmig:1.3/Специалисты_по_вторичным_навыкам#t0:w5", "card:hero:miriam", "card:skill:scouting"], "best_rerank": 0.98, "retrieve_ms": 736, "gated": false, "answer": "Стартовая базовая Разведка увеличивает радиус обзора с 5 до 6 клеток, то есть на 1 клетку. [5]  \nСпециализация Мириам на 12 уровне даёт ещё +2 клетки (по 1 за каждые 6 уровней), поэтому итоговый радиус составляет 8 клеток. [1, 4]", "refusal": false, "citations": [1, 4, 5], "invalid_citations": [], "checkable": true, "expect_found": null, "cited_relevant": true, "context_relevant": true, "gen": {"usage": {"input_tokens": 332, "output_tokens": 722, "cache_creation_input_tokens": 2839, "cache_read_input_tokens": 0}, "ms": 18534, "cached": false, "stop_reason": "end_turn", "model": "claude-sonnet-5"}, "judge": {"faithful": true, "unsupported": [], "correct": "correct", "mixes_versions": null, "declines": false, "comment": "Ответ верно указывает +1 от базовой Разведки и +2 от специализации на 12 уровне, всего +3 клетки.", "calls": [{"usage": {"input_tokens": 508, "output_tokens": 231, "cache_creation_input_tokens": 2803, "cache_read_input_tokens": 0}, "cached": false, "ms": 8166}]}},
+{"qid": "q129", "lang": "ru", "category": "multi_hop", "split": "test", "query": "Что даёт строение Грааля в городе, где нанимают Аспидов?", "asked_version": null, "version": null, "hits": ["card:artifact:the-grail", "hota_doc:ru:cove/structures/lodestar#p0", "fizmig:4.4/КАК_ПОСТРОИТЬ_ХРАМ_ГРААЛЯ#p0", "hota_doc:ru:factory/structures/lightning-rod#p0", "fizmig:4.4#p0"], "best_rerank": 0.5576, "retrieve_ms": 683, "gated": false, "answer": "В городе Фабрики строение Грааля — Громоотвод: оно приносит 5000 золота в день, увеличивает прирост существ в 1.5 раза с округлением вниз и в первом раунде каждого боя поражает все вражеские отряды молнией. [4]  \nУрон каждой молнии равен `7 × (4 + число зданий в городе)`; при нескольких Громоотводах урон суммируется. [4]", "refusal": false, "citations": [4], "invalid_citations": [], "checkable": true, "expect_found": null, "cited_relevant": false, "context_relevant": true, "gen": {"usage": {"input_tokens": 454, "output_tokens": 177, "cache_creation_input_tokens": 1836, "cache_read_input_tokens": 0}, "ms": 6138, "cached": false, "stop_reason": "end_turn", "model": "claude-sonnet-5"}, "judge": {"faithful": false, "unsupported": ["Утверждение, что в городе, где нанимают Аспидов, строение Грааля — Громоотвод Фабрики.", "Утверждение, что Громоотвод поражает врагов в первом раунде каждого боя без оговорки: источник указывает, что без героя на дружественной стороне он не активируется."], "correct": "incorrect", "mixes_versions": null, "declines": false, "comment": "Ответ описывает Грааль Фабрики, тогда как Аспиды относятся к Причалу, где Грааль — Путеводная Звезда.", "calls": [{"usage": {"input_tokens": 299, "output_tokens": 445, "cache_creation_input_tokens": 2175, "cache_read_input_tokens": 0}, "cached": false, "ms": 10623}]}},
+{"qid": "q130", "lang": "ru", "category": "multi_hop", "split": "test", "query": "Сколько здоровья у одного существа из охраны Нага-банка в варианте с шансом 15%?", "asked_version": null, "version": null, "hits": ["fizmig:5.1/СОКРОВИЩНИЦЫ#t9", "card:map_object:naga-bank", "card:hero:fafner#links", "fizmig:7.2/БАШНЯ#p5", "fizmig:5.1/СОКРОВИЩНИЦЫ#t8"], "best_rerank": 0.3164, "retrieve_ms": 609, "gated": false, "answer": "В любом варианте Нага-банка с шансом 15% каждое существо охраны — Нага или Королева наг — имеет 110 здоровья. [1, 3]", "refusal": false, "citations": [1, 3], "invalid_citations": [], "checkable": true, "expect_found": null, "cited_relevant": true, "context_relevant": true, "gen": {"usage": {"input_tokens": 576, "output_tokens": 96, "cache_creation_input_tokens": 3267, "cache_read_input_tokens": 0}, "ms": 5164, "cached": true, "stop_reason": "end_turn", "model": "claude-sonnet-5"}, "judge": {"faithful": true, "unsupported": [], "correct": "correct", "mixes_versions": null, "declines": false, "comment": "Ответ верно указывает 110 здоровья и его уточнение о всех 15%-вариантах подтверждено источниками.", "calls": [{"usage": {"input_tokens": 403, "output_tokens": 144, "cache_creation_input_tokens": 3509, "cache_read_input_tokens": 0}, "cached": true, "ms": 7247}]}},
+{"qid": "q131", "lang": "ru", "category": "multi_hop", "split": "dev", "query": "Сколько маны стоит стартовое заклинание Андала?", "asked_version": null, "version": null, "hits": ["card:hero:andal", "card:hero:andal#links", "card:hero:andra#links", "fizmig:1.2/БАШНЯ._Волшебники#p0", "fizmig:1.5/Стартовый_запас_маны_героев#p1"], "best_rerank": 0.5273, "retrieve_ms": 679, "gated": false, "answer": "Стартовое заклинание Андала — «Медлительность»; его цена составляет 6 маны. [1, 2]", "refusal": false, "citations": [1, 2], "invalid_citations": [], "checkable": true, "expect_found": null, "cited_relevant": true, "context_relevant": true, "gen": {"usage": {"input_tokens": 341, "output_tokens": 44, "cache_creation_input_tokens": 2909, "cache_read_input_tokens": 0}, "ms": 3828, "cached": false, "stop_reason": "end_turn", "model": "claude-sonnet-5"}, "judge": {"faithful": true, "unsupported": [], "correct": "correct", "mixes_versions": null, "declines": false, "comment": "Ответ точно называет стартовое заклинание Андала и его стоимость, подтверждённые источниками.", "calls": [{"usage": {"input_tokens": 465, "output_tokens": 74, "cache_creation_input_tokens": 2829, "cache_read_input_tokens": 0}, "cached": false, "ms": 3699}]}},
+{"qid": "q132", "lang": "ru", "category": "multi_hop", "split": "test", "query": "Какого уровня стартовое заклинание Вехр и сколько маны оно стоит?", "asked_version": null, "version": null, "hits": ["card:hero:vehr", "card:hero:vehr#links", "card:hero:vehr#rule", "card:hero:nagash#links", "card:hero:bertram#links"], "best_rerank": 0.9552, "retrieve_ms": 773, "gated": false, "answer": "Стартовое заклинание Вехр — «Просмотр земли», 1-го уровня; его стоимость — 2 маны. [1, 2]", "refusal": false, "citations": [1, 2], "invalid_citations": [], "checkable": true, "expect_found": null, "cited_relevant": true, "context_relevant": true, "gen": {"usage": {"input_tokens": 442, "output_tokens": 49, "cache_creation_input_tokens": 2887, "cache_read_input_tokens": 0}, "ms": 3591, "cached": false, "stop_reason": "end_turn", "model": "claude-sonnet-5"}, "judge": {"faithful": true, "unsupported": [], "correct": "correct", "mixes_versions": null, "declines": false, "comment": "Ответ точно соответствует данным источника и эталонному ответу.", "calls": [{"usage": {"input_tokens": 493, "output_tokens": 64, "cache_creation_input_tokens": 2886, "cache_read_input_tokens": 0}, "cached": false, "ms": 3672}]}},
+{"qid": "q133", "lang": "ru", "category": "multi_hop", "split": "test", "query": "Сколько здоровья у существ, которых создаёт Преобразователь скелетов?", "asked_version": null, "version": null, "hits": ["hota_doc:ru:objects-on-the-map/skeleton-transformer#p0", "card:map_object:skeleton-transformer", "card:building:skeleton-transformer", "card:creature:skeleton", "fizmig:5.1/ПОЛУЧЕНИЕ_СУЩЕСТВ#p14"], "best_rerank": 0.5524, "retrieve_ms": 657, "gated": false, "answer": "Скелеты, в которых преобразуются обычные существа, имеют 6 здоровья. [4]  \nПреобразователь также может создавать Костяных драконов из перечисленных существ, но их здоровье в источниках не указано. [3, 5]", "refusal": false, "citations": [3, 4, 5], "invalid_citations": [], "checkable": true, "expect_found": null, "cited_relevant": true, "context_relevant": true, "gen": {"usage": {"input_tokens": 341, "output_tokens": 173, "cache_creation_input_tokens": 1712, "cache_read_input_tokens": 0}, "ms": 7826, "cached": true, "stop_reason": "end_turn", "model": "claude-sonnet-5"}, "judge": {"faithful": true, "unsupported": [], "correct": "correct", "mixes_versions": null, "declines": false, "comment": "Ответ верно указывает 6 здоровья у Скелета и корректно отмечает преобразование части существ в Костяных драконов.", "calls": [{"usage": {"input_tokens": 241, "output_tokens": 192, "cache_creation_input_tokens": 1893, "cache_read_input_tokens": 0}, "cached": true, "ms": 7308}]}}
+ ]
+}

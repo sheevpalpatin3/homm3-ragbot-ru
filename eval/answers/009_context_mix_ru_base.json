@@ -1,0 +1,201 @@
+{
+ "format": 1,
+ "name": "context_mix_ru_base",
+ "created_at": "2026-10-25T05:04:32+00:00",
+ "elapsed_s": 4.8,
+ "git": {
+  "commit": "34738651937a",
+  "dirty": false
+ },
+ "setup": {
+  "chunking": {
+   "variant": "struct_full_cards_links",
+   "file": "data/chunks/7495f172ea2d.jsonl"
+  },
+  "retriever": "query:slang+typos+ellipsis+tiers:all>hybrid:dense+sparse:snowball[ru]+entities>versions:detect+filter+boost:0.05>rerank:bge-reranker-v2-m3@20+rrf:1",
+  "retrieval": {
+   "top_k": 5,
+   "mode": "hybrid",
+   "analyzer": "snowball",
+   "candidates": 100,
+   "rrf_k": 60,
+   "sparse_langs": [
+    "ru"
+   ],
+   "bm25": {
+    "k1": 1.2,
+    "b": 0.75
+   },
+   "entity_lists": true,
+   "entity_k": 5,
+   "entity_weight": 1.0,
+   "entity_types": [
+    "creature",
+    "hero",
+    "artifact",
+    "spell",
+    "skill",
+    "map_object",
+    "town",
+    "building"
+   ],
+   "entity_common_share": 0.02,
+   "entities_file": "data/normalized/entities.jsonl",
+   "query": {
+    "slang": "configs/slang.yaml",
+    "fuzzy": {
+     "limits": [
+      [
+       5,
+       1
+      ],
+      [
+       9,
+       2
+      ]
+     ]
+    },
+    "ellipsis": true,
+    "tiers": true,
+    "rewrite": "all"
+   },
+   "reranker": "bge-reranker-v2-m3",
+   "rerank_depth": 20,
+   "rerank_weight": 1.0,
+   "dedup": {
+    "threshold": null
+   },
+   "versions": {
+    "detect": true,
+    "filter": true,
+    "boost": 0.05,
+    "field": "versions",
+    "cut": true,
+    "patterns": {
+     "SoD": [
+      "\\bSoD\\b",
+      "Shadow of Death",
+      "Дыхани[еяю] [Сс]мерти",
+      "\\bсод[еу]?\\b",
+      "\\bшадоу\\b",
+      "\\bв оригинал[еа]\\b",
+      "оригинальн\\w+ (?:игр|верси|геро)",
+      "\\bRoE\\b",
+      "Возрождени\\w+ Эрафии",
+      "\\bванил+\\w*"
+     ],
+     "HotA": [
+      "\\bHotA\\b",
+      "Horn of the Abyss",
+      "\\bХот[аеуыо]\\b",
+      "Рог[аеу]? [Бб]ездны",
+      "\\bхотк\\w*"
+     ]
+    }
+   }
+  },
+  "generator": {
+   "model": "claude-sonnet-5",
+   "max_tokens": 1024,
+   "effort": "low",
+   "refuse_below": null
+  },
+  "judge": {
+   "model": "claude-sonnet-5",
+   "max_tokens": 2048,
+   "effort": "low"
+  },
+  "prompts_sha256": "be058d677ba74f424360f71d11ee042821568a68578ec8e44dc99c98ae9c5362",
+  "golden": {
+   "file": "eval/golden/questions.yaml",
+   "sha256": "555b946011a4d02d69df07ad95c08d23bcfece1f5d40795180fe4e1ad8ee5fe4"
+  }
+ },
+ "eval": {
+  "set": "golden",
+  "version_cut": false,
+  "split": "all",
+  "langs": [
+   "ru"
+  ],
+  "questions": 6,
+  "versions": "query",
+  "only": "q097,q098,q104,q105,q106,q110",
+  "gate": null
+ },
+ "summary": {
+  "ru": {
+   "answerable": {
+    "n": 6,
+    "false_refusal": 0.0,
+    "correct": 1.0,
+    "partial": 0.0,
+    "incorrect": 0.0,
+    "faithful": 1.0,
+    "checkable": 1.0,
+    "invalid_citation": 0.0,
+    "cited_relevant": 1.0,
+    "context_relevant": 1.0,
+    "mixes_versions": 0.0,
+    "expect_found": null,
+    "n_versioned": 6,
+    "judge_errors": 0
+   },
+   "by_category": {
+    "version": {
+     "n": 6,
+     "false_refusal": 0.0,
+     "correct": 1.0,
+     "partial": 0.0,
+     "incorrect": 0.0,
+     "faithful": 1.0,
+     "checkable": 1.0,
+     "invalid_citation": 0.0,
+     "cited_relevant": 1.0,
+     "context_relevant": 1.0,
+     "mixes_versions": 0.0,
+     "expect_found": null,
+     "n_versioned": 6,
+     "judge_errors": 0
+    }
+   },
+   "no_answer": {
+    "n": 0,
+    "refused": null,
+    "gated": null,
+    "declined_unmarked": null,
+    "faithful": null
+   },
+   "generator": {
+    "calls": 0,
+    "cached": 6,
+    "input_tokens": 2916,
+    "output_tokens": 461,
+    "cache_creation_input_tokens": 15509,
+    "cache_read_input_tokens": 0,
+    "cost_usd": 0.0492,
+    "p50_ms": 5212,
+    "p95_ms": 6729
+   },
+   "judge": {
+    "calls": 0,
+    "cached": 6,
+    "input_tokens": 2900,
+    "output_tokens": 742,
+    "cache_creation_input_tokens": 16215,
+    "cache_read_input_tokens": 0,
+    "cost_usd": 0.0538,
+    "p50_ms": 4745,
+    "p95_ms": 8006
+   }
+  }
+ },
+ "results": [
+{"qid": "q097", "lang": "ru", "category": "version", "split": "test", "query": "Какой процент убитых поднимает Некромантия в SoD?", "asked_version": "SoD", "version": "SoD", "hits": ["fizmig:1.6/НЕКРОМАНТИЯ#p0", "fizmig:1.6#p1", "card:skill:necromancy", "fizmig:1.6/НЕКРОМАНТИЯ#p3", "fizmig:1.3/Специалисты_по_вторичным_навыкам#t0:w3"], "best_rerank": 0.9975, "retrieve_ms": 1248, "gated": false, "answer": "Некромантия в SoD поднимает 10% на базовом, 20% на продвинутом и 30% на экспертном уровне навыка. [1, 2, 5]", "refusal": false, "citations": [1, 2, 5], "invalid_citations": [], "checkable": true, "expect_found": null, "cited_relevant": true, "context_relevant": true, "gen": {"usage": {"input_tokens": 497, "output_tokens": 64, "cache_creation_input_tokens": 2666, "cache_read_input_tokens": 0}, "ms": 5212, "cached": true, "stop_reason": "end_turn", "model": "claude-sonnet-5"}, "judge": {"faithful": true, "unsupported": [], "correct": "correct", "mixes_versions": false, "declines": false, "comment": "Ответ точно приводит проценты для SoD и не смешивает их с правилом HotA.", "calls": [{"usage": {"input_tokens": 566, "output_tokens": 70, "cache_creation_input_tokens": 2703, "cache_read_input_tokens": 0}, "cached": true, "ms": 4378}]}},
+{"qid": "q098", "lang": "ru", "category": "version", "split": "test", "query": "Какой процент убитых поднимает Некромантия в HotA?", "asked_version": "HotA", "version": "HotA", "hits": ["card:skill:necromancy", "fizmig:1.6/НЕКРОМАНТИЯ#p3", "fizmig:1.3/Специалисты_по_вторичным_навыкам#t0:w3", "fizmig:1.6/НЕКРОМАНТИЯ#p0", "hota_doc:ru:town-gameplay/necropolis#p0"], "best_rerank": 0.9979, "retrieve_ms": 742, "gated": false, "answer": "Некромантия в HotA поднимает 5%, 10% или 15% погибших после боя в виде Скелетов — в зависимости от уровня навыка. [1, 4, 5]", "refusal": false, "citations": [1, 4, 5], "invalid_citations": [], "checkable": true, "expect_found": null, "cited_relevant": true, "context_relevant": true, "gen": {"usage": {"input_tokens": 629, "output_tokens": 65, "cache_creation_input_tokens": 2604, "cache_read_input_tokens": 0}, "ms": 5288, "cached": true, "stop_reason": "end_turn", "model": "claude-sonnet-5"}, "judge": {"faithful": true, "unsupported": [], "correct": "correct", "mixes_versions": false, "declines": false, "comment": "Ответ верно указывает значения Некромантии в HotA и подтверждён источниками.", "calls": [{"usage": {"input_tokens": 364, "output_tokens": 72, "cache_creation_input_tokens": 2971, "cache_read_input_tokens": 0}, "cached": true, "ms": 4710}]}},
+{"qid": "q104", "lang": "ru", "category": "version", "split": "test", "query": "На сколько клеток Разведка увеличивает радиус обзора в HotA?", "asked_version": "HotA", "version": "HotA", "hits": ["card:skill:scouting", "fizmig:5.5/ОТКРЫТИЕ_КАРТЫ_И_РАЗВЕДКА#p1", "card:hero:wynona#links", "card:hero:miriam#links", "fizmig:1.6#t2:w0"], "best_rerank": 0.999, "retrieve_ms": 669, "gated": false, "answer": "Разведка увеличивает радиус обзора на 1, 3 или 5 клеток: до 6, 8 или 10 клеток соответственно для базового, продвинутого и экспертного уровней. [1, 5]", "refusal": false, "citations": [1, 5], "invalid_citations": [], "checkable": true, "expect_found": null, "cited_relevant": true, "context_relevant": true, "gen": {"usage": {"input_tokens": 424, "output_tokens": 74, "cache_creation_input_tokens": 2748, "cache_read_input_tokens": 0}, "ms": 5135, "cached": true, "stop_reason": "end_turn", "model": "claude-sonnet-5"}, "judge": {"faithful": true, "unsupported": [], "correct": "correct", "mixes_versions": false, "declines": false, "comment": "Ответ верно приводит значения HotA для всех трёх уровней Разведки и не смешивает их с правилом SoD.", "calls": [{"usage": {"input_tokens": 384, "output_tokens": 192, "cache_creation_input_tokens": 2899, "cache_read_input_tokens": 0}, "cached": true, "ms": 7304}]}},
+{"qid": "q105", "lang": "ru", "category": "version", "split": "test", "query": "Какой ресурс, кроме золота, на самом деле даёт Нага-банк в SoD?", "asked_version": "SoD", "version": "SoD", "hits": ["card:map_object:naga-bank", "fizmig:5.1/СОКРОВИЩНИЦЫ#p15", "fizmig:5.1/ПОЛУЧЕНИЕ_РЕСУРСОВ#t0", "card:creature:naga-queen", "card:creature:naga"], "best_rerank": 0.9252, "retrieve_ms": 752, "gated": false, "answer": "Серу — 8 / 12 / 16 / 24 единицы в зависимости от награды. [3]", "refusal": false, "citations": [3], "invalid_citations": [], "checkable": true, "expect_found": null, "cited_relevant": true, "context_relevant": true, "gen": {"usage": {"input_tokens": 504, "output_tokens": 38, "cache_creation_input_tokens": 2271, "cache_read_input_tokens": 0}, "ms": 5288, "cached": true, "stop_reason": "end_turn", "model": "claude-sonnet-5"}, "judge": {"faithful": true, "unsupported": [], "correct": "correct", "mixes_versions": false, "declines": false, "comment": "Ответ верно называет серу и приводит точные количества для SoD.", "calls": [{"usage": {"input_tokens": 476, "output_tokens": 66, "cache_creation_input_tokens": 2376, "cache_read_input_tokens": 0}, "cached": true, "ms": 4745}]}},
+{"qid": "q106", "lang": "ru", "category": "version", "split": "test", "query": "Какой ресурс, кроме золота, даёт Нага-банк в HotA?", "asked_version": "HotA", "version": "HotA", "hits": ["hota_doc:ru:orignal-game-bug-fixing/fixes-introduced-in-hdhd#p0", "card:map_object:naga-bank", "fizmig:5.1/СОКРОВИЩНИЦЫ#p15", "fizmig:5.1/ПОЛУЧЕНИЕ_РЕСУРСОВ#t0", "card:creature:naga"], "best_rerank": 0.9742, "retrieve_ms": 677, "gated": false, "answer": "Самоцветы: 8 / 12 / 16 / 24 в зависимости от награды. [4]", "refusal": false, "citations": [4], "invalid_citations": [], "checkable": true, "expect_found": null, "cited_relevant": true, "context_relevant": true, "gen": {"usage": {"input_tokens": 335, "output_tokens": 38, "cache_creation_input_tokens": 2556, "cache_read_input_tokens": 0}, "ms": 4428, "cached": true, "stop_reason": "end_turn", "model": "claude-sonnet-5"}, "judge": {"faithful": true, "unsupported": [], "correct": "correct", "mixes_versions": false, "declines": false, "comment": "Ответ верно называет самоцветы и их варианты количества для HotA.", "calls": [{"usage": {"input_tokens": 447, "output_tokens": 222, "cache_creation_input_tokens": 2516, "cache_read_input_tokens": 0}, "cached": true, "ms": 8006}]}},
+{"qid": "q110", "lang": "ru", "category": "version", "split": "dev", "query": "Как работает отрицательная удача в HotA?", "asked_version": "HotA", "version": "HotA", "hits": ["hota_doc:ru:general-gameplay/combat#p1", "hota_doc:ru:general-gameplay/combat#p2", "fizmig:10.13#p2", "fizmig:1.4/УДАЧА#p0", "fizmig:1.4/УДАЧА#t1:w0"], "best_rerank": 0.9287, "retrieve_ms": 680, "gated": false, "answer": "Отрицательная удача при срабатывании даёт отряду половинный итоговый урон; шанс зависит от её значения: −1 — 1/12, −2 — 1/6, −3 — 1/4. [1, 3, 4]  \nОна действует и на существ без героя, а для существ с несколькими атаками определяется отдельно для каждой атаки; эффект меняет урон по всем целям множественной атаки. [2, 3, 4]  \nПесочные Часы Недоброго Часа не изменяют отрицательную удачу. [1, 5]", "refusal": false, "citations": [1, 2, 3, 4, 5], "invalid_citations": [], "checkable": true, "expect_found": null, "cited_relevant": true, "context_relevant": true, "gen": {"usage": {"input_tokens": 527, "output_tokens": 182, "cache_creation_input_tokens": 2664, "cache_read_input_tokens": 0}, "ms": 6729, "cached": true, "stop_reason": "end_turn", "model": "claude-sonnet-5"}, "judge": {"faithful": true, "unsupported": [], "correct": "correct", "mixes_versions": false, "declines": false, "comment": "Ответ верно описывает шансы и эффект отрицательной удачи в HotA, а дополнительные сведения подтверждены источниками.", "calls": [{"usage": {"input_tokens": 663, "output_tokens": 120, "cache_creation_input_tokens": 2750, "cache_read_input_tokens": 0}, "cached": true, "ms": 7355}]}}
+ ]
+}

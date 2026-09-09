@@ -1,0 +1,227 @@
+{
+ "format": 1,
+ "name": "slang_ru_recheck",
+ "created_at": "2026-10-24T15:10:09+00:00",
+ "elapsed_s": 6.6,
+ "git": {
+  "commit": "4657d4f3dd39",
+  "dirty": true
+ },
+ "setup": {
+  "chunking": {
+   "variant": "struct_full_cards_links",
+   "file": "data/chunks/7495f172ea2d.jsonl"
+  },
+  "retriever": "query:slang+typos+ellipsis+tiers:all>hybrid:dense+sparse:snowball[ru]+entities>versions:detect+filter+boost:0.05>rerank:bge-reranker-v2-m3@20+rrf:1",
+  "retrieval": {
+   "top_k": 5,
+   "mode": "hybrid",
+   "analyzer": "snowball",
+   "candidates": 100,
+   "rrf_k": 60,
+   "sparse_langs": [
+    "ru"
+   ],
+   "bm25": {
+    "k1": 1.2,
+    "b": 0.75
+   },
+   "entity_lists": true,
+   "entity_k": 5,
+   "entity_weight": 1.0,
+   "entity_types": [
+    "creature",
+    "hero",
+    "artifact",
+    "spell",
+    "skill",
+    "map_object",
+    "town",
+    "building"
+   ],
+   "entity_common_share": 0.02,
+   "entities_file": "data/normalized/entities.jsonl",
+   "query": {
+    "slang": "configs/slang.yaml",
+    "fuzzy": {
+     "limits": [
+      [
+       5,
+       1
+      ],
+      [
+       9,
+       2
+      ]
+     ]
+    },
+    "ellipsis": true,
+    "tiers": true,
+    "rewrite": "all"
+   },
+   "reranker": "bge-reranker-v2-m3",
+   "rerank_depth": 20,
+   "rerank_weight": 1.0,
+   "versions": {
+    "detect": true,
+    "filter": true,
+    "boost": 0.05,
+    "field": "versions",
+    "patterns": {
+     "SoD": [
+      "\\bSoD\\b",
+      "Shadow of Death",
+      "Дыхани[еяю] [Сс]мерти",
+      "\\bсод[еу]?\\b",
+      "\\bшадоу\\b",
+      "\\bв оригинал[еа]\\b",
+      "оригинальн\\w+ (?:игр|верси|геро)",
+      "\\bRoE\\b",
+      "Возрождени\\w+ Эрафии",
+      "\\bванил+\\w*"
+     ],
+     "HotA": [
+      "\\bHotA\\b",
+      "Horn of the Abyss",
+      "\\bХот[аеуыо]\\b",
+      "Рог[аеу]? [Бб]ездны",
+      "\\bхотк\\w*"
+     ]
+    }
+   }
+  },
+  "generator": {
+   "model": "claude-sonnet-5",
+   "max_tokens": 1024,
+   "effort": "low",
+   "refuse_below": null
+  },
+  "judge": {
+   "model": "claude-sonnet-5",
+   "max_tokens": 2048,
+   "effort": "low"
+  },
+  "prompts_sha256": "be058d677ba74f424360f71d11ee042821568a68578ec8e44dc99c98ae9c5362",
+  "golden": {
+   "file": "eval/golden/questions.yaml",
+   "sha256": "4fe885a4c12be388a64f2f6b4d2612ca00668d053eb38b2e87d3238c404215be"
+  }
+ },
+ "eval": {
+  "split": "all",
+  "langs": [
+   "ru"
+  ],
+  "questions": 10,
+  "versions": "query",
+  "only": "q015,q029,q030,q033,q041,q042,q095,q110,q115,q117",
+  "gate": null
+ },
+ "summary": {
+  "ru": {
+   "answerable": {
+    "n": 10,
+    "false_refusal": 0.1,
+    "correct": 0.8,
+    "partial": 0.1,
+    "incorrect": 0.0,
+    "faithful": 1.0,
+    "checkable": 1.0,
+    "invalid_citation": 0.0,
+    "cited_relevant": 1.0,
+    "context_relevant": 1.0,
+    "mixes_versions": 0.0,
+    "n_versioned": 3,
+    "judge_errors": 0
+   },
+   "by_category": {
+    "entity": {
+     "n": 6,
+     "false_refusal": 0.167,
+     "correct": 0.667,
+     "partial": 0.167,
+     "incorrect": 0.0,
+     "faithful": 1.0,
+     "checkable": 1.0,
+     "invalid_citation": 0.0,
+     "cited_relevant": 1.0,
+     "context_relevant": 1.0,
+     "mixes_versions": null,
+     "n_versioned": 0,
+     "judge_errors": 0
+    },
+    "comparison": {
+     "n": 1,
+     "false_refusal": 0.0,
+     "correct": 1.0,
+     "partial": 0.0,
+     "incorrect": 0.0,
+     "faithful": 1.0,
+     "checkable": 1.0,
+     "invalid_citation": 0.0,
+     "cited_relevant": 1.0,
+     "context_relevant": 1.0,
+     "mixes_versions": null,
+     "n_versioned": 0,
+     "judge_errors": 0
+    },
+    "version": {
+     "n": 3,
+     "false_refusal": 0.0,
+     "correct": 1.0,
+     "partial": 0.0,
+     "incorrect": 0.0,
+     "faithful": 1.0,
+     "checkable": 1.0,
+     "invalid_citation": 0.0,
+     "cited_relevant": 1.0,
+     "context_relevant": 1.0,
+     "mixes_versions": 0.0,
+     "n_versioned": 3,
+     "judge_errors": 0
+    }
+   },
+   "no_answer": {
+    "n": 0,
+    "refused": null,
+    "gated": null,
+    "declined_unmarked": null,
+    "faithful": null
+   },
+   "generator": {
+    "calls": 0,
+    "cached": 10,
+    "input_tokens": 4700,
+    "output_tokens": 737,
+    "cache_creation_input_tokens": 26004,
+    "cache_read_input_tokens": 0,
+    "cost_usd": 0.0818,
+    "p50_ms": 6139,
+    "p95_ms": 8696
+   },
+   "judge": {
+    "calls": 0,
+    "cached": 9,
+    "input_tokens": 4940,
+    "output_tokens": 981,
+    "cache_creation_input_tokens": 24544,
+    "cache_read_input_tokens": 0,
+    "cost_usd": 0.081,
+    "p50_ms": 7355,
+    "p95_ms": 12833
+   }
+  }
+ },
+ "results": [
+{"qid": "q015", "lang": "ru", "category": "entity", "split": "test", "query": "Что делает объект Проводник на карте приключений?", "asked_version": null, "version": null, "hits": ["hota_doc:ru:objects-on-the-map/trailblazer#p0", "card:map_object:trailblazer", "fizmig:5.1/ПОЛУЧЕНИЕ_БОЕВОГО_ДУХА,_УДАЧИ,_МАНЫ_И_ОЧКОВ_ХОДА#p12", "fizmig:5.2#p0", "fizmig:5.1#p0"], "best_rerank": 0.97, "retrieve_ms": 1412, "gated": false, "answer": "Проводник устраняет штраф за движение по пустошам и до конца недели снижает затраты очков хода: затраты на шаг по пустошам составляют 75%. [1, 2, 3]  \nКаждый герой может получить этот бонус один раз в неделю; в зоне может быть не более одного Проводника. [2, 3]", "refusal": false, "citations": [1, 2, 3], "invalid_citations": [], "checkable": true, "cited_relevant": true, "context_relevant": true, "gen": {"usage": {"input_tokens": 289, "output_tokens": 105, "cache_creation_input_tokens": 2133, "cache_read_input_tokens": 0}, "ms": 8696, "cached": true, "stop_reason": "end_turn", "model": "claude-sonnet-5"}, "judge": {"faithful": true, "unsupported": [], "correct": "correct", "mixes_versions": null, "declines": false, "comment": "Ответ точно передаёт эффект Проводника и подтверждён источниками.", "calls": [{"usage": {"input_tokens": 486, "output_tokens": 114, "cache_creation_input_tokens": 2055, "cache_read_input_tokens": 0}, "cached": true, "ms": 5447}]}},
+{"qid": "q029", "lang": "ru", "category": "entity", "split": "test", "query": "Что делает Смертельный удар у Рыцаря смерти?", "asked_version": null, "version": null, "hits": ["fizmig:3.1/Существа_Некрополиса#p2", "card:creature:dread-knight", "card:creature_ability:death-blow-attack", "card:hero:tamika#links", "fizmig:7.2/НЕКРОПОЛИС#p5"], "best_rerank": 0.6656, "retrieve_ms": 612, "gated": false, "answer": "При ударе Рыцарь ужаса с шансом 20% наносит дополнительный урон, равный базовому, то есть двойной урон; эффект немагический и может сработать одновременно с Проклятием. [1, 5]", "refusal": false, "citations": [1, 5], "invalid_citations": [], "checkable": true, "cited_relevant": true, "context_relevant": true, "gen": {"usage": {"input_tokens": 324, "output_tokens": 78, "cache_creation_input_tokens": 2555, "cache_read_input_tokens": 0}, "ms": 6192, "cached": true, "stop_reason": "end_turn", "model": "claude-sonnet-5"}, "judge": {"faithful": true, "unsupported": [], "correct": "correct", "mixes_versions": null, "declines": false, "comment": "Ответ точно описывает 20%-ный шанс дополнительного базового урона, его удвоение, немагическую природу и совместимость с Проклятием.", "calls": [{"usage": {"input_tokens": 407, "output_tokens": 189, "cache_creation_input_tokens": 2590, "cache_read_input_tokens": 0}, "cached": true, "ms": 8798}]}},
+{"qid": "q030", "lang": "ru", "category": "entity", "split": "test", "query": "Что даёт Склад драгоценных камней?", "asked_version": null, "version": null, "hits": ["hota_doc:ru:objects-on-the-map/warehouses/warehouse-of-gems#p0", "card:map_object:warehouse-of-gems", "hota_doc:ru:objects-on-the-map/warehouses/warehouse-of-crystals#p0", "hota_doc:ru:objects-on-the-map/warehouses/warehouse-of-gold#p0", "card:resource:gems"], "best_rerank": 0.9841, "retrieve_ms": 378, "gated": false, "answer": "Склад драгоценных камней приносит 6 драгоценных камней при посещении раз в неделю. [1, 2]", "refusal": false, "citations": [1, 2], "invalid_citations": [], "checkable": true, "cited_relevant": true, "context_relevant": true, "gen": {"usage": {"input_tokens": 191, "output_tokens": 46, "cache_creation_input_tokens": 1323, "cache_read_input_tokens": 0}, "ms": 5292, "cached": true, "stop_reason": "end_turn", "model": "claude-sonnet-5"}, "judge": {"faithful": true, "unsupported": [], "correct": "correct", "mixes_versions": null, "declines": false, "comment": "Ответ точно соответствует источникам и эталонному ответу.", "calls": [{"usage": {"input_tokens": 309, "output_tokens": 62, "cache_creation_input_tokens": 1248, "cache_read_input_tokens": 0}, "cached": true, "ms": 4866}]}},
+{"qid": "q033", "lang": "ru", "category": "entity", "split": "test", "query": "Что делают Кандалы войны?", "asked_version": null, "version": null, "hits": ["card:artifact:shackles-of-war", "fizmig:1.7/ЗАМОК#t1:w2", "hota_doc:ru:general-gameplay/combat#p0", "fizmig:10.5/АРТЕФАКТЫ#t0:w8", "fizmig:1.7/ЗАМОК#t1:w3"], "best_rerank": 0.1112, "retrieve_ms": 515, "gated": false, "answer": "Кандалы войны (Оковы войны) запрещают всем героям откупаться или сбегать с поля боя. [1, 4]  \nSoD: от нейтральных существ на карте сбежать нельзя; HotA: от них можно сбежать. [1]", "refusal": false, "citations": [1, 4], "invalid_citations": [], "checkable": true, "cited_relevant": true, "context_relevant": true, "gen": {"usage": {"input_tokens": 693, "output_tokens": 83, "cache_creation_input_tokens": 3267, "cache_read_input_tokens": 0}, "ms": 6139, "cached": true, "stop_reason": "end_turn", "model": "claude-sonnet-5"}, "judge": {"faithful": true, "unsupported": [], "correct": "correct", "mixes_versions": null, "declines": false, "comment": "Ответ точно передаёт действие артефакта и различие между SoD и HotA.", "calls": [{"usage": {"input_tokens": 774, "output_tokens": 139, "cache_creation_input_tokens": 3318, "cache_read_input_tokens": 0}, "cached": true, "ms": 7737}]}},
+{"qid": "q041", "lang": "ru", "category": "entity", "split": "test", "query": "Что известно о существе Banshee?", "asked_version": null, "version": null, "hits": ["fizmig:10.12#p8", "fizmig:10.4/1._БАГИ#p26", "fizmig:1.7/БАШНЯ#t0:w3", "fizmig:10.4/1._БАГИ#p9", "fizmig:3.5#t0:w11"], "best_rerank": 0.4772, "retrieve_ms": 472, "gated": false, "answer": "Banshee планировалась как существо, но никаких сведений или свойств о ней не сохранилось. Она присутствовала в ранних версиях игры и видна на одном предрелизном скриншоте среди войск Крепости, однако этот скриншот постановочный и содержит множество несоответствий. [1]", "refusal": false, "citations": [1], "invalid_citations": [], "checkable": true, "cited_relevant": true, "context_relevant": true, "gen": {"usage": {"input_tokens": 677, "output_tokens": 99, "cache_creation_input_tokens": 2894, "cache_read_input_tokens": 0}, "ms": 7051, "cached": true, "stop_reason": "end_turn", "model": "claude-sonnet-5"}, "judge": {"faithful": true, "unsupported": [], "correct": "partial", "mixes_versions": null, "declines": false, "comment": "Ответ верно передаёт известные сведения, но не уточняет явно, что существо в игру не вошло.", "calls": [{"usage": {"input_tokens": 658, "output_tokens": 139, "cache_creation_input_tokens": 3043, "cache_read_input_tokens": 0}, "cached": true, "ms": 12833}]}},
+{"qid": "q042", "lang": "ru", "category": "entity", "split": "test", "query": "Какие дополнения входят в переиздание HD-Edition от Ubisoft?", "asked_version": null, "version": null, "hits": ["fizmig:10.8#p0", "fizmig:10.11#p1", "fizmig:10.11#p0", "fizmig:10.8#p16", "fizmig:10.8#p1"], "best_rerank": 0.7957, "retrieve_ms": 481, "gated": false, "answer": "NO_ANSWER\nВ источниках сказано лишь, что HD-Edition от Ubisoft содержит аддон «Возрождение Эрафии»; сведений о других дополнениях нет. [3]", "refusal": true, "citations": [3], "invalid_citations": [], "checkable": true, "cited_relevant": true, "context_relevant": true, "gen": {"usage": {"input_tokens": 326, "output_tokens": 57, "cache_creation_input_tokens": 1798, "cache_read_input_tokens": 0}, "ms": 6213, "cached": true, "stop_reason": "end_turn", "model": "claude-sonnet-5"}, "judge": null},
+{"qid": "q095", "lang": "ru", "category": "comparison", "split": "dev", "query": "Кто дороже: Монах или Маг?", "asked_version": null, "version": null, "hits": ["card:creature:monk", "card:hero:ingham#links", "fizmig:1.3/Специалисты_по_существам#t2", "card:creature:mage", "fizmig:10.2#t8"], "best_rerank": 0.4283, "retrieve_ms": 638, "gated": false, "answer": "Монах стоит 400 золота, Маг — 350 золота; дороже Монах. [1, 4]", "refusal": false, "citations": [1, 4], "invalid_citations": [], "checkable": true, "cited_relevant": true, "context_relevant": true, "gen": {"usage": {"input_tokens": 495, "output_tokens": 39, "cache_creation_input_tokens": 3632, "cache_read_input_tokens": 0}, "ms": 4269, "cached": true, "stop_reason": "end_turn", "model": "claude-sonnet-5"}, "judge": {"faithful": true, "unsupported": [], "correct": "correct", "mixes_versions": null, "declines": false, "comment": "Цены и вывод о том, что Монах дороже, прямо подтверждены источниками.", "calls": [{"usage": {"input_tokens": 807, "output_tokens": 70, "cache_creation_input_tokens": 3357, "cache_read_input_tokens": 0}, "cached": true, "ms": 6942}]}},
+{"qid": "q110", "lang": "ru", "category": "version", "split": "dev", "query": "Как работает отрицательная удача в HotA?", "asked_version": "HotA", "version": "HotA", "hits": ["hota_doc:ru:general-gameplay/combat#p1", "hota_doc:ru:general-gameplay/combat#p2", "fizmig:10.13#p2", "fizmig:1.4/УДАЧА#p0", "fizmig:1.4/УДАЧА#t1:w0"], "best_rerank": 0.9287, "retrieve_ms": 579, "gated": false, "answer": "Отрицательная удача при срабатывании даёт отряду половинный итоговый урон; шанс зависит от её значения: −1 — 1/12, −2 — 1/6, −3 — 1/4. [1, 3, 4]  \nОна действует и на существ без героя, а для существ с несколькими атаками определяется отдельно для каждой атаки; эффект меняет урон по всем целям множественной атаки. [2, 3, 4]  \nПесочные Часы Недоброго Часа не изменяют отрицательную удачу. [1, 5]", "refusal": false, "citations": [1, 2, 3, 4, 5], "invalid_citations": [], "checkable": true, "cited_relevant": true, "context_relevant": true, "gen": {"usage": {"input_tokens": 527, "output_tokens": 182, "cache_creation_input_tokens": 2664, "cache_read_input_tokens": 0}, "ms": 6729, "cached": true, "stop_reason": "end_turn", "model": "claude-sonnet-5"}, "judge": {"faithful": true, "unsupported": [], "correct": "correct", "mixes_versions": false, "declines": false, "comment": "Ответ верно описывает шансы и эффект отрицательной удачи в HotA, а дополнительные сведения подтверждены источниками.", "calls": [{"usage": {"input_tokens": 663, "output_tokens": 120, "cache_creation_input_tokens": 2750, "cache_read_input_tokens": 0}, "cached": true, "ms": 7355}]}},
+{"qid": "q115", "lang": "ru", "category": "version", "split": "test", "query": "Сколько золота и дней нужно, чтобы отстроить жилище 7 уровня в Башне в SoD?", "asked_version": "SoD", "version": "SoD", "hits": ["fizmig:6.2/БАШНЯ~2#t0", "fizmig:6.1/БАШНЯ#t0", "fizmig:6.2/Сроки_отстройки_Жилищ_существ_в_городах#p1", "card:town:tower", "card:building:golden-pavilion"], "best_rerank": 0.7644, "retrieve_ms": 683, "gated": false, "answer": "19 500 золота и 7 дней. [1]", "refusal": false, "citations": [1], "invalid_citations": [], "checkable": true, "cited_relevant": true, "context_relevant": true, "gen": {"usage": {"input_tokens": 571, "output_tokens": 22, "cache_creation_input_tokens": 3059, "cache_read_input_tokens": 0}, "ms": 3581, "cached": true, "stop_reason": "end_turn", "model": "claude-sonnet-5"}, "judge": {"faithful": true, "unsupported": [], "correct": "correct", "mixes_versions": false, "declines": false, "comment": "Ответ точно приводит накопительную стоимость и срок для жилища 7 уровня в Башне в SoD.", "calls": [{"usage": {"input_tokens": 432, "output_tokens": 73, "cache_creation_input_tokens": 3264, "cache_read_input_tokens": 0}, "cached": true, "ms": 5738}]}},
+{"qid": "q117", "lang": "ru", "category": "version", "split": "dev", "query": "Какие стартовые вторичные навыки у Брона в SoD?", "asked_version": "SoD", "version": "SoD", "hits": ["card:hero:bron", "card:hero:bron#links", "fizmig:1.2/КРЕПОСТЬ._Повелители_зверей#t0", "card:skill:armorer", "fizmig:1.2/КРЕПОСТЬ._Повелители_зверей#p0"], "best_rerank": 0.995, "retrieve_ms": 523, "gated": false, "answer": "Доспехи и Сопротивление. [1, 3]", "refusal": false, "citations": [1, 3], "invalid_citations": [], "checkable": true, "cited_relevant": true, "context_relevant": true, "gen": {"usage": {"input_tokens": 607, "output_tokens": 26, "cache_creation_input_tokens": 2679, "cache_read_input_tokens": 0}, "ms": 3151, "cached": true, "stop_reason": "end_turn", "model": "claude-sonnet-5"}, "judge": {"faithful": true, "unsupported": [], "correct": "correct", "mixes_versions": false, "declines": false, "comment": "Ответ точно называет стартовые вторичные навыки Брона в SoD и подтверждён источниками.", "calls": [{"usage": {"input_tokens": 404, "output_tokens": 75, "cache_creation_input_tokens": 2919, "cache_read_input_tokens": 0}, "cached": true, "ms": 8677}]}}
+ ]
+}

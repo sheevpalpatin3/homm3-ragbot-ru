@@ -1,0 +1,216 @@
+{
+ "format": 1,
+ "name": "context_mix_en_base",
+ "created_at": "2026-10-25T05:07:52+00:00",
+ "elapsed_s": 162.3,
+ "git": {
+  "commit": "34738651937a",
+  "dirty": false
+ },
+ "setup": {
+  "chunking": {
+   "variant": "struct_full_cards_links",
+   "file": "data/chunks/7495f172ea2d.jsonl"
+  },
+  "retriever": "query:slang+typos+ellipsis+tiers:all>hybrid:dense+sparse:snowball[ru]+entities>versions:detect+filter+boost:0.05>rerank:bge-reranker-v2-m3@20+rrf:1",
+  "retrieval": {
+   "top_k": 5,
+   "mode": "hybrid",
+   "analyzer": "snowball",
+   "candidates": 100,
+   "rrf_k": 60,
+   "sparse_langs": [
+    "ru"
+   ],
+   "bm25": {
+    "k1": 1.2,
+    "b": 0.75
+   },
+   "entity_lists": true,
+   "entity_k": 5,
+   "entity_weight": 1.0,
+   "entity_types": [
+    "creature",
+    "hero",
+    "artifact",
+    "spell",
+    "skill",
+    "map_object",
+    "town",
+    "building"
+   ],
+   "entity_common_share": 0.02,
+   "entities_file": "data/normalized/entities.jsonl",
+   "query": {
+    "slang": "configs/slang.yaml",
+    "fuzzy": {
+     "limits": [
+      [
+       5,
+       1
+      ],
+      [
+       9,
+       2
+      ]
+     ]
+    },
+    "ellipsis": true,
+    "tiers": true,
+    "rewrite": "all"
+   },
+   "reranker": "bge-reranker-v2-m3",
+   "rerank_depth": 20,
+   "rerank_weight": 1.0,
+   "dedup": {
+    "threshold": null
+   },
+   "versions": {
+    "detect": true,
+    "filter": true,
+    "boost": 0.05,
+    "field": "versions",
+    "cut": true,
+    "patterns": {
+     "SoD": [
+      "\\bSoD\\b",
+      "Shadow of Death",
+      "Дыхани[еяю] [Сс]мерти",
+      "\\bсод[еу]?\\b",
+      "\\bшадоу\\b",
+      "\\bв оригинал[еа]\\b",
+      "оригинальн\\w+ (?:игр|верси|геро)",
+      "\\bRoE\\b",
+      "Возрождени\\w+ Эрафии",
+      "\\bванил+\\w*"
+     ],
+     "HotA": [
+      "\\bHotA\\b",
+      "Horn of the Abyss",
+      "\\bХот[аеуыо]\\b",
+      "Рог[аеу]? [Бб]ездны",
+      "\\bхотк\\w*"
+     ]
+    }
+   }
+  },
+  "generator": {
+   "model": "claude-sonnet-5",
+   "max_tokens": 1024,
+   "effort": "low",
+   "refuse_below": null
+  },
+  "judge": {
+   "model": "claude-sonnet-5",
+   "max_tokens": 2048,
+   "effort": "low"
+  },
+  "prompts_sha256": "be058d677ba74f424360f71d11ee042821568a68578ec8e44dc99c98ae9c5362",
+  "golden": {
+   "file": "eval/golden/questions.yaml",
+   "sha256": "555b946011a4d02d69df07ad95c08d23bcfece1f5d40795180fe4e1ad8ee5fe4"
+  }
+ },
+ "eval": {
+  "set": "golden",
+  "version_cut": false,
+  "split": "all",
+  "langs": [
+   "en"
+  ],
+  "questions": 5,
+  "versions": "query",
+  "only": "q063,q097,q101,q104,q105",
+  "gate": null
+ },
+ "summary": {
+  "en": {
+   "answerable": {
+    "n": 5,
+    "false_refusal": 0.0,
+    "correct": 0.8,
+    "partial": 0.0,
+    "incorrect": 0.2,
+    "faithful": 0.8,
+    "checkable": 1.0,
+    "invalid_citation": 0.0,
+    "cited_relevant": 1.0,
+    "context_relevant": 1.0,
+    "mixes_versions": 0.2,
+    "expect_found": null,
+    "n_versioned": 5,
+    "judge_errors": 0
+   },
+   "by_category": {
+    "numeric": {
+     "n": 1,
+     "false_refusal": 0.0,
+     "correct": 1.0,
+     "partial": 0.0,
+     "incorrect": 0.0,
+     "faithful": 1.0,
+     "checkable": 1.0,
+     "invalid_citation": 0.0,
+     "cited_relevant": 1.0,
+     "context_relevant": 1.0,
+     "mixes_versions": 0.0,
+     "expect_found": null,
+     "n_versioned": 1,
+     "judge_errors": 0
+    },
+    "version": {
+     "n": 4,
+     "false_refusal": 0.0,
+     "correct": 0.75,
+     "partial": 0.0,
+     "incorrect": 0.25,
+     "faithful": 0.75,
+     "checkable": 1.0,
+     "invalid_citation": 0.0,
+     "cited_relevant": 1.0,
+     "context_relevant": 1.0,
+     "mixes_versions": 0.25,
+     "expect_found": null,
+     "n_versioned": 4,
+     "judge_errors": 0
+    }
+   },
+   "no_answer": {
+    "n": 0,
+    "refused": null,
+    "gated": null,
+    "declined_unmarked": null,
+    "faithful": null
+   },
+   "generator": {
+    "calls": 5,
+    "cached": 0,
+    "input_tokens": 2302,
+    "output_tokens": 218,
+    "cache_creation_input_tokens": 13857,
+    "cache_read_input_tokens": 0,
+    "cost_usd": 0.0414,
+    "p50_ms": 4083,
+    "p95_ms": 93668
+   },
+   "judge": {
+    "calls": 5,
+    "cached": 0,
+    "input_tokens": 2367,
+    "output_tokens": 557,
+    "cache_creation_input_tokens": 14058,
+    "cache_read_input_tokens": 0,
+    "cost_usd": 0.0454,
+    "p50_ms": 5104,
+    "p95_ms": 6860
+   }
+  }
+ },
+ "results": [
+{"qid": "q063", "lang": "en", "category": "numeric", "split": "test", "query": "How many creature dwellings can a map have in SoD?", "asked_version": "SoD", "version": "SoD", "hits": ["fizmig:5.1/ПОЛУЧЕНИЕ_СУЩЕСТВ#p2", "fizmig:5.1/ПОЛУЧЕНИЕ_СУЩЕСТВ#p7", "fizmig:5.1#p0", "fizmig:5.1/Сводная_таблица_объектов#t0:w9", "fizmig:8.3/3._МАКСИМАЛЬНОЕ_КОЛИЧЕСТВО_НА_КАРТЕ_И_В_ЗОНЕ#t0"], "best_rerank": 0.9191, "retrieve_ms": 971, "gated": false, "answer": "A map can have up to **144 creature dwellings** in SoD. [1, 5]", "refusal": false, "citations": [1, 5], "invalid_citations": [], "checkable": true, "expect_found": null, "cited_relevant": true, "context_relevant": true, "gen": {"usage": {"input_tokens": 694, "output_tokens": 34, "cache_creation_input_tokens": 2808, "cache_read_input_tokens": 0}, "ms": 40490, "cached": false, "stop_reason": "end_turn", "model": "claude-sonnet-5"}, "judge": {"faithful": true, "unsupported": [], "correct": "correct", "mixes_versions": false, "declines": false, "comment": "The answer states the SoD limit of 144 creature dwellings, directly supported by sources 1 and 5.", "calls": [{"usage": {"input_tokens": 523, "output_tokens": 77, "cache_creation_input_tokens": 2995, "cache_read_input_tokens": 0}, "cached": false, "ms": 3728}]}},
+{"qid": "q097", "lang": "en", "category": "version", "split": "test", "query": "What share of the slain does Necromancy raise in SoD?", "asked_version": "SoD", "version": "SoD", "hits": ["fizmig:1.6/НЕКРОМАНТИЯ#p0", "card:skill:necromancy", "fizmig:1.6/НЕКРОМАНТИЯ#p7", "card:hero:moandor#links", "fizmig:1.6/НЕКРОМАНТИЯ#t1"], "best_rerank": 0.8893, "retrieve_ms": 575, "gated": false, "answer": "In SoD, Necromancy raises 10%, 20%, or 30% of slain enemy creatures as Skeletons after battle, depending on its skill level. [1]", "refusal": false, "citations": [1], "invalid_citations": [], "checkable": true, "expect_found": null, "cited_relevant": true, "context_relevant": true, "gen": {"usage": {"input_tokens": 452, "output_tokens": 53, "cache_creation_input_tokens": 3078, "cache_read_input_tokens": 0}, "ms": 93668, "cached": false, "stop_reason": "end_turn", "model": "claude-sonnet-5"}, "judge": {"faithful": true, "unsupported": [], "correct": "correct", "mixes_versions": false, "declines": false, "comment": "The answer matches the SoD percentages and correctly attributes them to skill level.", "calls": [{"usage": {"input_tokens": 449, "output_tokens": 65, "cache_creation_input_tokens": 3160, "cache_read_input_tokens": 0}, "cached": false, "ms": 4354}]}},
+{"qid": "q101", "lang": "en", "category": "version", "split": "test", "query": "How much does Intelligence increase spell points in SoD?", "asked_version": "SoD", "version": "SoD", "hits": ["card:skill:intelligence", "fizmig:1.3/Специалисты_по_вторичным_навыкам#t0:w1", "fizmig:1.3/Специалисты_по_заклинаниям#p1", "fizmig:1.3/Специалисты_по_вторичным_навыкам#t0:w0", "card:hero:elleshar#links"], "best_rerank": 0.8824, "retrieve_ms": 552, "gated": false, "answer": "Intelligence increases a hero’s maximum spell points by 25% at Basic, 50% at Advanced, and 100% at Expert level in SoD. [1]", "refusal": false, "citations": [1], "invalid_citations": [], "checkable": true, "expect_found": null, "cited_relevant": true, "context_relevant": true, "gen": {"usage": {"input_tokens": 420, "output_tokens": 52, "cache_creation_input_tokens": 2870, "cache_read_input_tokens": 0}, "ms": 4083, "cached": false, "stop_reason": "end_turn", "model": "claude-sonnet-5"}, "judge": {"faithful": true, "unsupported": [], "correct": "correct", "mixes_versions": false, "declines": false, "comment": "The answer accurately gives the SoD Intelligence bonuses for all three skill levels and is directly supported by the sources.", "calls": [{"usage": {"input_tokens": 415, "output_tokens": 74, "cache_creation_input_tokens": 2925, "cache_read_input_tokens": 0}, "cached": false, "ms": 5431}]}},
+{"qid": "q104", "lang": "en", "category": "version", "split": "test", "query": "By how many cells does Scouting extend the sight radius in HotA?", "asked_version": "HotA", "version": "HotA", "hits": ["card:skill:scouting", "hota_doc:en:objects-on-the-map/sea-objects/observatory#p0", "fizmig:5.5/ОТКРЫТИЕ_КАРТЫ_И_РАЗВЕДКА#p1", "fizmig:10.13#p30", "fizmig:10.13#p9"], "best_rerank": 0.9305, "retrieve_ms": 525, "gated": false, "answer": "Scouting extends the hero’s sight radius by 1, 2, or 3 cells depending on its level. [1, 3]", "refusal": false, "citations": [1, 3], "invalid_citations": [], "checkable": true, "expect_found": null, "cited_relevant": true, "context_relevant": true, "gen": {"usage": {"input_tokens": 407, "output_tokens": 44, "cache_creation_input_tokens": 2189, "cache_read_input_tokens": 0}, "ms": 3059, "cached": false, "stop_reason": "end_turn", "model": "claude-sonnet-5"}, "judge": {"faithful": false, "unsupported": ["Scouting extends the sight radius by 1, 2, or 3 cells in HotA."], "correct": "incorrect", "mixes_versions": true, "declines": false, "comment": "The answer applies the SoD Scouting bonuses to HotA, whose bonuses are 1, 3, and 5 cells.", "calls": [{"usage": {"input_tokens": 326, "output_tokens": 268, "cache_creation_input_tokens": 2334, "cache_read_input_tokens": 0}, "cached": false, "ms": 6860}]}},
+{"qid": "q105", "lang": "en", "category": "version", "split": "test", "query": "Which resource besides gold does the Naga Bank actually give in SoD?", "asked_version": "SoD", "version": "SoD", "hits": ["card:map_object:naga-bank", "fizmig:5.1/СОКРОВИЩНИЦЫ#p15", "card:hero:nagash#links", "fizmig:5.1/ПОЛУЧЕНИЕ_РЕСУРСОВ#t0", "card:creature:naga"], "best_rerank": 0.8121, "retrieve_ms": 521, "gated": false, "answer": "Sulfur, in the same amounts that gems would otherwise be given (a bug). [2, 4]", "refusal": false, "citations": [2, 4], "invalid_citations": [], "checkable": true, "expect_found": null, "cited_relevant": true, "context_relevant": true, "gen": {"usage": {"input_tokens": 329, "output_tokens": 35, "cache_creation_input_tokens": 2912, "cache_read_input_tokens": 0}, "ms": 3583, "cached": false, "stop_reason": "end_turn", "model": "claude-sonnet-5"}, "judge": {"faithful": true, "unsupported": [], "correct": "correct", "mixes_versions": false, "declines": false, "comment": "The answer correctly identifies sulfur as the SoD reward instead of gems and notes that this is a bug.", "calls": [{"usage": {"input_tokens": 654, "output_tokens": 73, "cache_creation_input_tokens": 2644, "cache_read_input_tokens": 0}, "cached": false, "ms": 5104}]}}
+ ]
+}

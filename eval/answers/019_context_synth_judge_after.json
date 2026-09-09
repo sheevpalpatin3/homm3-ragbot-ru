@@ -1,0 +1,231 @@
+{
+ "format": 1,
+ "name": "context_synth_judge_after",
+ "created_at": "2026-10-25T06:07:18+00:00",
+ "elapsed_s": 65.8,
+ "git": {
+  "commit": "0a687c469cdc",
+  "dirty": false
+ },
+ "setup": {
+  "chunking": {
+   "variant": "struct_full_cards_rule_cards",
+   "file": "data/chunks/22bd564cd4bf.jsonl"
+  },
+  "retriever": "query:slang+typos+ellipsis+tiers:all>hybrid:dense+sparse:snowball[ru]+entities>versions:detect+filter+boost:0.05>rerank:bge-reranker-v2-m3@20+rrf:1>dedup:0.5@5",
+  "retrieval": {
+   "top_k": 5,
+   "mode": "hybrid",
+   "analyzer": "snowball",
+   "candidates": 100,
+   "rrf_k": 60,
+   "sparse_langs": [
+    "ru"
+   ],
+   "bm25": {
+    "k1": 1.2,
+    "b": 0.75
+   },
+   "entity_lists": true,
+   "entity_k": 5,
+   "entity_weight": 1.0,
+   "entity_types": [
+    "creature",
+    "hero",
+    "artifact",
+    "spell",
+    "skill",
+    "map_object",
+    "town",
+    "building"
+   ],
+   "entity_common_share": 0.02,
+   "entities_file": "data/normalized/entities.jsonl",
+   "query": {
+    "slang": "configs/slang.yaml",
+    "fuzzy": {
+     "limits": [
+      [
+       5,
+       1
+      ],
+      [
+       9,
+       2
+      ]
+     ]
+    },
+    "ellipsis": true,
+    "tiers": true,
+    "rewrite": "all"
+   },
+   "reranker": "bge-reranker-v2-m3",
+   "rerank_depth": 20,
+   "rerank_weight": 1.0,
+   "dedup": {
+    "threshold": 0.5
+   },
+   "versions": {
+    "detect": true,
+    "filter": true,
+    "boost": 0.05,
+    "field": "versions",
+    "cut": true,
+    "patterns": {
+     "SoD": [
+      "\\bSoD\\b",
+      "Shadow of Death",
+      "Дыхани[еяю] [Сс]мерти",
+      "\\bсод[еу]?\\b",
+      "\\bшадоу\\b",
+      "\\bв оригинал[еа]\\b",
+      "оригинальн\\w+ (?:игр|верси|геро)",
+      "\\bRoE\\b",
+      "Возрождени\\w+ Эрафии",
+      "\\bванил+\\w*"
+     ],
+     "HotA": [
+      "\\bHotA\\b",
+      "Horn of the Abyss",
+      "\\bХот[аеуыо]\\b",
+      "Рог[аеу]? [Бб]ездны",
+      "\\bхотк\\w*"
+     ]
+    }
+   }
+  },
+  "generator": {
+   "model": "claude-sonnet-5",
+   "max_tokens": 1024,
+   "effort": "low",
+   "refuse_below": null
+  },
+  "judge": {
+   "model": "claude-sonnet-5",
+   "max_tokens": 2048,
+   "effort": "low"
+  },
+  "prompts_sha256": "be058d677ba74f424360f71d11ee042821568a68578ec8e44dc99c98ae9c5362",
+  "golden": {
+   "file": "eval/golden/synthetic.yaml",
+   "sha256": "c9115b08d7cbce615ae92b1baf8284a6356c84fbe1e928f85212101d1f34951e"
+  }
+ },
+ "eval": {
+  "set": "synthetic",
+  "version_cut": true,
+  "split": "all",
+  "langs": [
+   "ru"
+  ],
+  "questions": 20,
+  "versions": "query",
+  "only": "s001,s010,s018,s023,s024,s025,s031,s034,s043,s054,s055,s056,s057,s066,s071,s085,s086,s091,s094,s097",
+  "gate": null
+ },
+ "summary": {
+  "ru": {
+   "answerable": {
+    "n": 20,
+    "false_refusal": 0.05,
+    "correct": 0.9,
+    "partial": 0.0,
+    "incorrect": 0.05,
+    "faithful": 1.0,
+    "checkable": 1.0,
+    "invalid_citation": 0.0,
+    "cited_relevant": 1.0,
+    "context_relevant": 1.0,
+    "mixes_versions": null,
+    "expect_found": 0.9,
+    "n_versioned": 0,
+    "judge_errors": 0
+   },
+   "by_category": {
+    "spec_creature": {
+     "n": 12,
+     "false_refusal": 0.0,
+     "correct": 0.917,
+     "partial": 0.0,
+     "incorrect": 0.083,
+     "faithful": 1.0,
+     "checkable": 1.0,
+     "invalid_citation": 0.0,
+     "cited_relevant": 1.0,
+     "context_relevant": 1.0,
+     "mixes_versions": null,
+     "expect_found": 0.917,
+     "n_versioned": 0,
+     "judge_errors": 0
+    },
+    "spec_spell": {
+     "n": 8,
+     "false_refusal": 0.125,
+     "correct": 0.875,
+     "partial": 0.0,
+     "incorrect": 0.0,
+     "faithful": 1.0,
+     "checkable": 1.0,
+     "invalid_citation": 0.0,
+     "cited_relevant": 1.0,
+     "context_relevant": 1.0,
+     "mixes_versions": null,
+     "expect_found": 0.875,
+     "n_versioned": 0,
+     "judge_errors": 0
+    }
+   },
+   "no_answer": {
+    "n": 0,
+    "refused": null,
+    "gated": null,
+    "declined_unmarked": null,
+    "faithful": null
+   },
+   "generator": {
+    "calls": 0,
+    "cached": 20,
+    "input_tokens": 9180,
+    "output_tokens": 1453,
+    "cache_creation_input_tokens": 53537,
+    "cache_read_input_tokens": 0,
+    "cost_usd": 0.1667,
+    "p50_ms": 4136,
+    "p95_ms": 6883
+   },
+   "judge": {
+    "calls": 19,
+    "cached": 0,
+    "input_tokens": 8820,
+    "output_tokens": 2342,
+    "cache_creation_input_tokens": 53164,
+    "cache_read_input_tokens": 0,
+    "cost_usd": 0.174,
+    "p50_ms": 5190,
+    "p95_ms": 7734
+   }
+  }
+ },
+ "results": [
+{"qid": "s001", "lang": "ru", "category": "spec_creature", "split": "test", "query": "Какая скорость у существ, на которых специализируется Аэрис?", "asked_version": null, "version": null, "hits": ["card:hero:aeris#rule", "card:hero:aeris#links", "card:hero:aeris", "fizmig:1.3/Специалисты_по_заклинаниям#p6", "card:hero:xeron#rule"], "best_rerank": 0.9815, "retrieve_ms": 2024, "gated": false, "answer": "Пегас: скорость 9; серебряный пегас: скорость 13 — их базовая скорость равна 8 и 12, а специализация Аэрис добавляет +1 к скорости. [1, 2]", "refusal": false, "citations": [1, 2], "invalid_citations": [], "checkable": true, "expect_found": true, "cited_relevant": true, "context_relevant": true, "gen": {"usage": {"input_tokens": 541, "output_tokens": 121, "cache_creation_input_tokens": 3103, "cache_read_input_tokens": 0}, "ms": 6883, "cached": true, "stop_reason": "end_turn", "model": "claude-sonnet-5"}, "judge": {"faithful": true, "unsupported": [], "correct": "correct", "mixes_versions": null, "declines": false, "comment": "Ответ верно указывает базовые скорости пегасов и бонус специализации Аэрис +1 к скорости.", "calls": [{"usage": {"input_tokens": 732, "output_tokens": 157, "cache_creation_input_tokens": 3041, "cache_read_input_tokens": 0}, "cached": false, "ms": 7734}]}},
+{"qid": "s010", "lang": "ru", "category": "spec_creature", "split": "test", "query": "Какая скорость у существ, на которых специализируется Кассиопея?", "asked_version": null, "version": null, "hits": ["card:hero:cassiopeia#rule", "hota_doc:ru:cove/heroes/cassiopeia#p0", "card:hero:cassiopeia#links", "card:hero:xeron#rule", "fizmig:1.3/Специалисты_по_заклинаниям#p6"], "best_rerank": 0.9845, "retrieve_ms": 697, "gated": false, "answer": "Нимфы имеют скорость 6, а Океаниды — 8. Специализация Кассиопеи увеличивает скорость обоих существ на 1, то есть до 7 и 9 соответственно. [2, 3]", "refusal": false, "citations": [2, 3], "invalid_citations": [], "checkable": true, "expect_found": true, "cited_relevant": true, "context_relevant": true, "gen": {"usage": {"input_tokens": 559, "output_tokens": 73, "cache_creation_input_tokens": 2716, "cache_read_input_tokens": 0}, "ms": 4136, "cached": true, "stop_reason": "end_turn", "model": "claude-sonnet-5"}, "judge": {"faithful": true, "unsupported": [], "correct": "correct", "mixes_versions": null, "declines": false, "comment": "Ответ верно указывает базовую и итоговую скорость Нимф и Океанид с бонусом специализации.", "calls": [{"usage": {"input_tokens": 443, "output_tokens": 129, "cache_creation_input_tokens": 2958, "cache_read_input_tokens": 0}, "cached": false, "ms": 6339}]}},
+{"qid": "s018", "lang": "ru", "category": "spec_creature", "split": "dev", "query": "Какая скорость у существ, на которых специализируется Дрэйкон?", "asked_version": null, "version": null, "hits": ["card:hero:drakon-fortress#rule", "card:hero:drakon-fortress#links", "card:hero:drakon-fortress", "card:hero:dracon#links", "card:hero:xeron#rule"], "best_rerank": 0.9788, "retrieve_ms": 773, "gated": false, "answer": "SoD: гнолл — 5, гнолл-мародёр — 6: базовая скорость повышается специализацией Дрэйкона на 1. [1, 2]  \nHotA: гнолл — 5, гнолл-мародёр — 6: базовая скорость повышается специализацией Дрэйкона на 1. [1, 2]", "refusal": false, "citations": [1, 2], "invalid_citations": [], "checkable": true, "expect_found": true, "cited_relevant": true, "context_relevant": true, "gen": {"usage": {"input_tokens": 480, "output_tokens": 124, "cache_creation_input_tokens": 3076, "cache_read_input_tokens": 0}, "ms": 4758, "cached": true, "stop_reason": "end_turn", "model": "claude-sonnet-5"}, "judge": {"faithful": true, "unsupported": [], "correct": "correct", "mixes_versions": null, "declines": false, "comment": "Ответ верно выводит скорость обоих профильных существ Дрэйкона с учётом бонуса специализации +1.", "calls": [{"usage": {"input_tokens": 430, "output_tokens": 135, "cache_creation_input_tokens": 3311, "cache_read_input_tokens": 0}, "cached": false, "ms": 4615}]}},
+{"qid": "s023", "lang": "ru", "category": "spec_creature", "split": "test", "query": "Какая скорость у существ, на которых специализируется Гретчин?", "asked_version": null, "version": null, "hits": ["card:hero:gretchin#rule", "card:hero:gretchin#links", "card:hero:gretchin", "card:hero:xeron#rule", "fizmig:1.3/Специалисты_по_заклинаниям#p6"], "best_rerank": 0.9828, "retrieve_ms": 644, "gated": false, "answer": "SoD: гоблины — 6, хобгоблины — 8; специализация Гретчина повышает их скорость на 1. [1, 2]  \nHotA: гоблины — 6, хобгоблины — 8; специализация Гретчина повышает их скорость на 1. [1, 2]", "refusal": false, "citations": [1, 2], "invalid_citations": [], "checkable": true, "expect_found": true, "cited_relevant": true, "context_relevant": true, "gen": {"usage": {"input_tokens": 602, "output_tokens": 179, "cache_creation_input_tokens": 2787, "cache_read_input_tokens": 0}, "ms": 7090, "cached": true, "stop_reason": "end_turn", "model": "claude-sonnet-5"}, "judge": {"faithful": true, "unsupported": [], "correct": "correct", "mixes_versions": null, "declines": false, "comment": "Ответ верно указывает базовую скорость гоблина и хобгоблина и применяет общий бонус специализации +1 в обеих версиях.", "calls": [{"usage": {"input_tokens": 450, "output_tokens": 137, "cache_creation_input_tokens": 3098, "cache_read_input_tokens": 0}, "cached": false, "ms": 5190}]}},
+{"qid": "s024", "lang": "ru", "category": "spec_creature", "split": "test", "query": "Какая скорость у существ, на которых специализируется Игнат?", "asked_version": null, "version": null, "hits": ["card:hero:ignatius#rule", "card:hero:ignatius#links", "card:hero:ignatius", "fizmig:1.3/Специалисты_по_заклинаниям#p6", "fizmig:1.3/Специалисты_по_заклинаниям#p7"], "best_rerank": 0.9738, "retrieve_ms": 657, "gated": false, "answer": "SoD: Бес — 6, Чёрт — 8; специализация повышает скорость на 1. [1, 2]  \nHotA: Бес — 6, Чёрт — 8; специализация повышает скорость на 1. [1, 2]", "refusal": false, "citations": [1, 2], "invalid_citations": [], "checkable": true, "expect_found": true, "cited_relevant": true, "context_relevant": true, "gen": {"usage": {"input_tokens": 491, "output_tokens": 87, "cache_creation_input_tokens": 2555, "cache_read_input_tokens": 0}, "ms": 3901, "cached": true, "stop_reason": "end_turn", "model": "claude-sonnet-5"}, "judge": {"faithful": true, "unsupported": [], "correct": "correct", "mixes_versions": false, "declines": false, "comment": "Ответ верно указывает скорости Беса и Чёрта с учётом бонуса специализации в обеих версиях.", "calls": [{"usage": {"input_tokens": 377, "output_tokens": 159, "cache_creation_input_tokens": 2800, "cache_read_input_tokens": 0}, "cached": false, "ms": 5177}]}},
+{"qid": "s025", "lang": "ru", "category": "spec_creature", "split": "test", "query": "Какая скорость у существ, на которых специализируется Иллор?", "asked_version": null, "version": null, "hits": ["card:hero:illor#rule", "hota_doc:ru:cove/heroes/illor#p0", "card:hero:illor#links", "fizmig:1.3/Специалисты_по_заклинаниям#p6", "fizmig:1.3/Прочие_специалисты#t0"], "best_rerank": 0.9806, "retrieve_ms": 639, "gated": false, "answer": "Дух Океана: скорость 9, с бонусом Илло́ра — 10; Ассида: скорость 11, с бонусом Илло́ра — 12. [2, 3]", "refusal": false, "citations": [2, 3], "invalid_citations": [], "checkable": true, "expect_found": true, "cited_relevant": true, "context_relevant": true, "gen": {"usage": {"input_tokens": 412, "output_tokens": 65, "cache_creation_input_tokens": 2339, "cache_read_input_tokens": 0}, "ms": 4666, "cached": true, "stop_reason": "end_turn", "model": "claude-sonnet-5"}, "judge": {"faithful": true, "unsupported": [], "correct": "correct", "mixes_versions": null, "declines": false, "comment": "Ответ верно называет базовую скорость обоих существ и учитывает бонус специализации Иллора +1 к скорости.", "calls": [{"usage": {"input_tokens": 416, "output_tokens": 137, "cache_creation_input_tokens": 2451, "cache_read_input_tokens": 0}, "cached": false, "ms": 5284}]}},
+{"qid": "s031", "lang": "ru", "category": "spec_creature", "split": "dev", "query": "Какая скорость у существ, на которых специализируется Крив?", "asked_version": null, "version": null, "hits": ["card:hero:kriv#rule", "hota_doc:ru:bulwark/heroes/kriv#p0", "card:hero:kriv#links", "fizmig:1.3/Специалисты_по_заклинаниям#p6", "fizmig:3.2/Скорость_существ_и_влияние_на_запас_хода_героя#p0"], "best_rerank": 0.9827, "retrieve_ms": 636, "gated": false, "answer": "Шаман: 5; Великий шаман: 6. [3]", "refusal": false, "citations": [3], "invalid_citations": [], "checkable": true, "expect_found": false, "cited_relevant": true, "context_relevant": true, "gen": {"usage": {"input_tokens": 358, "output_tokens": 29, "cache_creation_input_tokens": 2621, "cache_read_input_tokens": 0}, "ms": 3600, "cached": true, "stop_reason": "end_turn", "model": "claude-sonnet-5"}, "judge": {"faithful": true, "unsupported": [], "correct": "incorrect", "mixes_versions": null, "declines": false, "comment": "Ответ приводит базовые скорости, но не учитывает бонус специализации Крива +1 к скорости.", "calls": [{"usage": {"input_tokens": 580, "output_tokens": 161, "cache_creation_input_tokens": 2477, "cache_read_input_tokens": 0}, "cached": false, "ms": 6134}]}},
+{"qid": "s034", "lang": "ru", "category": "spec_creature", "split": "test", "query": "Какая скорость у существ, на которых специализируется Мариус?", "asked_version": null, "version": null, "hits": ["card:hero:marius#rule", "card:hero:marius#links", "card:hero:marius", "fizmig:1.3/Специалисты_по_заклинаниям#p6", "fizmig:1.3/Прочие_специалисты#t0"], "best_rerank": 0.9748, "retrieve_ms": 684, "gated": false, "answer": "SoD: Демоны и рогатые демоны Мариуса получают +1 к скорости: их скорость равна 6 и 7 соответственно. [1, 2]  \nHotA: Демоны и рогатые демоны Мариуса получают +1 к скорости: их скорость равна 6 и 7 соответственно. [1, 2]", "refusal": false, "citations": [1, 2], "invalid_citations": [], "checkable": true, "expect_found": true, "cited_relevant": true, "context_relevant": true, "gen": {"usage": {"input_tokens": 454, "output_tokens": 105, "cache_creation_input_tokens": 2149, "cache_read_input_tokens": 0}, "ms": 4977, "cached": true, "stop_reason": "end_turn", "model": "claude-sonnet-5"}, "judge": {"faithful": true, "unsupported": [], "correct": "correct", "mixes_versions": false, "declines": false, "comment": "Ответ верно применяет бонус специализации Мариуса +1 к скорости демонов и рогатых демонов в обеих версиях.", "calls": [{"usage": {"input_tokens": 438, "output_tokens": 146, "cache_creation_input_tokens": 2321, "cache_read_input_tokens": 0}, "cached": false, "ms": 5291}]}},
+{"qid": "s043", "lang": "ru", "category": "spec_creature", "split": "test", "query": "Какая скорость у существ, на которых специализируется Стракер?", "asked_version": null, "version": null, "hits": ["card:hero:straker#rule", "card:hero:straker#links", "card:hero:straker", "fizmig:1.3/Специалисты_по_заклинаниям#p6", "card:hero:xeron#rule"], "best_rerank": 0.9894, "retrieve_ms": 832, "gated": false, "answer": "SoD: ходячие мертвецы имеют скорость 4, зомби — 5: базовая скорость повышается специализацией Стракера на 1. [1, 2]  \nHotA: ходячие мертвецы имеют скорость 4, зомби — 5: базовая скорость повышается специализацией Стракера на 1. [1, 2]", "refusal": false, "citations": [1, 2], "invalid_citations": [], "checkable": true, "expect_found": true, "cited_relevant": true, "context_relevant": true, "gen": {"usage": {"input_tokens": 406, "output_tokens": 118, "cache_creation_input_tokens": 3089, "cache_read_input_tokens": 0}, "ms": 4888, "cached": true, "stop_reason": "end_turn", "model": "claude-sonnet-5"}, "judge": {"faithful": true, "unsupported": [], "correct": "correct", "mixes_versions": null, "declines": false, "comment": "Ответ верно выводит скорость обоих профильных существ с учётом бонуса специализации +1 в SoD и HotA.", "calls": [{"usage": {"input_tokens": 424, "output_tokens": 137, "cache_creation_input_tokens": 3247, "cache_read_input_tokens": 0}, "cached": false, "ms": 5387}]}},
+{"qid": "s054", "lang": "ru", "category": "spec_creature", "split": "test", "query": "Какая скорость у существ, на которых специализируется Вокиал?", "asked_version": null, "version": null, "hits": ["card:hero:vokial#rule", "card:hero:vokial#links", "card:hero:vokial", "fizmig:1.3/Специалисты_по_заклинаниям#p6", "card:hero:xeron#rule"], "best_rerank": 0.9808, "retrieve_ms": 760, "gated": false, "answer": "SoD: Вампир — 7, вампир-лорд — 10. [1, 2]  \nHotA: Вампир — 7, вампир-лорд — 10. [1, 2]", "refusal": false, "citations": [1, 2], "invalid_citations": [], "checkable": true, "expect_found": true, "cited_relevant": true, "context_relevant": true, "gen": {"usage": {"input_tokens": 504, "output_tokens": 74, "cache_creation_input_tokens": 3054, "cache_read_input_tokens": 0}, "ms": 5397, "cached": true, "stop_reason": "end_turn", "model": "claude-sonnet-5"}, "judge": {"faithful": true, "unsupported": [], "correct": "correct", "mixes_versions": null, "declines": false, "comment": "Базовые скорости вампира и вампира-лорда указаны в источнике, а специализация Вокиала даёт обоим +1 к скорости в SoD и HotA.", "calls": [{"usage": {"input_tokens": 508, "output_tokens": 142, "cache_creation_input_tokens": 3180, "cache_read_input_tokens": 0}, "cached": false, "ms": 5597}]}},
+{"qid": "s055", "lang": "ru", "category": "spec_creature", "split": "dev", "query": "Какая скорость у существ, на которых специализируется Вистан?", "asked_version": null, "version": null, "hits": ["card:hero:wystan#rule", "card:hero:wystan", "card:hero:wystan#links", "fizmig:1.3/Специалисты_по_заклинаниям#p6", "fizmig:1.3/Специалисты_по_заклинаниям#p7"], "best_rerank": 0.9837, "retrieve_ms": 773, "gated": false, "answer": "Ящер: скорость 4, со специализацией Вистана — 5; Ящер-воин: скорость 5, со специализацией — 6. [1, 3]", "refusal": false, "citations": [1, 3], "invalid_citations": [], "checkable": true, "expect_found": true, "cited_relevant": true, "context_relevant": true, "gen": {"usage": {"input_tokens": 334, "output_tokens": 62, "cache_creation_input_tokens": 2856, "cache_read_input_tokens": 0}, "ms": 3941, "cached": true, "stop_reason": "end_turn", "model": "claude-sonnet-5"}, "judge": {"faithful": true, "unsupported": [], "correct": "correct", "mixes_versions": null, "declines": false, "comment": "Скорости обоих существ и бонус специализации +1 полностью подтверждены источниками и совпадают с эталоном.", "calls": [{"usage": {"input_tokens": 389, "output_tokens": 127, "cache_creation_input_tokens": 2919, "cache_read_input_tokens": 0}, "cached": false, "ms": 5179}]}},
+{"qid": "s056", "lang": "ru", "category": "spec_creature", "split": "test", "query": "Какая скорость у существ, на которых специализируется Йог?", "asked_version": null, "version": null, "hits": ["card:hero:yog#rule", "card:hero:yog#links", "card:hero:yog", "fizmig:1.3/Специалисты_по_заклинаниям#p6", "fizmig:1.3/Прочие_специалисты#t0"], "best_rerank": 0.9555, "retrieve_ms": 658, "gated": false, "answer": "SoD: циклоп — 7, циклоп-король — 9; специализация Йога даёт им +1 к скорости. [1, 2]  \nHotA: циклоп — 7, циклоп-король — 9; специализация Йога даёт им +1 к скорости. [1, 2]", "refusal": false, "citations": [1, 2], "invalid_citations": [], "checkable": true, "expect_found": true, "cited_relevant": true, "context_relevant": true, "gen": {"usage": {"input_tokens": 411, "output_tokens": 100, "cache_creation_input_tokens": 2438, "cache_read_input_tokens": 0}, "ms": 4607, "cached": true, "stop_reason": "end_turn", "model": "claude-sonnet-5"}, "judge": {"faithful": true, "unsupported": [], "correct": "correct", "mixes_versions": false, "declines": false, "comment": "Ответ верно вычисляет скорость обоих профильных существ Йога с бонусом специализации в SoD и HotA.", "calls": [{"usage": {"input_tokens": 430, "output_tokens": 170, "cache_creation_input_tokens": 2573, "cache_read_input_tokens": 0}, "cached": false, "ms": 6335}]}},
+{"qid": "s057", "lang": "ru", "category": "spec_spell", "split": "test", "query": "Сколько маны стоит заклинание, на котором специализируется Адель?", "asked_version": null, "version": null, "hits": ["card:hero:adela#links", "card:hero:adela#rule", "card:hero:adela", "fizmig:1.8#p9", "card:hero:andra#links"], "best_rerank": 0.8111, "retrieve_ms": 997, "gated": false, "answer": "Заклинание «Благословение», на котором специализируется Адель, стоит 5 маны. [1, 2]", "refusal": false, "citations": [1, 2], "invalid_citations": [], "checkable": true, "expect_found": true, "cited_relevant": true, "context_relevant": true, "gen": {"usage": {"input_tokens": 326, "output_tokens": 43, "cache_creation_input_tokens": 2805, "cache_read_input_tokens": 0}, "ms": 3756, "cached": true, "stop_reason": "end_turn", "model": "claude-sonnet-5"}, "judge": {"faithful": true, "unsupported": [], "correct": "correct", "mixes_versions": null, "declines": false, "comment": "Ответ верно называет специализацию Адель и стоимость «Благословения» в 5 маны.", "calls": [{"usage": {"input_tokens": 628, "output_tokens": 75, "cache_creation_input_tokens": 2551, "cache_read_input_tokens": 0}, "cached": false, "ms": 3631}]}},
+{"qid": "s066", "lang": "ru", "category": "spec_spell", "split": "test", "query": "Сколько маны стоит заклинание, на котором специализируется Брисса?", "asked_version": null, "version": null, "hits": ["card:hero:brissa#links", "card:hero:brissa#rule", "card:hero:brissa", "fizmig:1.8#p9", "card:hero:rissa#links"], "best_rerank": 0.9204, "retrieve_ms": 842, "gated": false, "answer": "Заклинание Бриссы «Ускорение» стоит 6 маны. [1]", "refusal": false, "citations": [1], "invalid_citations": [], "checkable": true, "expect_found": true, "cited_relevant": true, "context_relevant": true, "gen": {"usage": {"input_tokens": 534, "output_tokens": 31, "cache_creation_input_tokens": 2438, "cache_read_input_tokens": 0}, "ms": 5735, "cached": true, "stop_reason": "end_turn", "model": "claude-sonnet-5"}, "judge": {"faithful": true, "unsupported": [], "correct": "correct", "mixes_versions": null, "declines": false, "comment": "Ответ верно называет заклинание Бриссы и его стоимость, прямо указанную в источнике.", "calls": [{"usage": {"input_tokens": 433, "output_tokens": 74, "cache_creation_input_tokens": 2575, "cache_read_input_tokens": 0}, "cached": false, "ms": 4017}]}},
+{"qid": "s071", "lang": "ru", "category": "spec_spell", "split": "test", "query": "Сколько маны стоит заклинание, на котором специализируется Далтон?", "asked_version": null, "version": null, "hits": ["card:hero:dalton#links", "card:hero:dalton", "card:hero:dalton#rule", "fizmig:1.8#p9", "fizmig:9.3#p8"], "best_rerank": 0.9146, "retrieve_ms": 712, "gated": false, "answer": "Заклинание Щит, на котором специализируется Далтон, стоит 5 маны. [1]", "refusal": false, "citations": [1], "invalid_citations": [], "checkable": true, "expect_found": true, "cited_relevant": true, "context_relevant": true, "gen": {"usage": {"input_tokens": 472, "output_tokens": 36, "cache_creation_input_tokens": 2517, "cache_read_input_tokens": 0}, "ms": 3437, "cached": true, "stop_reason": "end_turn", "model": "claude-sonnet-5"}, "judge": {"faithful": true, "unsupported": [], "correct": "correct", "mixes_versions": null, "declines": false, "comment": "Источник HotA прямо указывает, что специализация Далтона — Щит, а цена заклинания составляет 5 маны.", "calls": [{"usage": {"input_tokens": 394, "output_tokens": 82, "cache_creation_input_tokens": 2635, "cache_read_input_tokens": 0}, "cached": false, "ms": 3706}]}},
+{"qid": "s085", "lang": "ru", "category": "spec_spell", "split": "test", "query": "Сколько маны стоит заклинание, на котором специализируется Олема?", "asked_version": null, "version": null, "hits": ["card:hero:olema", "card:hero:olema#rule", "card:hero:olema#links", "fizmig:1.8#p9", "card:hero:elleshar#links"], "best_rerank": 0.8348, "retrieve_ms": 821, "gated": false, "answer": "Заклинание «Слабость», на котором специализируется Олема, стоит 8 маны. [3]", "refusal": false, "citations": [3], "invalid_citations": [], "checkable": true, "expect_found": true, "cited_relevant": true, "context_relevant": true, "gen": {"usage": {"input_tokens": 324, "output_tokens": 39, "cache_creation_input_tokens": 2756, "cache_read_input_tokens": 0}, "ms": 3447, "cached": true, "stop_reason": "end_turn", "model": "claude-sonnet-5"}, "judge": {"faithful": true, "unsupported": [], "correct": "correct", "mixes_versions": null, "declines": false, "comment": "Ответ верно называет «Слабость» и её стоимость 8 маны согласно источнику.", "calls": [{"usage": {"input_tokens": 326, "output_tokens": 73, "cache_creation_input_tokens": 2798, "cache_read_input_tokens": 0}, "cached": false, "ms": 3592}]}},
+{"qid": "s086", "lang": "ru", "category": "spec_spell", "split": "dev", "query": "Сколько маны стоит заклинание, на котором специализируется Септиенна?", "asked_version": null, "version": null, "hits": ["card:hero:septienna#links", "card:hero:septienna#rule", "card:hero:septienna", "fizmig:1.8#p9", "card:hero:sephinroth#links"], "best_rerank": 0.9799, "retrieve_ms": 813, "gated": false, "answer": "Заклинание «Волна смерти», на котором специализируется Септиенна, стоит 10 маны. [1]", "refusal": false, "citations": [1], "invalid_citations": [], "checkable": true, "expect_found": true, "cited_relevant": true, "context_relevant": true, "gen": {"usage": {"input_tokens": 525, "output_tokens": 43, "cache_creation_input_tokens": 2716, "cache_read_input_tokens": 0}, "ms": 3638, "cached": true, "stop_reason": "end_turn", "model": "claude-sonnet-5"}, "judge": {"faithful": true, "unsupported": [], "correct": "correct", "mixes_versions": null, "declines": false, "comment": "Ответ верно называет заклинание Септиенны и его стоимость, прямо указанную в источнике.", "calls": [{"usage": {"input_tokens": 391, "output_tokens": 77, "cache_creation_input_tokens": 2900, "cache_read_input_tokens": 0}, "cached": false, "ms": 3244}]}},
+{"qid": "s091", "lang": "ru", "category": "spec_spell", "split": "test", "query": "Сколько маны стоит заклинание, на котором специализируется Уланд?", "asked_version": null, "version": null, "hits": ["card:hero:uland#links", "card:hero:uland", "card:hero:uland#rule", "fizmig:1.8#p9", "fizmig:1.2/ОПЛОТ._Друиды#p0"], "best_rerank": 0.9009, "retrieve_ms": 744, "gated": false, "answer": "NO_ANSWER\nВ источниках указано, что Уланд специализируется на Лечении, но стоимость маны этого заклинания не приведена.", "refusal": true, "citations": [], "invalid_citations": [], "checkable": false, "expect_found": false, "cited_relevant": false, "context_relevant": true, "gen": {"usage": {"input_tokens": 472, "output_tokens": 48, "cache_creation_input_tokens": 2220, "cache_read_input_tokens": 0}, "ms": 4114, "cached": true, "stop_reason": "end_turn", "model": "claude-sonnet-5"}, "judge": null},
+{"qid": "s094", "lang": "ru", "category": "spec_spell", "split": "test", "query": "Сколько маны стоит заклинание, на котором специализируется Кси?", "asked_version": null, "version": null, "hits": ["card:hero:xsi#links", "card:hero:xsi#rule", "card:hero:xsi", "fizmig:1.8#p9", "fizmig:1.3/Специалисты_по_заклинаниям#t0:w3"], "best_rerank": 0.8292, "retrieve_ms": 782, "gated": false, "answer": "Заклинание «Каменная кожа», на котором специализируется Кси, стоит 5 маны. [1, 3]", "refusal": false, "citations": [1, 3], "invalid_citations": [], "checkable": true, "expect_found": true, "cited_relevant": true, "context_relevant": true, "gen": {"usage": {"input_tokens": 413, "output_tokens": 43, "cache_creation_input_tokens": 2807, "cache_read_input_tokens": 0}, "ms": 3358, "cached": true, "stop_reason": "end_turn", "model": "claude-sonnet-5"}, "judge": {"faithful": true, "unsupported": [], "correct": "correct", "mixes_versions": null, "declines": false, "comment": "Ответ верно называет заклинание Кси и его стоимость в 5 маны, что прямо указано в источнике.", "calls": [{"usage": {"input_tokens": 636, "output_tokens": 81, "cache_creation_input_tokens": 2631, "cache_read_input_tokens": 0}, "cached": false, "ms": 3688}]}},
+{"qid": "s097", "lang": "ru", "category": "spec_spell", "split": "test", "query": "Сколько маны стоит заклинание, на котором специализируется Зиф?", "asked_version": null, "version": null, "hits": ["card:hero:ziph", "card:hero:ziph#rule", "card:hero:ziph#links", "fizmig:1.8#p9", "fizmig:9.3#p8"], "best_rerank": 0.9698, "retrieve_ms": 789, "gated": false, "answer": "Молния, на которой специализируется Зиф, стоит 10 маны. [3]", "refusal": false, "citations": [3], "invalid_citations": [], "checkable": true, "expect_found": true, "cited_relevant": true, "context_relevant": true, "gen": {"usage": {"input_tokens": 562, "output_tokens": 33, "cache_creation_input_tokens": 2495, "cache_read_input_tokens": 0}, "ms": 4438, "cached": true, "stop_reason": "end_turn", "model": "claude-sonnet-5"}, "judge": {"faithful": true, "unsupported": [], "correct": "correct", "mixes_versions": null, "declines": false, "comment": "Ответ верно называет стоимость заклинания «Молния» — 10 маны, что прямо указано в источнике.", "calls": [{"usage": {"input_tokens": 395, "output_tokens": 143, "cache_creation_input_tokens": 2698, "cache_read_input_tokens": 0}, "cached": false, "ms": 5908}]}}
+ ]
+}

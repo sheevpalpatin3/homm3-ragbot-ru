@@ -1,0 +1,313 @@
+{
+ "format": 1,
+ "name": "agent_plain_hops",
+ "created_at": "2026-10-26T02:06:17+00:00",
+ "elapsed_s": 349.6,
+ "git": {
+  "commit": "5385f78b989a",
+  "dirty": false
+ },
+ "setup": {
+  "chunking": {
+   "variant": "struct_full_cards_rule_cards",
+   "file": "data/chunks/22bd564cd4bf.jsonl"
+  },
+  "retriever": "query:slang+typos+ellipsis+tiers:all>hybrid:dense+sparse:snowball[ru]+entities>versions:detect+filter+boost:0.05>rerank:bge-reranker-v2-m3@20+rrf:1>dedup:0.5@5",
+  "retrieval": {
+   "top_k": 5,
+   "mode": "hybrid",
+   "analyzer": "snowball",
+   "candidates": 100,
+   "rrf_k": 60,
+   "sparse_langs": [
+    "ru"
+   ],
+   "bm25": {
+    "k1": 1.2,
+    "b": 0.75
+   },
+   "entity_lists": true,
+   "entity_k": 5,
+   "entity_weight": 1.0,
+   "entity_types": [
+    "creature",
+    "hero",
+    "artifact",
+    "spell",
+    "skill",
+    "map_object",
+    "town",
+    "building"
+   ],
+   "entity_common_share": 0.02,
+   "entities_file": "data/normalized/entities.jsonl",
+   "query": {
+    "slang": "configs/slang.yaml",
+    "fuzzy": {
+     "limits": [
+      [
+       5,
+       1
+      ],
+      [
+       9,
+       2
+      ]
+     ]
+    },
+    "ellipsis": true,
+    "tiers": true,
+    "rewrite": "all"
+   },
+   "reranker": "bge-reranker-v2-m3",
+   "rerank_depth": 20,
+   "rerank_weight": 1.0,
+   "dedup": {
+    "threshold": 0.5
+   },
+   "versions": {
+    "detect": true,
+    "filter": true,
+    "boost": 0.05,
+    "field": "versions",
+    "cut": true,
+    "patterns": {
+     "SoD": [
+      "\\bSoD\\b",
+      "Shadow of Death",
+      "Дыхани[еяю] [Сс]мерти",
+      "\\bсод[еу]?\\b",
+      "\\bшадоу\\b",
+      "\\bв оригинал[еа]\\b",
+      "оригинальн\\w+ (?:игр|верси|геро)",
+      "\\bRoE\\b",
+      "Возрождени\\w+ Эрафии",
+      "\\bванил+\\w*"
+     ],
+     "HotA": [
+      "\\bHotA\\b",
+      "Horn of the Abyss",
+      "\\bХот[аеуыо]\\b",
+      "Рог[аеу]? [Бб]ездны",
+      "\\bхотк\\w*"
+     ]
+    }
+   }
+  },
+  "generator": {
+   "model": "claude-sonnet-5",
+   "max_tokens": 2048,
+   "effort": "low",
+   "refuse_below": null,
+   "second_chance": {
+    "enabled": false,
+    "sources": 10,
+    "search": true
+   }
+  },
+  "judge": null,
+  "prompts_sha256": "98bb4af78d06c759c44beeab7784e3c15db3dea0f8b68042e36e7ad5fb8475ce",
+  "agent_sha256": "abdab46b447dab900b1d8d00e0fa63ee48cf57d8cb82b4e7798831ae1465895a",
+  "golden": {
+   "file": "eval/golden/hops.yaml",
+   "sha256": "3cd97081bec13bd23dd9d5a5fe7ef80710c1cadf0c280b259a212ad6d3b47b2c"
+  }
+ },
+ "eval": {
+  "set": "hops",
+  "version_cut": true,
+  "split": "all",
+  "langs": [
+   "ru"
+  ],
+  "questions": 46,
+  "versions": "query",
+  "only": null,
+  "gate": null,
+  "sources": 5,
+  "second_chance": null,
+  "agent": null
+ },
+ "summary": {
+  "ru": {
+   "answerable": {
+    "n": 46,
+    "false_refusal": 0.717,
+    "correct": 0.0,
+    "partial": 0.0,
+    "incorrect": 0.0,
+    "faithful": null,
+    "inexact": null,
+    "checkable": 1.0,
+    "invalid_citation": 0.0,
+    "cited_relevant": 0.615,
+    "context_relevant": 0.696,
+    "mixes_versions": null,
+    "expect_found": 0.174,
+    "quoted": 1.0,
+    "quotes_found": 1.0,
+    "second_ran": 0,
+    "second_answered": 0,
+    "agent_ran": 0,
+    "agent_searched": 0,
+    "searches": 0,
+    "agent_guarded": 0,
+    "agent_answered_after": 0,
+    "n_versioned": 0,
+    "judge_errors": 0
+   },
+   "by_category": {
+    "town_grail": {
+     "n": 24,
+     "false_refusal": 0.792,
+     "correct": 0.0,
+     "partial": 0.0,
+     "incorrect": 0.0,
+     "faithful": null,
+     "inexact": null,
+     "checkable": 1.0,
+     "invalid_citation": 0.0,
+     "cited_relevant": 0.2,
+     "context_relevant": 0.458,
+     "mixes_versions": null,
+     "expect_found": 0.042,
+     "quoted": 1.0,
+     "quotes_found": 1.0,
+     "second_ran": 0,
+     "second_answered": 0,
+     "agent_ran": 0,
+     "agent_searched": 0,
+     "searches": 0,
+     "agent_guarded": 0,
+     "agent_answered_after": 0,
+     "n_versioned": 0,
+     "judge_errors": 0
+    },
+    "transformer": {
+     "n": 22,
+     "false_refusal": 0.636,
+     "correct": 0.0,
+     "partial": 0.0,
+     "incorrect": 0.0,
+     "faithful": null,
+     "inexact": null,
+     "checkable": 1.0,
+     "invalid_citation": 0.0,
+     "cited_relevant": 0.875,
+     "context_relevant": 0.955,
+     "mixes_versions": null,
+     "expect_found": 0.318,
+     "quoted": 1.0,
+     "quotes_found": 1.0,
+     "second_ran": 0,
+     "second_answered": 0,
+     "agent_ran": 0,
+     "agent_searched": 0,
+     "searches": 0,
+     "agent_guarded": 0,
+     "agent_answered_after": 0,
+     "n_versioned": 0,
+     "judge_errors": 0
+    }
+   },
+   "no_answer": {
+    "n": 0,
+    "refused": null,
+    "gated": null,
+    "declined_unmarked": null,
+    "faithful": null,
+    "second_ran": 0,
+    "second_answered": 0,
+    "agent_ran": 0,
+    "agent_searched": 0,
+    "searches": 0,
+    "agent_guarded": 0,
+    "agent_answered_after": 0
+   },
+   "generator": {
+    "calls": 46,
+    "cached": 0,
+    "input_tokens": 20042,
+    "output_tokens": 8872,
+    "cache_creation_input_tokens": 108824,
+    "cache_read_input_tokens": 9044,
+    "cost_usd": 0.4027,
+    "p50_ms": 6376,
+    "p95_ms": 12383
+   },
+   "judge": {
+    "calls": 0,
+    "cached": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cost_usd": null,
+    "p50_ms": null,
+    "p95_ms": null
+   },
+   "timing": {
+    "n": 46,
+    "p50_ms": 6376,
+    "p95_ms": 12383,
+    "p50_total_ms": 6865,
+    "p95_total_ms": 12996,
+    "cost_per_answer": 0.00875,
+    "second_ran": 0,
+    "second_share": 0.0,
+    "second_ms": null,
+    "second_cost_usd": 0.0,
+    "agent_share": 0.0,
+    "searched_share": 0.0
+   }
+  }
+ },
+ "results": [
+{"qid": "h001", "lang": "ru", "category": "town_grail", "split": "test", "query": "Что даёт строение Грааля в городе, где нанимают существо «Искусный арбалетчик»?", "asked_version": null, "version": null, "hits": ["card:artifact:the-grail", "card:creature:marksman", "fizmig:7.2/ЗАМОК#p1", "fizmig:4.4/КАК_ПОСТРОИТЬ_ХРАМ_ГРААЛЯ#p0", "hota_doc:ru:factory/structures/lightning-rod#p0"], "best_rerank": 0.5219, "retrieve_ms": 943, "gated": false, "answer": "NO_ANSWER\nВ источниках нет свойств строения Грааля для города Замка, где нанимают Искусного арбалетчика.", "refusal": true, "citations": [], "invalid_citations": [], "checkable": false, "quotes": [], "expect_found": false, "cited_relevant": false, "context_relevant": true, "gen": {"usage": {"input_tokens": 441, "output_tokens": 147, "cache_creation_input_tokens": 2548, "cache_read_input_tokens": 0}, "ms": 8726, "cached": false, "stop_reason": "end_turn", "model": "claude-sonnet-5"}, "second": null, "agent": null, "judge": null},
+{"qid": "h002", "lang": "ru", "category": "town_grail", "split": "dev", "query": "Что даёт строение Грааля в городе, где нанимают существо «Копейщик»?", "asked_version": null, "version": null, "hits": ["card:artifact:the-grail", "hota_doc:ru:bulwark/structures/spirits-of-the-forebears#p0", "fizmig:4.4/КАК_ПОСТРОИТЬ_ХРАМ_ГРААЛЯ#p0", "hota_doc:ru:factory/structures/lightning-rod#p0", "fizmig:4.4#p0"], "best_rerank": 0.593, "retrieve_ms": 515, "gated": false, "answer": "NO_ANSWER  \nВ источниках не указано, какое строение Грааля относится к городу, где нанимают существо «Копейщик», и его свойства.", "refusal": true, "citations": [], "invalid_citations": [], "checkable": false, "quotes": [], "expect_found": false, "cited_relevant": false, "context_relevant": false, "gen": {"usage": {"input_tokens": 367, "output_tokens": 118, "cache_creation_input_tokens": 2309, "cache_read_input_tokens": 0}, "ms": 9120, "cached": false, "stop_reason": "end_turn", "model": "claude-sonnet-5"}, "second": null, "agent": null, "judge": null},
+{"qid": "h003", "lang": "ru", "category": "town_grail", "split": "test", "query": "Что даёт строение Грааля в городе, где нанимают существо «Дендроид»?", "asked_version": null, "version": null, "hits": ["card:artifact:the-grail", "hota_doc:ru:bulwark/structures/spirits-of-the-forebears#p0", "hota_doc:ru:factory/structures/lightning-rod#p0", "fizmig:4.4/КАК_ПОСТРОИТЬ_ХРАМ_ГРААЛЯ#p4", "fizmig:4.4/КАК_ПОСТРОИТЬ_ХРАМ_ГРААЛЯ#p0"], "best_rerank": 0.5799, "retrieve_ms": 536, "gated": false, "answer": "NO_ANSWER  \nВ источниках нет сведений о строении Грааля в городе, где нанимают существо «Дендроид».", "refusal": true, "citations": [], "invalid_citations": [], "checkable": false, "quotes": [], "expect_found": false, "cited_relevant": false, "context_relevant": false, "gen": {"usage": {"input_tokens": 411, "output_tokens": 60, "cache_creation_input_tokens": 2571, "cache_read_input_tokens": 0}, "ms": 3509, "cached": false, "stop_reason": "end_turn", "model": "claude-sonnet-5"}, "second": null, "agent": null, "judge": null},
+{"qid": "h004", "lang": "ru", "category": "town_grail", "split": "dev", "query": "Что даёт строение Грааля в городе, где нанимают существо «Боевой единорог»?", "asked_version": null, "version": null, "hits": ["card:artifact:the-grail", "hota_doc:ru:factory/structures/lightning-rod#p0", "fizmig:4.4/КАК_ПОСТРОИТЬ_ХРАМ_ГРААЛЯ#p4", "hota_doc:ru:cove/structures/lodestar#p0", "fizmig:4.4/КАК_ПОСТРОИТЬ_ХРАМ_ГРААЛЯ#p5"], "best_rerank": 0.8658, "retrieve_ms": 580, "gated": false, "answer": "NO_ANSWER\nВ источниках нет сведений о городе, где нанимают существо «Боевой единорог», и о его строении Грааля.", "refusal": true, "citations": [], "invalid_citations": [], "checkable": false, "quotes": [], "expect_found": false, "cited_relevant": false, "context_relevant": false, "gen": {"usage": {"input_tokens": 489, "output_tokens": 135, "cache_creation_input_tokens": 2778, "cache_read_input_tokens": 0}, "ms": 5333, "cached": false, "stop_reason": "end_turn", "model": "claude-sonnet-5"}, "second": null, "agent": null, "judge": null},
+{"qid": "h005", "lang": "ru", "category": "town_grail", "split": "test", "query": "Что даёт строение Грааля в городе, где нанимают существо «Гремлин»?", "asked_version": null, "version": null, "hits": ["card:artifact:the-grail", "hota_doc:ru:factory/structures/lightning-rod#p0", "fizmig:4.4/КАК_ПОСТРОИТЬ_ХРАМ_ГРААЛЯ#p4", "hota_doc:ru:cove/structures/lodestar#p0", "fizmig:4.4/КАК_ПОСТРОИТЬ_ХРАМ_ГРААЛЯ#p0"], "best_rerank": 0.7679, "retrieve_ms": 430, "gated": false, "answer": "NO_ANSWER\nВ источниках нет сведений о строении Грааля в городе, где нанимают существо «Гремлин».", "refusal": true, "citations": [], "invalid_citations": [], "checkable": false, "quotes": [], "expect_found": false, "cited_relevant": false, "context_relevant": false, "gen": {"usage": {"input_tokens": 195, "output_tokens": 118, "cache_creation_input_tokens": 607, "cache_read_input_tokens": 2261}, "ms": 5341, "cached": false, "stop_reason": "end_turn", "model": "claude-sonnet-5"}, "second": null, "agent": null, "judge": null},
+{"qid": "h006", "lang": "ru", "category": "town_grail", "split": "test", "query": "Что даёт строение Грааля в городе, где нанимают существо «Каменная горгулья»?", "asked_version": null, "version": null, "hits": ["card:artifact:the-grail", "hota_doc:ru:factory/structures/lightning-rod#p0", "fizmig:4.4/КАК_ПОСТРОИТЬ_ХРАМ_ГРААЛЯ#p4", "hota_doc:ru:cove/structures/lodestar#p0", "card:creature:stone-gargoyle"], "best_rerank": 0.8026, "retrieve_ms": 776, "gated": false, "answer": "NO_ANSWER  \nВ источниках не указано строение Грааля города, где нанимают Каменную горгулью, и его эффекты. [5]", "refusal": true, "citations": [5], "invalid_citations": [], "checkable": true, "quotes": [{"n": 5, "text": "Каменная горгулья (Stone Gargoyle)", "found": true}], "expect_found": false, "cited_relevant": true, "context_relevant": true, "gen": {"usage": {"input_tokens": 189, "output_tokens": 90, "cache_creation_input_tokens": 555, "cache_read_input_tokens": 2261}, "ms": 3876, "cached": false, "stop_reason": "end_turn", "model": "claude-sonnet-5"}, "second": null, "agent": null, "judge": null},
+{"qid": "h007", "lang": "ru", "category": "town_grail", "split": "test", "query": "Что даёт строение Грааля в городе, где нанимают существо «Магог»?", "asked_version": null, "version": null, "hits": ["card:artifact:the-grail", "fizmig:4.4/КАК_ПОСТРОИТЬ_ХРАМ_ГРААЛЯ#p4", "hota_doc:ru:factory/structures/lightning-rod#p0", "hota_doc:ru:cove/structures/lodestar#p0", "fizmig:4.4/КАК_ПОСТРОИТЬ_ХРАМ_ГРААЛЯ#p0"], "best_rerank": 0.7682, "retrieve_ms": 552, "gated": false, "answer": "В источниках есть строение Грааля Фабрики — Громоотвод: оно приносит 5000 золота в день, увеличивает прирост существ в 1.5 раза (с округлением вниз) и в первый раунд каждого боя поражает врагов героя молнией. [3] Молния срабатывает перед первым ходом дружественного отряда и наносит каждому отряду противника урон (7 x (4 + число зданий в городе)). [3] О связи этого строения с существом «Магог» источники не сообщают.", "refusal": false, "citations": [3], "invalid_citations": [], "checkable": true, "quotes": [{"n": 3, "text": "Приносит 5000 золота в день, увеличивает прирост существ в 1.5 раза (с округлением вниз), а также поражает всех врагов вашего героя молнией в первый раунд каждого боя.", "found": true}, {"n": 3, "text": "Молния срабатывает перед первым ходом дружественного отряда и наносит урон (7 x (4 + число зданий в городе)) каждому отряду противника.", "found": true}], "expect_found": false, "cited_relevant": false, "context_relevant": false, "gen": {"usage": {"input_tokens": 498, "output_tokens": 311, "cache_creation_input_tokens": 2564, "cache_read_input_tokens": 0}, "ms": 8697, "cached": false, "stop_reason": "end_turn", "model": "claude-sonnet-5"}, "second": null, "agent": null, "judge": null},
+{"qid": "h008", "lang": "ru", "category": "town_grail", "split": "test", "query": "Что даёт строение Грааля в городе, где нанимают существо «Бес»?", "asked_version": null, "version": null, "hits": ["fizmig:4.4/КАК_ПОСТРОИТЬ_ХРАМ_ГРААЛЯ#p5", "card:artifact:the-grail", "fizmig:3.3#p5", "hota_doc:ru:cove/structures/lodestar#p0", "hota_doc:ru:factory/structures/lightning-rod#p0"], "best_rerank": 0.7366, "retrieve_ms": 647, "gated": false, "answer": "Огненное божество делает каждую неделю Неделей Беса; для Бесов и Чертей значение Нед становится равным 15. [1, 3]", "refusal": false, "citations": [1, 3], "invalid_citations": [], "checkable": true, "quotes": [{"n": 1, "text": "Огненное божество делает каждую неделю неделей Беса", "found": true}, {"n": 3, "text": "Если в любом Инферно на карте построен Храм Грааля (Огненное божество), то каждая неделя становится Неделей беса и для Бесов и Чертей значение Нед становится равным 15.", "found": true}], "expect_found": true, "cited_relevant": false, "context_relevant": false, "gen": {"usage": {"input_tokens": 598, "output_tokens": 313, "cache_creation_input_tokens": 2605, "cache_read_input_tokens": 0}, "ms": 8141, "cached": false, "stop_reason": "end_turn", "model": "claude-sonnet-5"}, "second": null, "agent": null, "judge": null},
+{"qid": "h009", "lang": "ru", "category": "town_grail", "split": "test", "query": "Что даёт строение Грааля в городе, где нанимают существо «Скелет»?", "asked_version": null, "version": null, "hits": ["card:artifact:the-grail", "hota_doc:ru:bulwark/structures/spirits-of-the-forebears#p0", "fizmig:4.4#p0", "fizmig:4.4/КАК_ПОСТРОИТЬ_ХРАМ_ГРААЛЯ#p0", "hota_doc:ru:factory/structures/lightning-rod#p0"], "best_rerank": 0.6393, "retrieve_ms": 637, "gated": false, "answer": "NO_ANSWER\nВ источниках не указано, какое строение Грааля соответствует городу, где нанимают существо «Скелет», и его свойства.", "refusal": true, "citations": [], "invalid_citations": [], "checkable": false, "quotes": [], "expect_found": false, "cited_relevant": false, "context_relevant": false, "gen": {"usage": {"input_tokens": 386, "output_tokens": 117, "cache_creation_input_tokens": 2288, "cache_read_input_tokens": 0}, "ms": 5092, "cached": false, "stop_reason": "end_turn", "model": "claude-sonnet-5"}, "second": null, "agent": null, "judge": null},
+{"qid": "h010", "lang": "ru", "category": "town_grail", "split": "dev", "query": "Что даёт строение Грааля в городе, где нанимают существо «Чёрный рыцарь»?", "asked_version": null, "version": null, "hits": ["card:artifact:the-grail", "hota_doc:ru:bulwark/structures/spirits-of-the-forebears#p0", "hota_doc:ru:cove/structures/lodestar#p0", "card:creature:black-knight", "hota_doc:ru:factory/structures/lightning-rod#p0"], "best_rerank": 0.8457, "retrieve_ms": 542, "gated": false, "answer": "NO_ANSWER\nВ источниках нет сведений о строении Грааля в городе, где нанимают Чёрного рыцаря.", "refusal": true, "citations": [], "invalid_citations": [], "checkable": false, "quotes": [], "expect_found": false, "cited_relevant": false, "context_relevant": true, "gen": {"usage": {"input_tokens": 333, "output_tokens": 108, "cache_creation_input_tokens": 2266, "cache_read_input_tokens": 0}, "ms": 4646, "cached": false, "stop_reason": "end_turn", "model": "claude-sonnet-5"}, "second": null, "agent": null, "judge": null},
+{"qid": "h011", "lang": "ru", "category": "town_grail", "split": "dev", "query": "Что даёт строение Грааля в городе, где нанимают существо «Гарпия»?", "asked_version": null, "version": null, "hits": ["card:artifact:the-grail", "hota_doc:ru:bulwark/structures/spirits-of-the-forebears#p0", "hota_doc:ru:factory/structures/lightning-rod#p0", "fizmig:4.4/КАК_ПОСТРОИТЬ_ХРАМ_ГРААЛЯ#p0", "fizmig:4.4/КАК_ПОСТРОИТЬ_ХРАМ_ГРААЛЯ#p4"], "best_rerank": 0.6385, "retrieve_ms": 699, "gated": false, "answer": "NO_ANSWER\nВ источниках не указано, какое строение Грааля относится к городу, где нанимают Гарпию.", "refusal": true, "citations": [], "invalid_citations": [], "checkable": false, "quotes": [], "expect_found": false, "cited_relevant": false, "context_relevant": false, "gen": {"usage": {"input_tokens": 456, "output_tokens": 101, "cache_creation_input_tokens": 2527, "cache_read_input_tokens": 0}, "ms": 4462, "cached": false, "stop_reason": "end_turn", "model": "claude-sonnet-5"}, "second": null, "agent": null, "judge": null},
+{"qid": "h012", "lang": "ru", "category": "town_grail", "split": "test", "query": "Что даёт строение Грааля в городе, где нанимают существо «Скорпикора»?", "asked_version": null, "version": null, "hits": ["card:artifact:the-grail", "hota_doc:ru:bulwark/structures/spirits-of-the-forebears#p0", "hota_doc:ru:cove/structures/lodestar#p0", "hota_doc:ru:factory/structures/lightning-rod#p0", "fizmig:4.4/КАК_ПОСТРОИТЬ_ХРАМ_ГРААЛЯ#p4"], "best_rerank": 0.7963, "retrieve_ms": 624, "gated": false, "answer": "Громоотвод строится бесплатно при наличии Грааля у героя-гостя, после чего Грааль исчезает; он приносит 5000 золота в день и увеличивает прирост существ в 1.5 раза (с округлением вниз). [4] В первый раунд каждого боя он поражает всех врагов героя молнией перед первым ходом дружественного отряда, нанося каждому отряду противника урон (7 x (4 + число зданий в городе)); без героя на дружественной стороне не активируется. [4]", "refusal": false, "citations": [4], "invalid_citations": [], "checkable": true, "quotes": [{"n": 4, "text": "Строение Грааля. Строится бесплатно при наличии Грааля у героя-гостя, Грааль при этом исчезает. Приносит 5000 золота в день, увеличивает прирост существ в 1.5 раза (с округлением вниз), а также поражает всех врагов вашего героя молнией в первый раунд каждого боя. Молния срабатывает перед первым ходом дружественного отряда и наносит урон (7 x (4 + число зданий в городе)) каждому отряду противника. Число зданий считается без учёта улучшений зданий. При наличии нескольких городов с Громоотводами урон суммируется. Урон от молнии считается электрическим: он подвержен влиянию врождённых иммунитетов существ и Брелка Отрицательности, но не подвержен запретам на колдовство и защитам от магии. К урону применяются модификаторы от артефактов, специализаций героев и способностей существ. Если на дружественной стороне в бою нет героя, то Громоотвод не активируется.", "found": true}], "expect_found": false, "cited_relevant": false, "context_relevant": false, "gen": {"usage": {"input_tokens": 534, "output_tokens": 511, "cache_creation_input_tokens": 2382, "cache_read_input_tokens": 0}, "ms": 11426, "cached": false, "stop_reason": "end_turn", "model": "claude-sonnet-5"}, "second": null, "agent": null, "judge": null},
+{"qid": "h013", "lang": "ru", "category": "town_grail", "split": "test", "query": "Что даёт строение Грааля в городе, где нанимают существо «Орк-вождь»?", "asked_version": null, "version": null, "hits": ["card:artifact:the-grail", "hota_doc:ru:bulwark/structures/spirits-of-the-forebears#p0", "fizmig:4.4/КАК_ПОСТРОИТЬ_ХРАМ_ГРААЛЯ#p4", "card:creature:orc-chieftain", "hota_doc:ru:factory/structures/lightning-rod#p0"], "best_rerank": 0.6138, "retrieve_ms": 666, "gated": false, "answer": "NO_ANSWER\nВ источниках нет сведений о строении Грааля в городе, где нанимают Орка-вождя.", "refusal": true, "citations": [], "invalid_citations": [], "checkable": false, "quotes": [], "expect_found": false, "cited_relevant": false, "context_relevant": true, "gen": {"usage": {"input_tokens": 402, "output_tokens": 146, "cache_creation_input_tokens": 2517, "cache_read_input_tokens": 0}, "ms": 6623, "cached": false, "stop_reason": "end_turn", "model": "claude-sonnet-5"}, "second": null, "agent": null, "judge": null},
+{"qid": "h014", "lang": "ru", "category": "town_grail", "split": "test", "query": "Что даёт строение Грааля в городе, где нанимают существо «Налётчик»?", "asked_version": null, "version": null, "hits": ["card:artifact:the-grail", "hota_doc:ru:cove/structures/lodestar#p0", "hota_doc:ru:factory/structures/lightning-rod#p0", "fizmig:4.4/КАК_ПОСТРОИТЬ_ХРАМ_ГРААЛЯ#p4", "fizmig:4.4#p0"], "best_rerank": 0.803, "retrieve_ms": 489, "gated": false, "answer": "NO_ANSWER\nВ источниках не указано, в каком городе нанимают существо «Налётчик» и какое строение Грааля соответствует этому городу.", "refusal": true, "citations": [], "invalid_citations": [], "checkable": false, "quotes": [], "expect_found": false, "cited_relevant": false, "context_relevant": false, "gen": {"usage": {"input_tokens": 471, "output_tokens": 137, "cache_creation_input_tokens": 2518, "cache_read_input_tokens": 0}, "ms": 6376, "cached": false, "stop_reason": "end_turn", "model": "claude-sonnet-5"}, "second": null, "agent": null, "judge": null},
+{"qid": "h015", "lang": "ru", "category": "town_grail", "split": "test", "query": "Что даёт строение Грааля в городе, где нанимают существо «Гнолл-мародёр»?", "asked_version": null, "version": null, "hits": ["card:artifact:the-grail", "hota_doc:ru:factory/structures/lightning-rod#p0", "fizmig:4.4/КАК_ПОСТРОИТЬ_ХРАМ_ГРААЛЯ#p4", "fizmig:4.4/КАК_ПОСТРОИТЬ_ХРАМ_ГРААЛЯ#p0", "card:creature:gnoll-marauder"], "best_rerank": 0.4853, "retrieve_ms": 586, "gated": false, "answer": "NO_ANSWER\nВ источниках нет сведений о том, какое строение Грааля соответствует городу, где нанимают Гнолла-мародёра, и что оно даёт.", "refusal": true, "citations": [], "invalid_citations": [], "checkable": false, "quotes": [], "expect_found": false, "cited_relevant": false, "context_relevant": true, "gen": {"usage": {"input_tokens": 514, "output_tokens": 150, "cache_creation_input_tokens": 2534, "cache_read_input_tokens": 0}, "ms": 5134, "cached": false, "stop_reason": "end_turn", "model": "claude-sonnet-5"}, "second": null, "agent": null, "judge": null},
+{"qid": "h016", "lang": "ru", "category": "town_grail", "split": "test", "query": "Что даёт строение Грааля в городе, где нанимают существо «Василиск»?", "asked_version": null, "version": null, "hits": ["card:artifact:the-grail", "fizmig:4.4/КАК_ПОСТРОИТЬ_ХРАМ_ГРААЛЯ#p0", "hota_doc:ru:bulwark/structures/spirits-of-the-forebears#p0", "hota_doc:ru:cove/structures/lodestar#p0", "hota_doc:ru:factory/structures/lightning-rod#p0"], "best_rerank": 0.7484, "retrieve_ms": 564, "gated": false, "answer": "NO_ANSWER\nВ источниках нет сведений о строении Грааля в городе, где нанимают существо «Василиск».", "refusal": true, "citations": [], "invalid_citations": [], "checkable": false, "quotes": [], "expect_found": false, "cited_relevant": false, "context_relevant": false, "gen": {"usage": {"input_tokens": 497, "output_tokens": 121, "cache_creation_input_tokens": 2185, "cache_read_input_tokens": 0}, "ms": 4602, "cached": false, "stop_reason": "end_turn", "model": "claude-sonnet-5"}, "second": null, "agent": null, "judge": null},
+{"qid": "h017", "lang": "ru", "category": "town_grail", "split": "dev", "query": "Что даёт строение Грааля в городе, где нанимают существо «Элементаль энергии»?", "asked_version": null, "version": null, "hits": ["fizmig:4.4/КАК_ПОСТРОИТЬ_ХРАМ_ГРААЛЯ#p4", "card:artifact:the-grail", "hota_doc:ru:factory/structures/lightning-rod#p0", "card:creature:energy-elemental", "hota_doc:ru:cove/structures/lodestar#p0"], "best_rerank": 0.7379, "retrieve_ms": 653, "gated": false, "answer": "NO_ANSWER\nВ источниках не указано, какое строение Грааля находится в городе, где нанимают Элементаля энергии, и что оно даёт.", "refusal": true, "citations": [], "invalid_citations": [], "checkable": false, "quotes": [], "expect_found": false, "cited_relevant": false, "context_relevant": true, "gen": {"usage": {"input_tokens": 549, "output_tokens": 142, "cache_creation_input_tokens": 2500, "cache_read_input_tokens": 0}, "ms": 6513, "cached": false, "stop_reason": "end_turn", "model": "claude-sonnet-5"}, "second": null, "agent": null, "judge": null},
+{"qid": "h018", "lang": "ru", "category": "town_grail", "split": "dev", "query": "Что даёт строение Грааля в городе, где нанимают существо «Элементаль магии»?", "asked_version": null, "version": null, "hits": ["fizmig:4.4/КАК_ПОСТРОИТЬ_ХРАМ_ГРААЛЯ#p4", "card:artifact:the-grail", "hota_doc:ru:factory/structures/lightning-rod#p0", "fizmig:4.4#p0", "fizmig:4.4/КАК_ПОСТРОИТЬ_ХРАМ_ГРААЛЯ#p0"], "best_rerank": 0.7753, "retrieve_ms": 629, "gated": false, "answer": "NO_ANSWER\nВ источниках нет сведений о строении Грааля в городе, где нанимают существо «Элементаль магии».", "refusal": true, "citations": [], "invalid_citations": [], "checkable": false, "quotes": [], "expect_found": false, "cited_relevant": false, "context_relevant": false, "gen": {"usage": {"input_tokens": 585, "output_tokens": 122, "cache_creation_input_tokens": 2474, "cache_read_input_tokens": 0}, "ms": 4955, "cached": false, "stop_reason": "end_turn", "model": "claude-sonnet-5"}, "second": null, "agent": null, "judge": null},
+{"qid": "h019", "lang": "ru", "category": "town_grail", "split": "test", "query": "Что даёт строение Грааля в городе, где нанимают существо «Корсар»?", "asked_version": null, "version": null, "hits": ["card:artifact:the-grail", "hota_doc:ru:bulwark/structures/spirits-of-the-forebears#p0", "hota_doc:ru:cove/structures/lodestar#p0", "hota_doc:ru:factory/structures/lightning-rod#p0", "fizmig:4.4/КАК_ПОСТРОИТЬ_ХРАМ_ГРААЛЯ#p4"], "best_rerank": 0.7958, "retrieve_ms": 525, "gated": false, "answer": "NO_ANSWER\nВ источниках не указано, в каком городе нанимают существо «Корсар» и какое строение Грааля соответствует этому городу.", "refusal": true, "citations": [], "invalid_citations": [], "checkable": false, "quotes": [], "expect_found": false, "cited_relevant": false, "context_relevant": true, "gen": {"usage": {"input_tokens": 133, "output_tokens": 138, "cache_creation_input_tokens": 519, "cache_read_input_tokens": 2261}, "ms": 6393, "cached": false, "stop_reason": "end_turn", "model": "claude-sonnet-5"}, "second": null, "agent": null, "judge": null},
+{"qid": "h020", "lang": "ru", "category": "town_grail", "split": "test", "query": "Что даёт строение Грааля в городе, где нанимают существо «Пират»?", "asked_version": null, "version": null, "hits": ["card:artifact:the-grail", "hota_doc:ru:bulwark/structures/spirits-of-the-forebears#p0", "fizmig:4.4/КАК_ПОСТРОИТЬ_ХРАМ_ГРААЛЯ#p0", "hota_doc:ru:cove/structures/lodestar#p0", "fizmig:4.4#p0"], "best_rerank": 0.805, "retrieve_ms": 488, "gated": false, "answer": "Строение Грааля в Причале приносит 5000 золота в день и увеличивает прирост существ в 1.5 раза (с округлением вниз). Оно также делает любую землю родной для всех дружественных и вражеских существ Причала: они передвигаются по любой земле без штрафов, в любом бою получают +1 к атаке, защите и скорости, видят и игнорируют мины и видят зыбучие пески; осада Причала остаётся на болоте. [4]", "refusal": false, "citations": [4], "invalid_citations": [], "checkable": true, "quotes": [{"n": 4, "text": "Приносит 5000 золота в день, увеличивает прирост существ в 1.5 раза (с округлением вниз), а также делает любую землю для всех дружественных и вражеских существ Причала родной (они передвигаются по любой земле без штрафов, в любом бою получают +1 к атаке, защите и скорости, видят и игнорируют мины и видят зыбучие пески). Осада Причала остаётся на болоте.", "found": true}], "expect_found": false, "cited_relevant": true, "context_relevant": true, "gen": {"usage": {"input_tokens": 308, "output_tokens": 316, "cache_creation_input_tokens": 2228, "cache_read_input_tokens": 0}, "ms": 7790, "cached": false, "stop_reason": "end_turn", "model": "claude-sonnet-5"}, "second": null, "agent": null, "judge": null},
+{"qid": "h021", "lang": "ru", "category": "town_grail", "split": "test", "query": "Что даёт строение Грааля в городе, где нанимают существо «Коатль»?", "asked_version": null, "version": null, "hits": ["card:artifact:the-grail", "hota_doc:ru:bulwark/structures/spirits-of-the-forebears#p0", "hota_doc:ru:factory/structures/lightning-rod#p0", "hota_doc:ru:cove/structures/lodestar#p0", "fizmig:4.4/КАК_ПОСТРОИТЬ_ХРАМ_ГРААЛЯ#p4"], "best_rerank": 0.8084, "retrieve_ms": 513, "gated": false, "answer": "NO_ANSWER\nВ источниках не указано, в каком городе нанимают существо «Коатль» и какое строение Грааля относится к этому городу.", "refusal": true, "citations": [], "invalid_citations": [], "checkable": false, "quotes": [], "expect_found": false, "cited_relevant": false, "context_relevant": true, "gen": {"usage": {"input_tokens": 527, "output_tokens": 114, "cache_creation_input_tokens": 2388, "cache_read_input_tokens": 0}, "ms": 6093, "cached": false, "stop_reason": "end_turn", "model": "claude-sonnet-5"}, "second": null, "agent": null, "judge": null},
+{"qid": "h022", "lang": "ru", "category": "town_grail", "split": "test", "query": "Что даёт строение Грааля в городе, где нанимают существо «Броненосец»?", "asked_version": null, "version": null, "hits": ["card:artifact:the-grail", "hota_doc:ru:bulwark/structures/spirits-of-the-forebears#p0", "hota_doc:ru:factory/structures/lightning-rod#p0", "fizmig:4.4/КАК_ПОСТРОИТЬ_ХРАМ_ГРААЛЯ#p4", "hota_doc:ru:cove/structures/lodestar#p0"], "best_rerank": 0.8138, "retrieve_ms": 444, "gated": false, "answer": "NO_ANSWER\nВ источниках не указано, в каком городе нанимают существо «Броненосец».", "refusal": true, "citations": [], "invalid_citations": [], "checkable": false, "quotes": [], "expect_found": false, "cited_relevant": false, "context_relevant": true, "gen": {"usage": {"input_tokens": 186, "output_tokens": 143, "cache_creation_input_tokens": 469, "cache_read_input_tokens": 2261}, "ms": 9170, "cached": false, "stop_reason": "end_turn", "model": "claude-sonnet-5"}, "second": null, "agent": null, "judge": null},
+{"qid": "h023", "lang": "ru", "category": "town_grail", "split": "test", "query": "Что даёт строение Грааля в городе, где нанимают существо «Стальной эльф»?", "asked_version": null, "version": null, "hits": ["card:creature:steel-elf", "card:artifact:the-grail", "hota_doc:ru:factory/structures/lightning-rod#p0", "fizmig:4.4/КАК_ПОСТРОИТЬ_ХРАМ_ГРААЛЯ#p0", "fizmig:4.4/КАК_ПОСТРОИТЬ_ХРАМ_ГРААЛЯ#p4"], "best_rerank": 0.5748, "retrieve_ms": 614, "gated": false, "answer": "Громоотвод приносит 5000 золота в день и увеличивает прирост существ в 1.5 раза с округлением вниз. [3] Он также в первый раунд боя поражает каждый отряд противника молнией с уроном (7 x (4 + число зданий в городе)); без героя на дружественной стороне не активируется. [3]", "refusal": false, "citations": [3], "invalid_citations": [], "checkable": true, "quotes": [{"n": 3, "text": "Приносит 5000 золота в день, увеличивает прирост существ в 1.5 раза (с округлением вниз), а также поражает всех врагов вашего героя молнией в первый раунд каждого боя.", "found": true}, {"n": 3, "text": "Молния срабатывает перед первым ходом дружественного отряда и наносит урон (7 x (4 + число зданий в городе)) каждому отряду противника.", "found": true}, {"n": 3, "text": "Если на дружественной стороне в бою нет героя, то Громоотвод не активируется.", "found": true}], "expect_found": false, "cited_relevant": false, "context_relevant": true, "gen": {"usage": {"input_tokens": 452, "output_tokens": 424, "cache_creation_input_tokens": 2861, "cache_read_input_tokens": 0}, "ms": 12252, "cached": false, "stop_reason": "end_turn", "model": "claude-sonnet-5"}, "second": null, "agent": null, "judge": null},
+{"qid": "h024", "lang": "ru", "category": "town_grail", "split": "dev", "query": "Что даёт строение Грааля в городе, где нанимают существо «Архар»?", "asked_version": null, "version": null, "hits": ["card:artifact:the-grail", "fizmig:4.4/КАК_ПОСТРОИТЬ_ХРАМ_ГРААЛЯ#p0", "hota_doc:ru:cove/structures/lodestar#p0", "hota_doc:ru:factory/structures/lightning-rod#p0", "fizmig:4.4#p0"], "best_rerank": 0.7661, "retrieve_ms": 421, "gated": false, "answer": "NO_ANSWER\nВ источниках нет сведений о существе «Архар» и о строении Грааля в городе, где его нанимают.", "refusal": true, "citations": [], "invalid_citations": [], "checkable": false, "quotes": [], "expect_found": false, "cited_relevant": false, "context_relevant": false, "gen": {"usage": {"input_tokens": 398, "output_tokens": 148, "cache_creation_input_tokens": 2356, "cache_read_input_tokens": 0}, "ms": 6460, "cached": false, "stop_reason": "end_turn", "model": "claude-sonnet-5"}, "second": null, "agent": null, "judge": null},
+{"qid": "h025", "lang": "ru", "category": "transformer", "split": "test", "query": "Какая атака будет у отряда «Зелёный дракон» после Преобразователя скелетов?", "asked_version": null, "version": null, "hits": ["card:creature:green-dragon", "fizmig:5.1/ПОЛУЧЕНИЕ_СУЩЕСТВ#p14", "fizmig:7.6/Дыхание_драконов,_Огненных_птиц_и_Механиков#p4", "fizmig:7.2/НЕКРОПОЛИС#p6", "fizmig:7.6/Ослабление_Утопии_драконов_на_сложности_100%#p0"], "best_rerank": 0.3549, "retrieve_ms": 533, "gated": false, "answer": "После Преобразователя скелетов отряд Зелёных драконов преобразуется в Костяных драконов; их атака — 17. [2, 4]", "refusal": false, "citations": [2, 4], "invalid_citations": [], "checkable": true, "quotes": [{"n": 1, "text": "Атака: 18", "found": true}, {"n": 2, "text": "При этом все драконы (Зелёный, Красный, Костяной, Сказочный, Ржавый и Лазурный), Гидры, Морские змеи и их улучшения преобразовываются в Костяных драконов.", "found": true}, {"n": 4, "text": "Атака:", "found": true}], "expect_found": true, "cited_relevant": true, "context_relevant": true, "gen": {"usage": {"input_tokens": 611, "output_tokens": 186, "cache_creation_input_tokens": 2874, "cache_read_input_tokens": 0}, "ms": 5129, "cached": false, "stop_reason": "end_turn", "model": "claude-sonnet-5"}, "second": null, "agent": null, "judge": null},
+{"qid": "h026", "lang": "ru", "category": "transformer", "split": "dev", "query": "Какая защита будет у отряда «Золотой дракон» после Преобразователя скелетов?", "asked_version": null, "version": null, "hits": ["card:creature:gold-dragon", "fizmig:7.2/НЕКРОПОЛИС#p6", "fizmig:5.1/ПОЛУЧЕНИЕ_СУЩЕСТВ#p14", "card:building:skeleton-transformer", "hota_doc:ru:objects-on-the-map/skeleton-transformer#p0"], "best_rerank": 0.467, "retrieve_ms": 648, "gated": false, "answer": "Защита отряда станет 15: Золотой дракон преобразуется в Костяного дракона. [1, 4, 2]", "refusal": false, "citations": [1, 2, 4], "invalid_citations": [], "checkable": true, "quotes": [{"n": 1, "text": "Золотой дракон (Gold Dragon)", "found": true}, {"n": 4, "text": "Все драконы, Гидры, Морские змеи, Коатли и их улучшения преобразовываются в Костяных драконов", "found": true}, {"n": 2, "text": "Защита:", "found": true}], "expect_found": true, "cited_relevant": true, "context_relevant": true, "gen": {"usage": {"input_tokens": 468, "output_tokens": 475, "cache_creation_input_tokens": 2439, "cache_read_input_tokens": 0}, "ms": 14020, "cached": false, "stop_reason": "end_turn", "model": "claude-sonnet-5"}, "second": null, "agent": null, "judge": null},
+{"qid": "h027", "lang": "ru", "category": "transformer", "split": "test", "query": "Сколько здоровья будет у каждого существа отряда «Красный дракон» после Преобразователя скелетов?", "asked_version": null, "version": null, "hits": ["card:creature:red-dragon", "fizmig:5.1/ПОЛУЧЕНИЕ_СУЩЕСТВ#p14", "fizmig:7.2/НЕКРОПОЛИС#p6", "hota_doc:ru:objects-on-the-map/skeleton-transformer#p0", "card:building:skeleton-transformer"], "best_rerank": 0.4187, "retrieve_ms": 516, "gated": false, "answer": "У каждого Красного дракона после преобразования будет 150 здоровья: он преобразуется в Костяного дракона. [5, 3]", "refusal": false, "citations": [3, 5], "invalid_citations": [], "checkable": true, "quotes": [{"n": 5, "text": "Позволяет преобразовывать существ героя-гостя в Скелетов. Все драконы, Гидры, Морские змеи, Коатли и их улучшения преобразовываются в Костяных драконов", "found": true}, {"n": 3, "text": "Здоровье:", "found": true}], "expect_found": true, "cited_relevant": true, "context_relevant": true, "gen": {"usage": {"input_tokens": 294, "output_tokens": 359, "cache_creation_input_tokens": 2620, "cache_read_input_tokens": 0}, "ms": 12513, "cached": false, "stop_reason": "end_turn", "model": "claude-sonnet-5"}, "second": null, "agent": null, "judge": null},
+{"qid": "h028", "lang": "ru", "category": "transformer", "split": "dev", "query": "Какая скорость будет у отряда «Чёрный дракон» после Преобразователя скелетов?", "asked_version": null, "version": null, "hits": ["card:creature:black-dragon", "fizmig:7.2/НЕКРОПОЛИС#p6", "fizmig:5.1/ПОЛУЧЕНИЕ_СУЩЕСТВ#p14", "fizmig:1.3/Специалисты_по_заклинаниям#p9", "hota_doc:ru:objects-on-the-map/skeleton-transformer#p0"], "best_rerank": 0.4297, "retrieve_ms": 554, "gated": false, "answer": "После Преобразователя скелетов Чёрный дракон превращается в Костяного дракона; его скорость будет 9. [3, 2]", "refusal": false, "citations": [2, 3], "invalid_citations": [], "checkable": true, "quotes": [{"n": 1, "text": "Скорость: 15", "found": true}, {"n": 3, "text": "При посещении герой может бесплатно преобразовать существ своей армии в нежить. При этом все драконы (Зелёный, Красный, Костяной, Сказочный, Ржавый и Лазурный), Гидры, Морские змеи и их улучшения преобразовываются в Костяных драконов.", "found": true}, {"n": 2, "text": "Скорость:", "found": true}], "expect_found": true, "cited_relevant": true, "context_relevant": true, "gen": {"usage": {"input_tokens": 398, "output_tokens": 199, "cache_creation_input_tokens": 2898, "cache_read_input_tokens": 0}, "ms": 5453, "cached": false, "stop_reason": "end_turn", "model": "claude-sonnet-5"}, "second": null, "agent": null, "judge": null},
+{"qid": "h029", "lang": "ru", "category": "transformer", "split": "test", "query": "Какая атака будет у отряда «Сказочный дракон» после Преобразователя скелетов?", "asked_version": null, "version": null, "hits": ["fizmig:10.4/1._БАГИ#p23", "card:creature:faerie-dragon", "fizmig:7.2/НЕКРОПОЛИС#p6", "fizmig:5.1/ПОЛУЧЕНИЕ_СУЩЕСТВ#p14", "fizmig:10.4/1._БАГИ#p25"], "best_rerank": 0.4652, "retrieve_ms": 641, "gated": false, "answer": "После Преобразователя скелетов Сказочный дракон преобразуется в Костяного дракона с атакой 17. [4, 3]", "refusal": false, "citations": [3, 4], "invalid_citations": [], "checkable": true, "quotes": [{"n": 4, "text": "При этом все драконы (Зелёный, Красный, Костяной, Сказочный, Ржавый и Лазурный), Гидры, Морские змеи и их улучшения преобразовываются в Костяных драконов.", "found": true}, {"n": 3, "text": "Атака:", "found": true}], "expect_found": true, "cited_relevant": true, "context_relevant": true, "gen": {"usage": {"input_tokens": 660, "output_tokens": 164, "cache_creation_input_tokens": 2687, "cache_read_input_tokens": 0}, "ms": 6147, "cached": false, "stop_reason": "end_turn", "model": "claude-sonnet-5"}, "second": null, "agent": null, "judge": null},
+{"qid": "h030", "lang": "ru", "category": "transformer", "split": "test", "query": "Какая защита будет у отряда «Ржавый дракон» после Преобразователя скелетов?", "asked_version": null, "version": null, "hits": ["fizmig:5.1/ПОЛУЧЕНИЕ_СУЩЕСТВ#p14", "card:creature:rust-dragon", "fizmig:7.2/НЕКРОПОЛИС#p6", "fizmig:7.2/НЕЙТРАЛЫ#p15", "card:building:skeleton-transformer"], "best_rerank": 0.6361, "retrieve_ms": 613, "gated": false, "answer": "Защита отряда после преобразования будет 15: Ржавые драконы преобразовываются в Костяных драконов, чья защита указана как 15. [1, 3]", "refusal": false, "citations": [1, 3], "invalid_citations": [], "checkable": true, "quotes": [{"n": 1, "text": "При этом все драконы (Зелёный, Красный, Костяной, Сказочный, Ржавый и Лазурный), Гидры, Морские змеи и их улучшения преобразовываются в Костяных драконов.", "found": true}, {"n": 3, "text": "Защита:", "found": true}], "expect_found": true, "cited_relevant": true, "context_relevant": true, "gen": {"usage": {"input_tokens": 482, "output_tokens": 337, "cache_creation_input_tokens": 2812, "cache_read_input_tokens": 0}, "ms": 12383, "cached": false, "stop_reason": "end_turn", "model": "claude-sonnet-5"}, "second": null, "agent": null, "judge": null},
+{"qid": "h031", "lang": "ru", "category": "transformer", "split": "test", "query": "Сколько здоровья будет у каждого существа отряда «Лазурный дракон» после Преобразователя скелетов?", "asked_version": null, "version": null, "hits": ["card:creature:azure-dragon", "fizmig:5.1/ПОЛУЧЕНИЕ_СУЩЕСТВ#p14", "fizmig:7.2/НЕКРОПОЛИС#p6", "card:building:skeleton-transformer", "hota_doc:ru:objects-on-the-map/skeleton-transformer#p0"], "best_rerank": 0.4965, "retrieve_ms": 585, "gated": false, "answer": "Каждый Лазурный дракон преобразуется в Костяного дракона и будет иметь 150 здоровья. [1, 4, 3]", "refusal": false, "citations": [1, 3, 4], "invalid_citations": [], "checkable": true, "quotes": [{"n": 1, "text": "Лазурный дракон (Azure Dragon)", "found": true}, {"n": 4, "text": "Все драконы, Гидры, Морские змеи, Коатли и их улучшения преобразовываются в Костяных драконов", "found": true}, {"n": 3, "text": "Здоровье: 150 200", "found": true}], "expect_found": true, "cited_relevant": true, "context_relevant": true, "gen": {"usage": {"input_tokens": 335, "output_tokens": 333, "cache_creation_input_tokens": 2613, "cache_read_input_tokens": 0}, "ms": 8889, "cached": false, "stop_reason": "end_turn", "model": "claude-sonnet-5"}, "second": null, "agent": null, "judge": null},
+{"qid": "h032", "lang": "ru", "category": "transformer", "split": "dev", "query": "Какая скорость будет у отряда «Гидра» после Преобразователя скелетов?", "asked_version": null, "version": null, "hits": ["card:creature:hydra", "hota_doc:ru:objects-on-the-map/skeleton-transformer#p0", "fizmig:7.2/КРЕПОСТЬ#p6", "card:building:skeleton-transformer", "fizmig:5.1/ПОЛУЧЕНИЕ_СУЩЕСТВ#p14"], "best_rerank": 0.2278, "retrieve_ms": 522, "gated": false, "answer": "NO_ANSWER  \nВ источниках указано, что в HotA Гидры преобразовываются в Костяных драконов, но скорость Костяного дракона не приведена. [5]", "refusal": true, "citations": [5], "invalid_citations": [], "checkable": true, "quotes": [{"n": 5, "text": "При посещении герой может бесплатно преобразовать существ своей армии в нежить. При этом все драконы (Зелёный, Красный, Костяной, Сказочный, Ржавый и Лазурный), Гидры, Морские змеи и их улучшения преобразовываются в Костяных драконов.", "found": true}], "expect_found": false, "cited_relevant": true, "context_relevant": true, "gen": {"usage": {"input_tokens": 326, "output_tokens": 406, "cache_creation_input_tokens": 2453, "cache_read_input_tokens": 0}, "ms": 10769, "cached": false, "stop_reason": "end_turn", "model": "claude-sonnet-5"}, "second": null, "agent": null, "judge": null},
+{"qid": "h033", "lang": "ru", "category": "transformer", "split": "dev", "query": "Какая атака будет у отряда «Гидра хаоса» после Преобразователя скелетов?", "asked_version": null, "version": null, "hits": ["card:creature:chaos-hydra", "fizmig:10.4/2._УСЛОВНЫЕ_БАГИ_И_ФИШКИ#p1", "fizmig:7.2/КРЕПОСТЬ#p6", "card:building:skeleton-transformer", "hota_doc:ru:objects-on-the-map/skeleton-transformer#p0"], "best_rerank": 0.6194, "retrieve_ms": 563, "gated": false, "answer": "NO_ANSWER\nВ источниках не указана атака Скелетов или Костяных драконов после преобразования, а также не уточнено, о каком из двух Преобразователей скелетов идёт речь.", "refusal": true, "citations": [], "invalid_citations": [], "checkable": false, "quotes": [], "expect_found": false, "cited_relevant": false, "context_relevant": true, "gen": {"usage": {"input_tokens": 460, "output_tokens": 222, "cache_creation_input_tokens": 2279, "cache_read_input_tokens": 0}, "ms": 8995, "cached": false, "stop_reason": "end_turn", "model": "claude-sonnet-5"}, "second": null, "agent": null, "judge": null},
+{"qid": "h034", "lang": "ru", "category": "transformer", "split": "test", "query": "Какая защита будет у отряда «Коатль» после Преобразователя скелетов?", "asked_version": null, "version": null, "hits": ["card:creature:couatl", "card:creature:crimson-couatl", "hota_doc:ru:factory/units/crimson-couatl#p0", "card:building:skeleton-transformer", "fizmig:7.2/ФАБРИКА#p6"], "best_rerank": 0.9266, "retrieve_ms": 609, "gated": false, "answer": "NO_ANSWER  \nКоатль превращается в Костяного Дракона, но защита Костяного Дракона в источниках не указана. [1, 4]", "refusal": true, "citations": [1, 4], "invalid_citations": [], "checkable": true, "quotes": [{"n": 1, "text": "Защита: 17.", "found": true}, {"n": 1, "text": "Превращается в Костяного Дракона Преобразователем Скелетов.", "found": true}, {"n": 4, "text": "Все драконы, Гидры, Морские змеи, Коатли и их улучшения преобразовываются в Костяных драконов", "found": true}], "expect_found": false, "cited_relevant": true, "context_relevant": true, "gen": {"usage": {"input_tokens": 495, "output_tokens": 177, "cache_creation_input_tokens": 3052, "cache_read_input_tokens": 0}, "ms": 4813, "cached": false, "stop_reason": "end_turn", "model": "claude-sonnet-5"}, "second": null, "agent": null, "judge": null},
+{"qid": "h035", "lang": "ru", "category": "transformer", "split": "test", "query": "Сколько здоровья будет у каждого существа отряда «Багровый коатль» после Преобразователя скелетов?", "asked_version": null, "version": null, "hits": ["card:creature:crimson-couatl", "hota_doc:ru:factory/units/crimson-couatl#p0", "fizmig:7.2/ФАБРИКА#p6", "card:creature:couatl", "card:building:skeleton-transformer"], "best_rerank": 0.9493, "retrieve_ms": 667, "gated": false, "answer": "NO_ANSWER  \nБагровый коатль превращается в Костяного Дракона, но здоровье Костяного Дракона в источниках не указано. [1, 5]", "refusal": true, "citations": [1, 5], "invalid_citations": [], "checkable": true, "quotes": [{"n": 1, "text": "- Здоровье: 200.", "found": true}, {"n": 1, "text": "- Превращается в Костяного Дракона Преобразователем Скелетов.", "found": true}, {"n": 5, "text": "Все драконы, Гидры, Морские змеи, Коатли и их улучшения преобразовываются в Костяных драконов", "found": true}], "expect_found": false, "cited_relevant": true, "context_relevant": true, "gen": {"usage": {"input_tokens": 545, "output_tokens": 182, "cache_creation_input_tokens": 3010, "cache_read_input_tokens": 0}, "ms": 5482, "cached": false, "stop_reason": "end_turn", "model": "claude-sonnet-5"}, "second": null, "agent": null, "judge": null},
+{"qid": "h036", "lang": "ru", "category": "transformer", "split": "dev", "query": "Какая скорость будет у отряда «Гремлин» после Преобразователя скелетов?", "asked_version": null, "version": null, "hits": ["card:creature:gremlin", "fizmig:1.3/Специалисты_по_заклинаниям#p9", "fizmig:7.2/БАШНЯ#p0", "hota_doc:ru:objects-on-the-map/skeleton-transformer#p0", "fizmig:5.1/ПОЛУЧЕНИЕ_СУЩЕСТВ#p14"], "best_rerank": 0.3666, "retrieve_ms": 679, "gated": false, "answer": "NO_ANSWER  \nВ источниках не указана скорость Скелетов после преобразования Гремлинов; указана только исходная скорость Гремлина — 4. [1, 4]", "refusal": true, "citations": [1, 4], "invalid_citations": [], "checkable": true, "quotes": [{"n": 4, "text": "Позволяет превращать любых существ в Скелетов.", "found": true}, {"n": 1, "text": "Скорость: 4", "found": true}], "expect_found": false, "cited_relevant": false, "context_relevant": true, "gen": {"usage": {"input_tokens": 432, "output_tokens": 111, "cache_creation_input_tokens": 2643, "cache_read_input_tokens": 0}, "ms": 3758, "cached": false, "stop_reason": "end_turn", "model": "claude-sonnet-5"}, "second": null, "agent": null, "judge": null},
+{"qid": "h037", "lang": "ru", "category": "transformer", "split": "test", "query": "Какая атака будет у отряда «Горный баран» после Преобразователя скелетов?", "asked_version": null, "version": null, "hits": ["fizmig:7.2/КРОНВЕРК#p1", "card:creature:mountain-ram", "hota_doc:ru:objects-on-the-map/skeleton-transformer#p0", "card:hero:eikthurn#links", "card:building:skeleton-transformer"], "best_rerank": 0.2251, "retrieve_ms": 563, "gated": false, "answer": "NO_ANSWER  \nПреобразователь скелетов превращает Горного барана в Скелетов, но их атака в источниках не указана. [3]", "refusal": true, "citations": [3], "invalid_citations": [], "checkable": true, "quotes": [{"n": 3, "text": "Позволяет превращать любых существ в Скелетов.", "found": true}], "expect_found": false, "cited_relevant": false, "context_relevant": true, "gen": {"usage": {"input_tokens": 465, "output_tokens": 302, "cache_creation_input_tokens": 2834, "cache_read_input_tokens": 0}, "ms": 10030, "cached": false, "stop_reason": "end_turn", "model": "claude-sonnet-5"}, "second": null, "agent": null, "judge": null},
+{"qid": "h038", "lang": "ru", "category": "transformer", "split": "test", "query": "Какая защита будет у отряда «Искусный арбалетчик» после Преобразователя скелетов?", "asked_version": null, "version": null, "hits": ["card:creature:marksman", "fizmig:7.2/ЗАМОК#p1", "card:hero:valeska#links", "card:hero:valeska#rule", "hota_doc:ru:objects-on-the-map/skeleton-transformer#p0"], "best_rerank": 0.4649, "retrieve_ms": 572, "gated": false, "answer": "NO_ANSWER\nВ источниках нет правила о том, как Преобразователь Скелетов изменяет защиту отряда Искусных арбалетчиков.", "refusal": true, "citations": [], "invalid_citations": [], "checkable": false, "quotes": [], "expect_found": false, "cited_relevant": false, "context_relevant": false, "gen": {"usage": {"input_tokens": 477, "output_tokens": 66, "cache_creation_input_tokens": 2844, "cache_read_input_tokens": 0}, "ms": 3241, "cached": false, "stop_reason": "end_turn", "model": "claude-sonnet-5"}, "second": null, "agent": null, "judge": null},
+{"qid": "h039", "lang": "ru", "category": "transformer", "split": "test", "query": "Сколько здоровья будет у каждого существа отряда «Полурослик-гренадёр» после Преобразователя скелетов?", "asked_version": null, "version": null, "hits": ["card:creature:halfling-grenadier", "card:hero:henrietta#links", "card:building:skeleton-transformer", "hota_doc:ru:objects-on-the-map/skeleton-transformer#p0", "fizmig:7.2/ФАБРИКА#p0"], "best_rerank": 0.3386, "retrieve_ms": 568, "gated": false, "answer": "NO_ANSWER  \nИсточники говорят, что Преобразователь скелетов превращает существ в Скелетов, но не содержат значения здоровья Скелета, поэтому здоровье каждого существа после превращения определить нельзя. [3, 4]", "refusal": true, "citations": [3, 4], "invalid_citations": [], "checkable": true, "quotes": [{"n": 3, "text": "Позволяет преобразовывать существ героя-гостя в Скелетов.", "found": true}, {"n": 4, "text": "Позволяет превращать любых существ в Скелетов.", "found": true}], "expect_found": false, "cited_relevant": true, "context_relevant": true, "gen": {"usage": {"input_tokens": 377, "output_tokens": 312, "cache_creation_input_tokens": 2990, "cache_read_input_tokens": 0}, "ms": 11176, "cached": false, "stop_reason": "end_turn", "model": "claude-sonnet-5"}, "second": null, "agent": null, "judge": null},
+{"qid": "h040", "lang": "ru", "category": "transformer", "split": "dev", "query": "Какая скорость будет у отряда «Мамонт» после Преобразователя скелетов?", "asked_version": null, "version": null, "hits": ["card:creature:mammoth", "hota_doc:ru:objects-on-the-map/skeleton-transformer#p0", "card:map_object:skeleton-transformer", "card:building:skeleton-transformer", "card:hero:creyle#links"], "best_rerank": 0.1132, "retrieve_ms": 515, "gated": false, "answer": "Скорость Мамонта до преобразования — 5, но скорость получившихся Скелетов источники не указывают. [1, 2]", "refusal": false, "citations": [1, 2], "invalid_citations": [], "checkable": true, "quotes": [{"n": 1, "text": "- Скорость: 5.", "found": true}, {"n": 2, "text": "- Позволяет превращать любых существ в Скелетов.", "found": true}], "expect_found": false, "cited_relevant": false, "context_relevant": true, "gen": {"usage": {"input_tokens": 441, "output_tokens": 104, "cache_creation_input_tokens": 2397, "cache_read_input_tokens": 0}, "ms": 8892, "cached": false, "stop_reason": "end_turn", "model": "claude-sonnet-5"}, "second": null, "agent": null, "judge": null},
+{"qid": "h041", "lang": "ru", "category": "transformer", "split": "dev", "query": "Какая атака будет у отряда «Мечник» после Преобразователя скелетов?", "asked_version": null, "version": null, "hits": ["card:creature:swordsman", "fizmig:7.2/ЗАМОК#p3", "hota_doc:ru:objects-on-the-map/skeleton-transformer#p0", "card:building:skeleton-transformer", "fizmig:7.1/НЕКРОПОЛИС#p8"], "best_rerank": 0.2796, "retrieve_ms": 485, "gated": false, "answer": "NO_ANSWER\nВ источниках указаны атака Мечника и превращение в Скелетов, но нет атаки Скелетов после преобразования. [1, 3]", "refusal": true, "citations": [1, 3], "invalid_citations": [], "checkable": true, "quotes": [{"n": 1, "text": "Атака: 10", "found": true}, {"n": 3, "text": "Позволяет превращать любых существ в Скелетов.", "found": true}], "expect_found": false, "cited_relevant": false, "context_relevant": true, "gen": {"usage": {"input_tokens": 473, "output_tokens": 108, "cache_creation_input_tokens": 2137, "cache_read_input_tokens": 0}, "ms": 4188, "cached": false, "stop_reason": "end_turn", "model": "claude-sonnet-5"}, "second": null, "agent": null, "judge": null},
+{"qid": "h042", "lang": "ru", "category": "transformer", "split": "test", "query": "Какая защита будет у отряда «Отродье пропасти» после Преобразователя скелетов?", "asked_version": null, "version": null, "hits": ["fizmig:7.2/ИНФЕРНО#p4", "card:creature:pit-fiend", "card:hero:nymus#links", "hota_doc:ru:objects-on-the-map/skeleton-transformer#p0", "card:building:skeleton-transformer"], "best_rerank": 0.2424, "retrieve_ms": 553, "gated": false, "answer": "NO_ANSWER\nВ источниках не указано, какая защита будет у Скелетов после преобразования «Отродий пропасти».", "refusal": true, "citations": [], "invalid_citations": [], "checkable": false, "quotes": [], "expect_found": false, "cited_relevant": false, "context_relevant": true, "gen": {"usage": {"input_tokens": 459, "output_tokens": 59, "cache_creation_input_tokens": 2456, "cache_read_input_tokens": 0}, "ms": 3886, "cached": false, "stop_reason": "end_turn", "model": "claude-sonnet-5"}, "second": null, "agent": null, "judge": null},
+{"qid": "h043", "lang": "ru", "category": "transformer", "split": "test", "query": "Сколько здоровья будет у каждого существа отряда «Гарпия-ведьма» после Преобразователя скелетов?", "asked_version": null, "version": null, "hits": ["card:creature:harpy-hag", "fizmig:7.2/ТЕМНИЦА#p1", "hota_doc:ru:objects-on-the-map/skeleton-transformer#p0", "card:building:skeleton-transformer", "card:hero:lorelei#links"], "best_rerank": 0.4885, "retrieve_ms": 654, "gated": false, "answer": "NO_ANSWER  \nВ источниках указано, что Гарпия-ведьма преобразуется в Скелета, но здоровье Скелета не приведено. [3, 4]", "refusal": true, "citations": [3, 4], "invalid_citations": [], "checkable": true, "quotes": [{"n": 3, "text": "Позволяет превращать любых существ в Скелетов.", "found": true}, {"n": 4, "text": "Свойства: Позволяет преобразовывать существ героя-гостя в Скелетов.", "found": true}], "expect_found": false, "cited_relevant": true, "context_relevant": true, "gen": {"usage": {"input_tokens": 514, "output_tokens": 225, "cache_creation_input_tokens": 2548, "cache_read_input_tokens": 0}, "ms": 7008, "cached": false, "stop_reason": "end_turn", "model": "claude-sonnet-5"}, "second": null, "agent": null, "judge": null},
+{"qid": "h044", "lang": "ru", "category": "transformer", "split": "test", "query": "Какая скорость будет у отряда «Жрица моря» после Преобразователя скелетов?", "asked_version": null, "version": null, "hits": ["card:creature:sea-witch", "fizmig:7.2/ПРИЧАЛ#p4", "hota_doc:ru:objects-on-the-map/skeleton-transformer#p0", "hota_doc:ru:cove/units/sea-serpent#p0", "card:building:skeleton-transformer"], "best_rerank": 0.6656, "retrieve_ms": 713, "gated": false, "answer": "NO_ANSWER\nВ источниках не указана скорость Скелетов после преобразования Жрицы моря Преобразователем скелетов.", "refusal": true, "citations": [], "invalid_citations": [], "checkable": false, "quotes": [], "expect_found": false, "cited_relevant": false, "context_relevant": true, "gen": {"usage": {"input_tokens": 527, "output_tokens": 190, "cache_creation_input_tokens": 2475, "cache_read_input_tokens": 0}, "ms": 7882, "cached": false, "stop_reason": "end_turn", "model": "claude-sonnet-5"}, "second": null, "agent": null, "judge": null},
+{"qid": "h045", "lang": "ru", "category": "transformer", "split": "test", "query": "Какая атака будет у отряда «Стальной эльф» после Преобразователя скелетов?", "asked_version": null, "version": null, "hits": ["card:creature:steel-elf", "hota_doc:ru:objects-on-the-map/skeleton-transformer#p0", "fizmig:3.1/Существа_Кронверка#p1", "card:building:skeleton-transformer", "card:map_object:skeleton-transformer"], "best_rerank": 0.2032, "retrieve_ms": 769, "gated": false, "answer": "NO_ANSWER\nВ источниках не указано, как Преобразователь скелетов изменяет атаку отряда «Стальной эльф».", "refusal": true, "citations": [], "invalid_citations": [], "checkable": false, "quotes": [], "expect_found": false, "cited_relevant": false, "context_relevant": true, "gen": {"usage": {"input_tokens": 525, "output_tokens": 64, "cache_creation_input_tokens": 2196, "cache_read_input_tokens": 0}, "ms": 3274, "cached": false, "stop_reason": "end_turn", "model": "claude-sonnet-5"}, "second": null, "agent": null, "judge": null},
+{"qid": "h046", "lang": "ru", "category": "transformer", "split": "test", "query": "Какая защита будет у отряда «Цербер» после Преобразователя скелетов?", "asked_version": null, "version": null, "hits": ["card:creature:cerberus", "hota_doc:ru:objects-on-the-map/skeleton-transformer#p0", "card:building:skeleton-transformer", "fizmig:7.1/НЕКРОПОЛИС#p8", "card:map_object:skeleton-transformer"], "best_rerank": 0.1073, "retrieve_ms": 657, "gated": false, "answer": "NO_ANSWER\nВ источниках нет правила, определяющего защиту отряда «Цербер» после преобразования в Скелетов.", "refusal": true, "citations": [], "invalid_citations": [], "checkable": false, "quotes": [], "expect_found": false, "cited_relevant": false, "context_relevant": true, "gen": {"usage": {"input_tokens": 359, "output_tokens": 61, "cache_creation_input_tokens": 2018, "cache_read_input_tokens": 0}, "ms": 3385, "cached": false, "stop_reason": "end_turn", "model": "claude-sonnet-5"}, "second": null, "agent": null, "judge": null}
+ ]
+}

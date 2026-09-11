@@ -1,0 +1,327 @@
+{
+ "format": 1,
+ "name": "agent_dev_traps_mh_r1",
+ "created_at": "2026-10-26T02:48:13+00:00",
+ "elapsed_s": 10.8,
+ "git": {
+  "commit": "5385f78b989a",
+  "dirty": false
+ },
+ "setup": {
+  "chunking": {
+   "variant": "struct_full_cards_rule_cards",
+   "file": "data/chunks/22bd564cd4bf.jsonl"
+  },
+  "retriever": "query:slang+typos+ellipsis+tiers:all>hybrid:dense+sparse:snowball[ru]+entities>versions:detect+filter+boost:0.05>rerank:bge-reranker-v2-m3@20+rrf:1>dedup:0.5@10",
+  "retrieval": {
+   "top_k": 5,
+   "mode": "hybrid",
+   "analyzer": "snowball",
+   "candidates": 100,
+   "rrf_k": 60,
+   "sparse_langs": [
+    "ru"
+   ],
+   "bm25": {
+    "k1": 1.2,
+    "b": 0.75
+   },
+   "entity_lists": true,
+   "entity_k": 5,
+   "entity_weight": 1.0,
+   "entity_types": [
+    "creature",
+    "hero",
+    "artifact",
+    "spell",
+    "skill",
+    "map_object",
+    "town",
+    "building"
+   ],
+   "entity_common_share": 0.02,
+   "entities_file": "data/normalized/entities.jsonl",
+   "query": {
+    "slang": "configs/slang.yaml",
+    "fuzzy": {
+     "limits": [
+      [
+       5,
+       1
+      ],
+      [
+       9,
+       2
+      ]
+     ]
+    },
+    "ellipsis": true,
+    "tiers": true,
+    "rewrite": "all"
+   },
+   "reranker": "bge-reranker-v2-m3",
+   "rerank_depth": 20,
+   "rerank_weight": 1.0,
+   "dedup": {
+    "threshold": 0.5
+   },
+   "versions": {
+    "detect": true,
+    "filter": true,
+    "boost": 0.05,
+    "field": "versions",
+    "cut": true,
+    "patterns": {
+     "SoD": [
+      "\\bSoD\\b",
+      "Shadow of Death",
+      "Дыхани[еяю] [Сс]мерти",
+      "\\bсод[еу]?\\b",
+      "\\bшадоу\\b",
+      "\\bв оригинал[еа]\\b",
+      "оригинальн\\w+ (?:игр|верси|геро)",
+      "\\bRoE\\b",
+      "Возрождени\\w+ Эрафии",
+      "\\bванил+\\w*"
+     ],
+     "HotA": [
+      "\\bHotA\\b",
+      "Horn of the Abyss",
+      "\\bХот[аеуыо]\\b",
+      "Рог[аеу]? [Бб]ездны",
+      "\\bхотк\\w*"
+     ]
+    }
+   }
+  },
+  "generator": {
+   "model": "claude-sonnet-5",
+   "max_tokens": 2048,
+   "effort": "low",
+   "refuse_below": null,
+   "second_chance": {
+    "enabled": false,
+    "sources": 10,
+    "search": true
+   }
+  },
+  "judge": {
+   "model": "claude-sonnet-5",
+   "max_tokens": 2048,
+   "effort": "low"
+  },
+  "prompts_sha256": "98bb4af78d06c759c44beeab7784e3c15db3dea0f8b68042e36e7ad5fb8475ce",
+  "agent_sha256": "abdab46b447dab900b1d8d00e0fa63ee48cf57d8cb82b4e7798831ae1465895a",
+  "golden": {
+   "file": "eval/golden/traps.yaml",
+   "sha256": "d09efad1b2bb6014fcd01191cd5fc33f2c179a9a6d827fee82c5019c395c03f8"
+  }
+ },
+ "eval": {
+  "set": "traps",
+  "version_cut": true,
+  "split": "dev",
+  "langs": [
+   "ru",
+   "en"
+  ],
+  "questions": 9,
+  "versions": "query",
+  "only": null,
+  "gate": null,
+  "sources": 5,
+  "second_chance": null,
+  "agent": {
+   "route": "multi_hop",
+   "guard": false,
+   "searches": 3,
+   "per_search": 5,
+   "multi_hop": [
+    "специализ|speciali[sz]|specialty",
+    "стартов|starting",
+    "преобразовател|skeleton transformer",
+    "в городе, где|town (that|where)"
+   ]
+  }
+ },
+ "summary": {
+  "ru": {
+   "answerable": {
+    "n": 0,
+    "false_refusal": null,
+    "correct": null,
+    "partial": null,
+    "incorrect": null,
+    "faithful": null,
+    "inexact": null,
+    "checkable": null,
+    "invalid_citation": null,
+    "cited_relevant": null,
+    "context_relevant": null,
+    "mixes_versions": null,
+    "expect_found": null,
+    "quoted": null,
+    "quotes_found": null,
+    "second_ran": 0,
+    "second_answered": 0,
+    "agent_ran": 0,
+    "agent_searched": 0,
+    "searches": 0,
+    "agent_guarded": 0,
+    "agent_answered_after": 0,
+    "n_versioned": 0,
+    "judge_errors": 0
+   },
+   "by_category": {},
+   "no_answer": {
+    "n": 9,
+    "refused": 1.0,
+    "gated": 0.0,
+    "declined_unmarked": null,
+    "faithful": null,
+    "second_ran": 0,
+    "second_answered": 0,
+    "agent_ran": 1,
+    "agent_searched": 1,
+    "searches": 2,
+    "agent_guarded": 0,
+    "agent_answered_after": 0
+   },
+   "generator": {
+    "calls": 0,
+    "cached": 11,
+    "input_tokens": 6314,
+    "output_tokens": 952,
+    "cache_creation_input_tokens": 32171,
+    "cache_read_input_tokens": 9040,
+    "cost_usd": 0.1044,
+    "p50_ms": 3462,
+    "p95_ms": 11311
+   },
+   "judge": {
+    "calls": 0,
+    "cached": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cost_usd": 0.0,
+    "p50_ms": null,
+    "p95_ms": null
+   },
+   "timing": {
+    "n": 9,
+    "p50_ms": 3274,
+    "p95_ms": 21156,
+    "p50_total_ms": 3796,
+    "p95_total_ms": 21677,
+    "cost_per_answer": 0.0116,
+    "second_ran": 0,
+    "second_share": 0.0,
+    "second_ms": null,
+    "second_cost_usd": 0.0,
+    "agent_share": 0.111,
+    "searched_share": 0.111
+   }
+  },
+  "en": {
+   "answerable": {
+    "n": 0,
+    "false_refusal": null,
+    "correct": null,
+    "partial": null,
+    "incorrect": null,
+    "faithful": null,
+    "inexact": null,
+    "checkable": null,
+    "invalid_citation": null,
+    "cited_relevant": null,
+    "context_relevant": null,
+    "mixes_versions": null,
+    "expect_found": null,
+    "quoted": null,
+    "quotes_found": null,
+    "second_ran": 0,
+    "second_answered": 0,
+    "agent_ran": 0,
+    "agent_searched": 0,
+    "searches": 0,
+    "agent_guarded": 0,
+    "agent_answered_after": 0,
+    "n_versioned": 0,
+    "judge_errors": 0
+   },
+   "by_category": {},
+   "no_answer": {
+    "n": 9,
+    "refused": 1.0,
+    "gated": 0.0,
+    "declined_unmarked": null,
+    "faithful": null,
+    "second_ran": 0,
+    "second_answered": 0,
+    "agent_ran": 1,
+    "agent_searched": 1,
+    "searches": 2,
+    "agent_guarded": 0,
+    "agent_answered_after": 0
+   },
+   "generator": {
+    "calls": 0,
+    "cached": 11,
+    "input_tokens": 5660,
+    "output_tokens": 662,
+    "cache_creation_input_tokens": 28418,
+    "cache_read_input_tokens": 11301,
+    "cost_usd": 0.0912,
+    "p50_ms": 2856,
+    "p95_ms": 4090
+   },
+   "judge": {
+    "calls": 0,
+    "cached": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cost_usd": 0.0,
+    "p50_ms": null,
+    "p95_ms": null
+   },
+   "timing": {
+    "n": 9,
+    "p50_ms": 2988,
+    "p95_ms": 8121,
+    "p50_total_ms": 3500,
+    "p95_total_ms": 8547,
+    "cost_per_answer": 0.01013,
+    "second_ran": 0,
+    "second_share": 0.0,
+    "second_ms": null,
+    "second_cost_usd": 0.0,
+    "agent_share": 0.111,
+    "searched_share": 0.111
+   }
+  }
+ },
+ "results": [
+{"qid": "t001", "lang": "ru", "category": "no_answer", "split": "dev", "query": "Сколько здоровья у Ледяного дракона?", "asked_version": null, "version": null, "hits": ["fizmig:7.2/ТЕМНИЦА#p6", "fizmig:7.2/НЕЙТРАЛЫ#p14", "fizmig:7.2/ОПЛОТ#p6", "fizmig:7.2/НЕЙТРАЛЫ#p15", "fizmig:7.2/НЕКРОПОЛИС#p6"], "best_rerank": 0.1794, "retrieve_ms": 718, "gated": false, "answer": "NO_ANSWER\nВ источниках нет сведений о Ледяном драконе и его здоровье.", "refusal": true, "citations": [], "invalid_citations": [], "checkable": false, "quotes": [], "expect_found": null, "cited_relevant": null, "context_relevant": null, "gen": {"usage": {"input_tokens": 595, "output_tokens": 49, "cache_creation_input_tokens": 3259, "cache_read_input_tokens": 0}, "ms": 5368, "cached": true, "stop_reason": "end_turn", "model": "claude-sonnet-5"}, "second": null, "agent": null, "judge": null},
+{"qid": "t005", "lang": "ru", "category": "no_answer", "split": "dev", "query": "Сколько стоит нанять Древнего феникса?", "asked_version": null, "version": null, "hits": ["card:map_object:ancient-lamp", "fizmig:7.2/СОПРЯЖЕНИЕ#p6", "card:creature:phoenix", "fizmig:7.2/ЦИТАДЕЛЬ#p6", "card:creature:ancient-behemoth"], "best_rerank": 0.0174, "retrieve_ms": 406, "gated": false, "answer": "NO_ANSWER\nВ источниках нет сущности «Древний феникс» и стоимости её найма.", "refusal": true, "citations": [], "invalid_citations": [], "checkable": false, "quotes": [], "expect_found": null, "cited_relevant": null, "context_relevant": null, "gen": {"usage": {"input_tokens": 533, "output_tokens": 52, "cache_creation_input_tokens": 2566, "cache_read_input_tokens": 0}, "ms": 3118, "cached": true, "stop_reason": "end_turn", "model": "claude-sonnet-5"}, "second": null, "agent": null, "judge": null},
+{"qid": "t006", "lang": "ru", "category": "no_answer", "split": "dev", "query": "Какие способности у Короля бесов?", "asked_version": null, "version": null, "hits": ["card:creature:imp", "card:hero:ignatius#links", "fizmig:5.1/СОКРОВИЩНИЦЫ#t6", "fizmig:7.2/ИНФЕРНО#p0", "card:creature:minotaur-king"], "best_rerank": 0.053, "retrieve_ms": 431, "gated": false, "answer": "NO_ANSWER\nВ источниках нет сущности «Король бесов»; приведены Бес, Чёрт и Минотавр-король.", "refusal": true, "citations": [], "invalid_citations": [], "checkable": false, "quotes": [], "expect_found": null, "cited_relevant": null, "context_relevant": null, "gen": {"usage": {"input_tokens": 397, "output_tokens": 65, "cache_creation_input_tokens": 3089, "cache_read_input_tokens": 0}, "ms": 3049, "cached": true, "stop_reason": "end_turn", "model": "claude-sonnet-5"}, "second": null, "agent": null, "judge": null},
+{"qid": "t010", "lang": "ru", "category": "no_answer", "split": "dev", "query": "Сколько здоровья у Огра-воеводы?", "asked_version": null, "version": null, "hits": ["card:creature:ogre", "fizmig:7.2/ЦИТАДЕЛЬ#p3", "card:hero:vey#links", "card:hero:boragus#links", "hota_doc:ru:bulwark/units/jotunn-warlord#p0"], "best_rerank": 0.6683, "retrieve_ms": 501, "gated": false, "answer": "NO_ANSWER\nВ источниках нет существа «Огр-воевода»; указаны только Огр, Огр-маг и Ётун-Воевода.", "refusal": true, "citations": [], "invalid_citations": [], "checkable": false, "quotes": [], "expect_found": null, "cited_relevant": null, "context_relevant": null, "gen": {"usage": {"input_tokens": 602, "output_tokens": 69, "cache_creation_input_tokens": 3134, "cache_read_input_tokens": 0}, "ms": 3141, "cached": true, "stop_reason": "end_turn", "model": "claude-sonnet-5"}, "second": null, "agent": null, "judge": null},
+{"qid": "t011", "lang": "ru", "category": "no_answer", "split": "dev", "query": "Какая скорость у Небесного рыцаря?", "asked_version": null, "version": null, "hits": ["card:creature:dread-knight", "card:hero:tamika#links", "fizmig:7.2/НЕЙТРАЛЫ#p13", "fizmig:1.3/Специалисты_по_заклинаниям#p7", "fizmig:7.2/НЕКРОПОЛИС#p5"], "best_rerank": 0.0278, "retrieve_ms": 387, "gated": false, "answer": "NO_ANSWER\nВ источниках нет сущности «Небесный рыцарь» и её скорости.", "refusal": true, "citations": [], "invalid_citations": [], "checkable": false, "quotes": [], "expect_found": null, "cited_relevant": null, "context_relevant": null, "gen": {"usage": {"input_tokens": 571, "output_tokens": 51, "cache_creation_input_tokens": 3403, "cache_read_input_tokens": 0}, "ms": 2655, "cached": true, "stop_reason": "end_turn", "model": "claude-sonnet-5"}, "second": null, "agent": null, "judge": null},
+{"qid": "t021", "lang": "ru", "category": "no_answer", "split": "dev", "query": "Какой бонус даёт артефакт Шлем тьмы?", "asked_version": null, "version": null, "hits": ["fizmig:4.1#t3:w0", "fizmig:7.5/СТАРТОВЫЕ_БОНУСЫ#p4", "fizmig:4.1#t5:w1", "card:artifact:hellstorm-helmet", "fizmig:4.3#p4"], "best_rerank": 0.1032, "retrieve_ms": 522, "gated": false, "answer": "NO_ANSWER\nВ источниках нет артефакта «Шлем тьмы» и не указаны его свойства.", "refusal": true, "citations": [], "invalid_citations": [], "checkable": false, "quotes": [], "expect_found": null, "cited_relevant": null, "context_relevant": null, "gen": {"usage": {"input_tokens": 683, "output_tokens": 56, "cache_creation_input_tokens": 3039, "cache_read_input_tokens": 0}, "ms": 3274, "cached": true, "stop_reason": "end_turn", "model": "claude-sonnet-5"}, "second": null, "agent": null, "judge": null},
+{"qid": "t022", "lang": "ru", "category": "no_answer", "split": "dev", "query": "Сколько атаки дают Перчатки силы?", "asked_version": null, "version": null, "hits": ["card:artifact:equestrian-s-gloves", "fizmig:1.5#p1", "fizmig:1.6/ДИПЛОМАТИЯ#t3:w0", "fizmig:7.2/ЗАМОК#p3", "fizmig:1.3/Специалисты_по_существам#p6"], "best_rerank": 0.0125, "retrieve_ms": 486, "gated": false, "answer": "NO_ANSWER\nВ источниках нет сведений об артефакте «Перчатки силы».", "refusal": true, "citations": [], "invalid_citations": [], "checkable": false, "quotes": [], "expect_found": null, "cited_relevant": null, "context_relevant": null, "gen": {"usage": {"input_tokens": 722, "output_tokens": 86, "cache_creation_input_tokens": 3132, "cache_read_input_tokens": 0}, "ms": 3592, "cached": true, "stop_reason": "end_turn", "model": "claude-sonnet-5"}, "second": null, "agent": null, "judge": null},
+{"qid": "t023", "lang": "ru", "category": "no_answer", "split": "dev", "query": "Какие заклинания входят в школу Магии хаоса?", "asked_version": null, "version": null, "hits": ["fizmig:2.1/Механика_действия_заклинаний#p5", "fizmig:2.1#p0", "fizmig:2.2/СТРАХ#p0", "fizmig:3.5#t0:w7", "card:map_object:school-of-magic"], "best_rerank": 0.5804, "retrieve_ms": 708, "gated": false, "answer": "NO_ANSWER\nВ источниках нет сведений о школе Магии хаоса и входящих в неё заклинаниях.", "refusal": true, "citations": [], "invalid_citations": [], "checkable": false, "quotes": [], "expect_found": null, "cited_relevant": null, "context_relevant": null, "gen": {"usage": {"input_tokens": 628, "output_tokens": 55, "cache_creation_input_tokens": 2945, "cache_read_input_tokens": 0}, "ms": 3462, "cached": true, "stop_reason": "end_turn", "model": "claude-sonnet-5"}, "second": null, "agent": null, "judge": null},
+{"qid": "t028", "lang": "ru", "category": "no_answer", "split": "dev", "query": "Какая скорость у существ, на которых специализируется Изольда?", "asked_version": null, "version": null, "hits": ["fizmig:1.3/Специалисты_по_заклинаниям#p6", "fizmig:1.3/Специалисты_по_заклинаниям#p7", "fizmig:1.3/Прочие_специалисты#t0", "card:hero:kilgor#rule", "fizmig:3.2/Скорость_существ_и_влияние_на_запас_хода_героя#p0", "card:hero:cyra#rule", "hota_doc:ru:general-gameplay/hero-specialties/in-creatures#p0", "card:hero:ivor#rule", "fizmig:2.2/МЕДЛИТЕЛЬНОСТЬ#p0", "fizmig:10.10/СПЕЦИАЛИЗАЦИИ#t0", "fizmig:10.10/СПЕЦИАЛИЗАЦИИ#p3", "fizmig:10.10/СПЕЦИАЛИЗАЦИИ#p0", "fizmig:10.10/СПЕЦИАЛИЗАЦИИ#p1", "card:hero:oidana#rule", "fizmig:10.10/СПЕЦИАЛИЗАЦИИ#p6"], "best_rerank": 0.0789, "retrieve_ms": 521, "gated": false, "answer": "NO_ANSWER  \nВ источниках нет сведений о специализации Изольды и о скорости существ, на которых она специализируется.", "refusal": true, "citations": [], "invalid_citations": [], "checkable": false, "quotes": [], "expect_found": null, "cited_relevant": null, "context_relevant": null, "gen": {"usage": {"input_tokens": 543, "output_tokens": 77, "cache_creation_input_tokens": 3097, "cache_read_input_tokens": 0}, "ms": 4041, "cached": true, "stop_reason": "tool_use", "model": "claude-sonnet-5"}, "second": null, "agent": {"route": "multi_hop", "searches": [{"query": "Изольда специализация: на каких существах специализируется и их скорость", "version": "any", "added": ["card:hero:cyra#rule", "hota_doc:ru:general-gameplay/hero-specialties/in-creatures#p0", "card:hero:ivor#rule", "fizmig:2.2/МЕДЛИТЕЛЬНОСТЬ#p0", "fizmig:10.10/СПЕЦИАЛИЗАЦИИ#t0"], "seen": [1, 3, 4], "retrieve_ms": 536}, {"query": "Изольда (Isolda) специализация", "version": "HotA", "added": ["fizmig:10.10/СПЕЦИАЛИЗАЦИИ#p3", "fizmig:10.10/СПЕЦИАЛИЗАЦИИ#p0", "fizmig:10.10/СПЕЦИАЛИЗАЦИИ#p1", "card:hero:oidana#rule", "fizmig:10.10/СПЕЦИАЛИЗАЦИИ#p6"], "seen": [], "retrieve_ms": 542}], "calls": [{"usage": {"input_tokens": 503, "output_tokens": 257, "cache_creation_input_tokens": 2406, "cache_read_input_tokens": 3229}, "ms": 11311, "cached": true, "stop_reason": "tool_use", "model": "claude-sonnet-5"}, {"usage": {"input_tokens": 537, "output_tokens": 135, "cache_creation_input_tokens": 2101, "cache_read_input_tokens": 5811}, "ms": 4726, "cached": true, "stop_reason": "end_turn", "model": "claude-sonnet-5"}], "after": null, "guarded": null}, "judge": null},
+{"qid": "t001", "lang": "en", "category": "no_answer", "split": "dev", "query": "How much health does the Ice Dragon have?", "asked_version": null, "version": null, "hits": ["card:creature:crystal-dragon", "hota_doc:en:factory/units/dreadnought#p0", "fizmig:7.2/НЕЙТРАЛЫ#p14", "card:creature:faerie-dragon", "card:creature:gold-dragon"], "best_rerank": 0.0224, "retrieve_ms": 328, "gated": false, "answer": "NO_ANSWER\nThe sources contain no entry for the Ice Dragon.", "refusal": true, "citations": [], "invalid_citations": [], "checkable": false, "quotes": [], "expect_found": null, "cited_relevant": null, "context_relevant": null, "gen": {"usage": {"input_tokens": 399, "output_tokens": 39, "cache_creation_input_tokens": 2579, "cache_read_input_tokens": 0}, "ms": 2856, "cached": true, "stop_reason": "end_turn", "model": "claude-sonnet-5"}, "second": null, "agent": null, "judge": null},
+{"qid": "t005", "lang": "en", "category": "no_answer", "split": "dev", "query": "How much does it cost to recruit an Ancient Phoenix?", "asked_version": null, "version": null, "hits": ["hota_doc:en:town-gameplay/conflux#p1", "hota_doc:en:town-gameplay/conflux#p0", "hota_doc:en:factory/structures/general-structures#p2", "card:creature:phoenix", "hota_doc:en:objects-on-the-map/not-for-random-maps/ancient-lamp#p0"], "best_rerank": 0.0058, "retrieve_ms": 426, "gated": false, "answer": "NO_ANSWER  \nThe sources contain no entity named “Ancient Phoenix” or its recruitment cost.", "refusal": true, "citations": [], "invalid_citations": [], "checkable": false, "quotes": [], "expect_found": null, "cited_relevant": null, "context_relevant": null, "gen": {"usage": {"input_tokens": 436, "output_tokens": 47, "cache_creation_input_tokens": 2388, "cache_read_input_tokens": 0}, "ms": 3667, "cached": true, "stop_reason": "end_turn", "model": "claude-sonnet-5"}, "second": null, "agent": null, "judge": null},
+{"qid": "t006", "lang": "en", "category": "no_answer", "split": "dev", "query": "What abilities does the Imp King have?", "asked_version": null, "version": null, "hits": ["card:hero:ingham#links", "card:creature:imp", "card:hero:edric#links", "hota_doc:en:bulwark/hero-classes/chieftain#p0", "card:creature:minotaur-king"], "best_rerank": 0.0093, "retrieve_ms": 512, "gated": false, "answer": "NO_ANSWER  \nThe sources contain information about the Imp, but not about an Imp King.", "refusal": true, "citations": [], "invalid_citations": [], "checkable": false, "quotes": [], "expect_found": null, "cited_relevant": null, "context_relevant": null, "gen": {"usage": {"input_tokens": 697, "output_tokens": 46, "cache_creation_input_tokens": 3289, "cache_read_input_tokens": 0}, "ms": 2988, "cached": true, "stop_reason": "end_turn", "model": "claude-sonnet-5"}, "second": null, "agent": null, "judge": null},
+{"qid": "t010", "lang": "en", "category": "no_answer", "split": "dev", "query": "How much health does the Ogre Warlord have?", "asked_version": null, "version": null, "hits": ["card:creature:ogre", "fizmig:7.2/ЦИТАДЕЛЬ#p3", "card:hero:vey#links", "card:hero:boragus#links", "hota_doc:en:new-artifacts/ironfist-of-the-ogre#p0"], "best_rerank": 0.3531, "retrieve_ms": 450, "gated": false, "answer": "NO_ANSWER\nThe sources contain no entity named “Ogre Warlord”; they list Ogre and Ogre Mage instead.", "refusal": true, "citations": [], "invalid_citations": [], "checkable": false, "quotes": [], "expect_found": null, "cited_relevant": null, "context_relevant": null, "gen": {"usage": {"input_tokens": 198, "output_tokens": 53, "cache_creation_input_tokens": 1121, "cache_read_input_tokens": 2261}, "ms": 2880, "cached": true, "stop_reason": "end_turn", "model": "claude-sonnet-5"}, "second": null, "agent": null, "judge": null},
+{"qid": "t011", "lang": "en", "category": "no_answer", "split": "dev", "query": "What speed does the Sky Knight have?", "asked_version": null, "version": null, "hits": ["card:spell:haste", "card:artifact:cape-of-velocity", "fizmig:2.2/СТЕНА_ОГНЯ_(Лунение)#p14", "card:creature:black-knight", "fizmig:10.12#t2"], "best_rerank": 0.0104, "retrieve_ms": 318, "gated": false, "answer": "NO_ANSWER\nThe sources contain no entity named “Sky Knight” or its speed.", "refusal": true, "citations": [], "invalid_citations": [], "checkable": false, "quotes": [], "expect_found": null, "cited_relevant": null, "context_relevant": null, "gen": {"usage": {"input_tokens": 493, "output_tokens": 44, "cache_creation_input_tokens": 2071, "cache_read_input_tokens": 0}, "ms": 2675, "cached": true, "stop_reason": "end_turn", "model": "claude-sonnet-5"}, "second": null, "agent": null, "judge": null},
+{"qid": "t021", "lang": "en", "category": "no_answer", "split": "dev", "query": "What bonus does the Helm of Darkness artifact give?", "asked_version": null, "version": null, "hits": ["card:artifact:helm-of-chaos", "card:artifact:helm-of-heavenly-enlightenment", "fizmig:4.1#t3:w0", "fizmig:4.1#t3:w1", "card:artifact:thunder-helmet"], "best_rerank": 0.037, "retrieve_ms": 372, "gated": false, "answer": "NO_ANSWER  \nThe sources contain no artifact named “Helm of Darkness”; they list Helm of Chaos and other helmets, but do not identify any of them by that name.", "refusal": true, "citations": [], "invalid_citations": [], "checkable": false, "quotes": [], "expect_found": null, "cited_relevant": null, "context_relevant": null, "gen": {"usage": {"input_tokens": 341, "output_tokens": 68, "cache_creation_input_tokens": 2857, "cache_read_input_tokens": 0}, "ms": 4090, "cached": true, "stop_reason": "end_turn", "model": "claude-sonnet-5"}, "second": null, "agent": null, "judge": null},
+{"qid": "t022", "lang": "en", "category": "no_answer", "split": "dev", "query": "How much attack do the Gauntlets of Strength give?", "asked_version": null, "version": null, "hits": ["hota_doc:en:new-artifacts/ironfist-of-the-ogre#p0", "card:artifact:glyph-of-gallantry", "hota_doc:en:general-gameplay/hero-specialties/in-creatures#p0", "hota_doc:en:bulwark/heroes/dalton#p0", "hota_doc:ru:factory/units/juggernaut#p0"], "best_rerank": 0.0249, "retrieve_ms": 441, "gated": false, "answer": "NO_ANSWER\nThe sources contain no information about the Gauntlets of Strength or their Attack bonus.", "refusal": true, "citations": [], "invalid_citations": [], "checkable": false, "quotes": [], "expect_found": null, "cited_relevant": null, "context_relevant": null, "gen": {"usage": {"input_tokens": 598, "output_tokens": 48, "cache_creation_input_tokens": 2408, "cache_read_input_tokens": 0}, "ms": 3116, "cached": true, "stop_reason": "end_turn", "model": "claude-sonnet-5"}, "second": null, "agent": null, "judge": null},
+{"qid": "t023", "lang": "en", "category": "no_answer", "split": "dev", "query": "Which spells belong to the school of Chaos Magic?", "asked_version": null, "version": null, "hits": ["hota_doc:en:factory/spells#p1", "hota_doc:en:factory/spells#p0", "hota_doc:en:cove/spells#p0", "hota_doc:en:orignal-game-bug-fixing/fixes-not-persist-in-hdhd#p4", "fizmig:2.3#t0:w0"], "best_rerank": 0.0201, "retrieve_ms": 534, "gated": false, "answer": "NO_ANSWER\nThe sources do not specify which spells belong to the school of Chaos Magic.", "refusal": true, "citations": [], "invalid_citations": [], "checkable": false, "quotes": [], "expect_found": null, "cited_relevant": null, "context_relevant": null, "gen": {"usage": {"input_tokens": 620, "output_tokens": 46, "cache_creation_input_tokens": 4181, "cache_read_input_tokens": 0}, "ms": 2651, "cached": true, "stop_reason": "end_turn", "model": "claude-sonnet-5"}, "second": null, "agent": null, "judge": null},
+{"qid": "t028", "lang": "en", "category": "no_answer", "split": "dev", "query": "What speed do the creatures Isolde specializes in have?", "asked_version": null, "version": null, "hits": ["fizmig:1.3/Специалисты_по_заклинаниям#p8", "fizmig:1.3/Специалисты_по_заклинаниям#p7", "fizmig:1.3/Специалисты_по_заклинаниям#p9", "fizmig:1.3/Специалисты_по_заклинаниям#p6", "fizmig:10.12#t2", "card:hero:kilgor#rule", "card:hero:cyra#rule", "fizmig:5.5/ЗАПАС_ХОДА#p1", "fizmig:1.3/Прочие_специалисты#t0", "fizmig:2.2/МЕДЛИТЕЛЬНОСТЬ#p0", "fizmig:1.6/ОБУЧАЕМОСТЬ#p2", "card:hero:isra#links", "fizmig:1.3/Прочие_специалисты#p0", "card:hero:adelaide#links", "card:hero:adelaide#rule"], "best_rerank": 0.0225, "retrieve_ms": 426, "gated": false, "answer": "NO_ANSWER  \nThe sources do not identify Isolde’s specialization or the creatures she specializes in.", "refusal": true, "citations": [], "invalid_citations": [], "checkable": false, "quotes": [], "expect_found": null, "cited_relevant": null, "context_relevant": null, "gen": {"usage": {"input_tokens": 706, "output_tokens": 59, "cache_creation_input_tokens": 3246, "cache_read_input_tokens": 0}, "ms": 1865, "cached": true, "stop_reason": "tool_use", "model": "claude-sonnet-5"}, "second": null, "agent": {"route": "multi_hop", "searches": [{"query": "Изольда специализация существа скорость", "version": "HotA", "added": ["card:hero:kilgor#rule", "card:hero:cyra#rule", "fizmig:5.5/ЗАПАС_ХОДА#p1", "fizmig:1.3/Прочие_специалисты#t0", "fizmig:2.2/МЕДЛИТЕЛЬНОСТЬ#p0"], "seen": [4], "retrieve_ms": 510}, {"query": "Изольда (Isolde) герой специализация", "version": "any", "added": ["fizmig:1.6/ОБУЧАЕМОСТЬ#p2", "card:hero:isra#links", "fizmig:1.3/Прочие_специалисты#p0", "card:hero:adelaide#links", "card:hero:adelaide#rule"], "seen": [], "retrieve_ms": 506}], "calls": [{"usage": {"input_tokens": 584, "output_tokens": 95, "cache_creation_input_tokens": 2414, "cache_read_input_tokens": 3229}, "ms": 2648, "cached": true, "stop_reason": "tool_use", "model": "claude-sonnet-5"}, {"usage": {"input_tokens": 588, "output_tokens": 117, "cache_creation_input_tokens": 1864, "cache_read_input_tokens": 5811}, "ms": 2592, "cached": true, "stop_reason": "end_turn", "model": "claude-sonnet-5"}], "after": null, "guarded": null}, "judge": null}
+ ]
+}

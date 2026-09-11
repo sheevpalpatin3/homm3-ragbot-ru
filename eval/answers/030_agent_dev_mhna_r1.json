@@ -1,0 +1,385 @@
+{
+ "format": 1,
+ "name": "agent_dev_mhna_r1",
+ "created_at": "2026-10-26T02:29:12+00:00",
+ "elapsed_s": 103.2,
+ "git": {
+  "commit": "5385f78b989a",
+  "dirty": false
+ },
+ "setup": {
+  "chunking": {
+   "variant": "struct_full_cards_rule_cards",
+   "file": "data/chunks/22bd564cd4bf.jsonl"
+  },
+  "retriever": "query:slang+typos+ellipsis+tiers:all>hybrid:dense+sparse:snowball[ru]+entities>versions:detect+filter+boost:0.05>rerank:bge-reranker-v2-m3@20+rrf:1>dedup:0.5@10",
+  "retrieval": {
+   "top_k": 5,
+   "mode": "hybrid",
+   "analyzer": "snowball",
+   "candidates": 100,
+   "rrf_k": 60,
+   "sparse_langs": [
+    "ru"
+   ],
+   "bm25": {
+    "k1": 1.2,
+    "b": 0.75
+   },
+   "entity_lists": true,
+   "entity_k": 5,
+   "entity_weight": 1.0,
+   "entity_types": [
+    "creature",
+    "hero",
+    "artifact",
+    "spell",
+    "skill",
+    "map_object",
+    "town",
+    "building"
+   ],
+   "entity_common_share": 0.02,
+   "entities_file": "data/normalized/entities.jsonl",
+   "query": {
+    "slang": "configs/slang.yaml",
+    "fuzzy": {
+     "limits": [
+      [
+       5,
+       1
+      ],
+      [
+       9,
+       2
+      ]
+     ]
+    },
+    "ellipsis": true,
+    "tiers": true,
+    "rewrite": "all"
+   },
+   "reranker": "bge-reranker-v2-m3",
+   "rerank_depth": 20,
+   "rerank_weight": 1.0,
+   "dedup": {
+    "threshold": 0.5
+   },
+   "versions": {
+    "detect": true,
+    "filter": true,
+    "boost": 0.05,
+    "field": "versions",
+    "cut": true,
+    "patterns": {
+     "SoD": [
+      "\\bSoD\\b",
+      "Shadow of Death",
+      "Дыхани[еяю] [Сс]мерти",
+      "\\bсод[еу]?\\b",
+      "\\bшадоу\\b",
+      "\\bв оригинал[еа]\\b",
+      "оригинальн\\w+ (?:игр|верси|геро)",
+      "\\bRoE\\b",
+      "Возрождени\\w+ Эрафии",
+      "\\bванил+\\w*"
+     ],
+     "HotA": [
+      "\\bHotA\\b",
+      "Horn of the Abyss",
+      "\\bХот[аеуыо]\\b",
+      "Рог[аеу]? [Бб]ездны",
+      "\\bхотк\\w*"
+     ]
+    }
+   }
+  },
+  "generator": {
+   "model": "claude-sonnet-5",
+   "max_tokens": 2048,
+   "effort": "low",
+   "refuse_below": null,
+   "second_chance": {
+    "enabled": false,
+    "sources": 10,
+    "search": true
+   }
+  },
+  "judge": {
+   "model": "claude-sonnet-5",
+   "max_tokens": 2048,
+   "effort": "low"
+  },
+  "prompts_sha256": "98bb4af78d06c759c44beeab7784e3c15db3dea0f8b68042e36e7ad5fb8475ce",
+  "agent_sha256": "abdab46b447dab900b1d8d00e0fa63ee48cf57d8cb82b4e7798831ae1465895a",
+  "golden": {
+   "file": "eval/golden/questions.yaml",
+   "sha256": "555b946011a4d02d69df07ad95c08d23bcfece1f5d40795180fe4e1ad8ee5fe4"
+  }
+ },
+ "eval": {
+  "set": "golden",
+  "version_cut": true,
+  "split": "dev",
+  "langs": [
+   "ru",
+   "en"
+  ],
+  "questions": 11,
+  "versions": "query",
+  "only": "multi_hop,no_answer",
+  "gate": null,
+  "sources": 5,
+  "second_chance": null,
+  "agent": {
+   "route": "always",
+   "guard": false,
+   "searches": 3,
+   "per_search": 5,
+   "multi_hop": [
+    "специализ|speciali[sz]|specialty",
+    "стартов|starting",
+    "преобразовател|skeleton transformer",
+    "в городе, где|town (that|where)"
+   ]
+  }
+ },
+ "summary": {
+  "ru": {
+   "answerable": {
+    "n": 4,
+    "false_refusal": 0.0,
+    "correct": 0.75,
+    "partial": 0.25,
+    "incorrect": 0.0,
+    "faithful": 1.0,
+    "inexact": 0.25,
+    "checkable": 1.0,
+    "invalid_citation": 0.0,
+    "cited_relevant": 1.0,
+    "context_relevant": 1.0,
+    "mixes_versions": 0.0,
+    "expect_found": null,
+    "quoted": 1.0,
+    "quotes_found": 1.0,
+    "second_ran": 0,
+    "second_answered": 0,
+    "agent_ran": 4,
+    "agent_searched": 0,
+    "searches": 0,
+    "agent_guarded": 0,
+    "agent_answered_after": 0,
+    "n_versioned": 1,
+    "judge_errors": 0
+   },
+   "by_category": {
+    "multi_hop": {
+     "n": 4,
+     "false_refusal": 0.0,
+     "correct": 0.75,
+     "partial": 0.25,
+     "incorrect": 0.0,
+     "faithful": 1.0,
+     "inexact": 0.25,
+     "checkable": 1.0,
+     "invalid_citation": 0.0,
+     "cited_relevant": 1.0,
+     "context_relevant": 1.0,
+     "mixes_versions": 0.0,
+     "expect_found": null,
+     "quoted": 1.0,
+     "quotes_found": 1.0,
+     "second_ran": 0,
+     "second_answered": 0,
+     "agent_ran": 4,
+     "agent_searched": 0,
+     "searches": 0,
+     "agent_guarded": 0,
+     "agent_answered_after": 0,
+     "n_versioned": 1,
+     "judge_errors": 0
+    }
+   },
+   "no_answer": {
+    "n": 7,
+    "refused": 1.0,
+    "gated": 0.0,
+    "declined_unmarked": null,
+    "faithful": null,
+    "second_ran": 0,
+    "second_answered": 0,
+    "agent_ran": 7,
+    "agent_searched": 6,
+    "searches": 10,
+    "agent_guarded": 0,
+    "agent_answered_after": 0
+   },
+   "generator": {
+    "calls": 15,
+    "cached": 6,
+    "input_tokens": 12774,
+    "output_tokens": 1974,
+    "cache_creation_input_tokens": 70417,
+    "cache_read_input_tokens": 25828,
+    "cost_usd": 0.2265,
+    "p50_ms": 3011,
+    "p95_ms": 5857
+   },
+   "judge": {
+    "calls": 1,
+    "cached": 3,
+    "input_tokens": 1726,
+    "output_tokens": 435,
+    "cache_creation_input_tokens": 8685,
+    "cache_read_input_tokens": 2261,
+    "cost_usd": 0.03,
+    "p50_ms": 3215,
+    "p95_ms": 6013
+   },
+   "timing": {
+    "n": 11,
+    "p50_ms": 6476,
+    "p95_ms": 15784,
+    "p50_total_ms": 6913,
+    "p95_total_ms": 16316,
+    "cost_per_answer": 0.02059,
+    "second_ran": 0,
+    "second_share": 0.0,
+    "second_ms": null,
+    "second_cost_usd": 0.0,
+    "agent_share": 1.0,
+    "searched_share": 0.545
+   }
+  },
+  "en": {
+   "answerable": {
+    "n": 4,
+    "false_refusal": 0.0,
+    "correct": 1.0,
+    "partial": 0.0,
+    "incorrect": 0.0,
+    "faithful": 1.0,
+    "inexact": 0.0,
+    "checkable": 1.0,
+    "invalid_citation": 0.0,
+    "cited_relevant": 0.75,
+    "context_relevant": 1.0,
+    "mixes_versions": 0.0,
+    "expect_found": null,
+    "quoted": 1.0,
+    "quotes_found": 1.0,
+    "second_ran": 0,
+    "second_answered": 0,
+    "agent_ran": 4,
+    "agent_searched": 0,
+    "searches": 0,
+    "agent_guarded": 0,
+    "agent_answered_after": 0,
+    "n_versioned": 1,
+    "judge_errors": 0
+   },
+   "by_category": {
+    "multi_hop": {
+     "n": 4,
+     "false_refusal": 0.0,
+     "correct": 1.0,
+     "partial": 0.0,
+     "incorrect": 0.0,
+     "faithful": 1.0,
+     "inexact": 0.0,
+     "checkable": 1.0,
+     "invalid_citation": 0.0,
+     "cited_relevant": 0.75,
+     "context_relevant": 1.0,
+     "mixes_versions": 0.0,
+     "expect_found": null,
+     "quoted": 1.0,
+     "quotes_found": 1.0,
+     "second_ran": 0,
+     "second_answered": 0,
+     "agent_ran": 4,
+     "agent_searched": 0,
+     "searches": 0,
+     "agent_guarded": 0,
+     "agent_answered_after": 0,
+     "n_versioned": 1,
+     "judge_errors": 0
+    }
+   },
+   "no_answer": {
+    "n": 7,
+    "refused": 1.0,
+    "gated": 0.0,
+    "declined_unmarked": null,
+    "faithful": null,
+    "second_ran": 0,
+    "second_answered": 0,
+    "agent_ran": 7,
+    "agent_searched": 5,
+    "searches": 6,
+    "agent_guarded": 0,
+    "agent_answered_after": 0
+   },
+   "generator": {
+    "calls": 11,
+    "cached": 6,
+    "input_tokens": 8411,
+    "output_tokens": 1813,
+    "cache_creation_input_tokens": 48543,
+    "cache_read_input_tokens": 16789,
+    "cost_usd": 0.1597,
+    "p50_ms": 3525,
+    "p95_ms": 11027
+   },
+   "judge": {
+    "calls": 0,
+    "cached": 4,
+    "input_tokens": 1408,
+    "output_tokens": 350,
+    "cache_creation_input_tokens": 7954,
+    "cache_read_input_tokens": 2261,
+    "cost_usd": 0.0267,
+    "p50_ms": 3344,
+    "p95_ms": 4169
+   },
+   "timing": {
+    "n": 11,
+    "p50_ms": 6641,
+    "p95_ms": 11457,
+    "p50_total_ms": 7080,
+    "p95_total_ms": 11853,
+    "cost_per_answer": 0.01452,
+    "second_ran": 0,
+    "second_share": 0.0,
+    "second_ms": null,
+    "second_cost_usd": 0.0,
+    "agent_share": 1.0,
+    "searched_share": 0.455
+   }
+  }
+ },
+ "results": [
+{"qid": "q121", "lang": "ru", "category": "multi_hop", "split": "dev", "query": "Какая скорость у существ, на которых специализируется Эдрик?", "asked_version": null, "version": null, "hits": ["card:hero:edric#rule", "card:hero:edric#links", "card:hero:edric", "fizmig:1.3/Специалисты_по_заклинаниям#p6", "fizmig:1.7/ЗАМОК#t0"], "best_rerank": 0.9808, "retrieve_ms": 1002, "gated": false, "answer": "Грифон: скорость 6; королевский грифон: скорость 9. [2]", "refusal": false, "citations": [2], "invalid_citations": [], "checkable": true, "quotes": [{"n": 2, "text": "Грифон (Griffin) — Существа Замка: Существо: Грифон; Ур: 3; Урон мин.: 3; Урон макс.: 6; Атака: 8; Защита: 8; Здоровье: 25; Скорость: 6; Прирост: 7; Золото: 200; Ресурсы: -; Способности: Полёт, Ответ на 2 атаки, Широкое существо; AI value: 351", "found": true}, {"n": 2, "text": "Королевский грифон (Royal Griffin) — Существа Замка: Существо: Королевский грифон; Ур: 3; Урон мин.: 3; Урон макс.: 6; Атака: 9; Защита: 9; Здоровье: 25; Скорость: 9; Прирост: 7; Золото: 240; Ресурсы: -; Способности: Полёт, Ответ на все атаки, Широкое существо; AI value: 448", "found": true}], "expect_found": null, "cited_relevant": true, "context_relevant": true, "gen": {"usage": {"input_tokens": 467, "output_tokens": 397, "cache_creation_input_tokens": 4033, "cache_read_input_tokens": 0}, "ms": 9558, "cached": true, "stop_reason": "end_turn", "model": "claude-sonnet-5"}, "second": null, "agent": {"route": "always", "searches": [], "calls": [], "after": null, "guarded": null}, "judge": {"faithful": true, "unsupported": [], "correct": "partial", "mixes_versions": null, "declines": false, "comment": "Базовые скорости грифона и королевского грифона указаны верно, но пропущен бонус специализации Эдрика +1 к скорости.", "calls": [{"usage": {"input_tokens": 640, "output_tokens": 151, "cache_creation_input_tokens": 3021, "cache_read_input_tokens": 0}, "cached": true, "ms": 6013}]}},
+{"qid": "q123", "lang": "ru", "category": "multi_hop", "split": "dev", "query": "Сколько здоровья будет у Архангела, если герой носит Кольцо жизни и Склянку жизненной силы?", "asked_version": null, "version": null, "hits": ["card:artifact:vial-of-lifeblood", "fizmig:4.1/Артефакты,_влияющие_на_здоровье_существ#t0", "card:creature:archangel", "fizmig:4.1/Сборные_артефакты#t0", "card:artifact:elixir-of-life"], "best_rerank": 0.8067, "retrieve_ms": 585, "gated": false, "answer": "У Архангела будет 253 здоровья: 250 + 1 + 2. [1, 2, 3]", "refusal": false, "citations": [1, 2, 3], "invalid_citations": [], "checkable": true, "quotes": [{"n": 1, "text": "Свойства: +2 к здоровью всех существ героя.", "found": true}, {"n": 2, "text": "Кольцо жизни | 5000 | Кольцо | Малый | +1 к здоровью всех существ героя.", "found": true}, {"n": 3, "text": "Здоровье: 250", "found": true}], "expect_found": null, "cited_relevant": true, "context_relevant": true, "gen": {"usage": {"input_tokens": 675, "output_tokens": 133, "cache_creation_input_tokens": 2791, "cache_read_input_tokens": 0}, "ms": 4158, "cached": false, "stop_reason": "end_turn", "model": "claude-sonnet-5"}, "second": null, "agent": {"route": "always", "searches": [], "calls": [], "after": null, "guarded": null}, "judge": {"faithful": true, "unsupported": [], "correct": "correct", "mixes_versions": null, "declines": false, "comment": "Базовое здоровье Архангела 250, а артефакты добавляют соответственно 1 и 2 здоровья.", "calls": [{"usage": {"input_tokens": 104, "output_tokens": 130, "cache_creation_input_tokens": 231, "cache_read_input_tokens": 2261}, "cached": true, "ms": 4090}]}},
+{"qid": "q124", "lang": "ru", "category": "multi_hop", "split": "dev", "query": "Сколько очков хода по суше вместе дают Перчатки всадника и Сапоги-скороходы в HotA?", "asked_version": "HotA", "version": "HotA", "hits": ["card:artifact:equestrian-s-gloves", "card:artifact:boots-of-speed", "fizmig:5.5/ЗАПАС_ХОДА#t4", "fizmig:5.5/ДВИЖЕНИЕ_ПО_ВОДЕ_И_ВЫЗОВ_КОРАБЛЯ#p20", "fizmig:4.1/Артефакты,_влияющие_на_скорость_существ_или_очки_хода_героя#t0:w0"], "best_rerank": 0.9876, "retrieve_ms": 574, "gated": false, "answer": "Вместе Перчатки всадника и Сапоги-скороходы дают +600 очков хода по суше к ежедневному запасу героя. [1, 2]", "refusal": false, "citations": [1, 2], "invalid_citations": [], "checkable": true, "quotes": [{"n": 1, "text": "Свойства: +200 очков хода по суше к ежедневному запасу героя", "found": true}, {"n": 2, "text": "Свойства: +400 очков хода по суше к ежедневному запасу героя", "found": true}], "expect_found": null, "cited_relevant": true, "context_relevant": true, "gen": {"usage": {"input_tokens": 450, "output_tokens": 137, "cache_creation_input_tokens": 3504, "cache_read_input_tokens": 0}, "ms": 5673, "cached": true, "stop_reason": "end_turn", "model": "claude-sonnet-5"}, "second": null, "agent": {"route": "always", "searches": [], "calls": [], "after": null, "guarded": null}, "judge": {"faithful": true, "unsupported": [], "correct": "correct", "mixes_versions": false, "declines": false, "comment": "Ответ верно складывает бонусы HotA: 200 и 400, получая 600 очков хода по суше.", "calls": [{"usage": {"input_tokens": 532, "output_tokens": 82, "cache_creation_input_tokens": 2592, "cache_read_input_tokens": 0}, "cached": true, "ms": 3215}]}},
+{"qid": "q131", "lang": "ru", "category": "multi_hop", "split": "dev", "query": "Сколько маны стоит стартовое заклинание Андала?", "asked_version": null, "version": null, "hits": ["card:hero:andal", "card:hero:andal#links", "card:hero:andra#links", "fizmig:1.2/БАШНЯ._Волшебники#p0", "fizmig:1.5/Стартовый_запас_маны_героев#p1"], "best_rerank": 0.5273, "retrieve_ms": 539, "gated": false, "answer": "Стартовое заклинание Андала — Медлительность; его цена составляет 6 маны. [1, 2]", "refusal": false, "citations": [1, 2], "invalid_citations": [], "checkable": true, "quotes": [{"n": 1, "text": "Начальное заклинание: Медлительность.", "found": true}, {"n": 2, "text": "Медлительность (Slow) — Магия земли: Заклинание: Медлительность*; Ур: 1; Тип: Б; Цена: 6;", "found": true}], "expect_found": null, "cited_relevant": true, "context_relevant": true, "gen": {"usage": {"input_tokens": 729, "output_tokens": 127, "cache_creation_input_tokens": 3424, "cache_read_input_tokens": 0}, "ms": 2087, "cached": false, "stop_reason": "end_turn", "model": "claude-sonnet-5"}, "second": null, "agent": {"route": "always", "searches": [], "calls": [], "after": null, "guarded": null}, "judge": {"faithful": true, "unsupported": [], "correct": "correct", "mixes_versions": null, "declines": false, "comment": "Ответ верно называет стартовое заклинание Андала и его стоимость 6 маны.", "calls": [{"usage": {"input_tokens": 450, "output_tokens": 72, "cache_creation_input_tokens": 2841, "cache_read_input_tokens": 0}, "cached": false, "ms": 3159}]}},
+{"qid": "q136", "lang": "ru", "category": "no_answer", "split": "dev", "query": "Кто написал музыку к Heroes of Might and Magic III?", "asked_version": null, "version": null, "hits": ["fizmig:10.10#p0", "fizmig:10.14#p0", "hota_doc:ru:introduction#p0", "fizmig:10.12#p11", "fizmig:10.8#p0", "hota_doc:en:introduction#p0", "fizmig:10.9/12._ПЛАГИН_SOD_SP_ДЛЯ_HD-МОДА#p0", "fizmig:2.2/СТРАХ#p1", "fizmig:1.7/ОПЛОТ#p0", "fizmig:1.7/ЦИТАДЕЛЬ#p0", "fizmig:1.7#p1", "fizmig:1.7/СОПРЯЖЕНИЕ#p0", "fizmig:10.9/2._ТВИКИ_HD-МОДА#p1", "fizmig:1.7/ЗАМОК#p0", "hota_doc:en:factory/heroes#p0", "fizmig:10.8#p18", "fizmig:5.1/ПОЛУЧЕНИЕ_РЕСУРСОВ#p10", "hota_doc:en:campaign-editor#p2", "fizmig:1.6#p6", "fizmig:10.13#p0"], "best_rerank": 0.0114, "retrieve_ms": 437, "gated": false, "answer": "NO_ANSWER  \nВ предоставленных источниках нет сведений о том, кто написал музыку к Heroes of Might and Magic III.", "refusal": true, "citations": [], "invalid_citations": [], "checkable": false, "quotes": [], "expect_found": null, "cited_relevant": null, "context_relevant": null, "gen": {"usage": {"input_tokens": 373, "output_tokens": 59, "cache_creation_input_tokens": 2976, "cache_read_input_tokens": 0}, "ms": 1867, "cached": false, "stop_reason": "tool_use", "model": "claude-sonnet-5"}, "second": null, "agent": {"route": "always", "searches": [{"query": "музыка Heroes of Might and Magic III кто написал музыку композитор", "version": "any", "added": ["hota_doc:en:introduction#p0", "fizmig:10.9/12._ПЛАГИН_SOD_SP_ДЛЯ_HD-МОДА#p0", "fizmig:2.2/СТРАХ#p1", "fizmig:1.7/ОПЛОТ#p0", "fizmig:1.7/ЦИТАДЕЛЬ#p0"], "seen": [1, 2, 3], "retrieve_ms": 789}, {"query": "композитор саундтрек Heroes III Роб Кинг Пол Энтони Ромеро Стив Бака", "version": "any", "added": ["fizmig:1.7#p1", "fizmig:1.7/СОПРЯЖЕНИЕ#p0", "fizmig:10.9/2._ТВИКИ_HD-МОДА#p1", "fizmig:1.7/ЗАМОК#p0", "hota_doc:en:factory/heroes#p0"], "seen": [2, 3, 9, 10], "retrieve_ms": 668}, {"query": "авторы музыки Heroes III музыка", "version": "any", "added": ["fizmig:10.8#p18", "fizmig:5.1/ПОЛУЧЕНИЕ_РЕСУРСОВ#p10", "hota_doc:en:campaign-editor#p2", "fizmig:1.6#p6", "fizmig:10.13#p0"], "seen": [1, 2, 3, 6], "retrieve_ms": 500}], "calls": [{"usage": {"input_tokens": 589, "output_tokens": 78, "cache_creation_input_tokens": 3215, "cache_read_input_tokens": 1937}, "ms": 2513, "cached": false, "stop_reason": "tool_use", "model": "claude-sonnet-5"}, {"usage": {"input_tokens": 436, "output_tokens": 55, "cache_creation_input_tokens": 1767, "cache_read_input_tokens": 4520}, "ms": 1731, "cached": false, "stop_reason": "tool_use", "model": "claude-sonnet-5"}, {"usage": {"input_tokens": 576, "output_tokens": 55, "cache_creation_input_tokens": 1908, "cache_read_input_tokens": 5811}, "ms": 1863, "cached": false, "stop_reason": "end_turn", "model": "claude-sonnet-5"}], "after": null, "guarded": null}, "judge": null},
+{"qid": "q143", "lang": "ru", "category": "no_answer", "split": "dev", "query": "Какая оценка у Heroes 3 на Metacritic?", "asked_version": null, "version": null, "hits": ["hota_doc:en:general-gameplay/adventure-map#p3", "hota_doc:en:general-gameplay/adventure-map#p4", "fizmig:10.8#p0", "hota_doc:en:factory/heroes#p0", "fizmig:10.10/ГЕРОИ#p6", "fizmig:10.10#p0", "fizmig:10.14#p0", "hota_doc:ru:introduction#p0", "hota_doc:en:introduction#p0", "fizmig:3.2/МЕСТЬ#t0"], "best_rerank": 0.0026, "retrieve_ms": 372, "gated": false, "answer": "NO_ANSWER  \nВ источниках нет сведений об оценке Heroes of Might and Magic III на Metacritic.", "refusal": true, "citations": [], "invalid_citations": [], "checkable": false, "quotes": [], "expect_found": null, "cited_relevant": null, "context_relevant": null, "gen": {"usage": {"input_tokens": 355, "output_tokens": 74, "cache_creation_input_tokens": 3024, "cache_read_input_tokens": 0}, "ms": 2327, "cached": false, "stop_reason": "tool_use", "model": "claude-sonnet-5"}, "second": null, "agent": {"route": "always", "searches": [{"query": "Heroes of Might and Magic III оценка Metacritic", "version": "any", "added": ["fizmig:10.10#p0", "fizmig:10.14#p0", "hota_doc:ru:introduction#p0", "hota_doc:en:introduction#p0", "fizmig:3.2/МЕСТЬ#t0"], "seen": [], "retrieve_ms": 756}], "calls": [{"usage": {"input_tokens": 529, "output_tokens": 52, "cache_creation_input_tokens": 2569, "cache_read_input_tokens": 1937}, "ms": 1631, "cached": false, "stop_reason": "end_turn", "model": "claude-sonnet-5"}], "after": null, "guarded": null}, "judge": null},
+{"qid": "q149", "lang": "ru", "category": "no_answer", "split": "dev", "query": "Как установить HotA на iPhone?", "asked_version": null, "version": "HotA", "hits": ["hota_doc:en:introduction#p0", "hota_doc:ru:introduction#p0", "fizmig:10.13#p28", "fizmig:10.6#p4", "fizmig:10.13#p0"], "best_rerank": 0.0276, "retrieve_ms": 395, "gated": false, "answer": "NO_ANSWER\nВ источниках нет сведений об установке HotA на iPhone.", "refusal": true, "citations": [], "invalid_citations": [], "checkable": false, "quotes": [], "expect_found": null, "cited_relevant": null, "context_relevant": null, "gen": {"usage": {"input_tokens": 430, "output_tokens": 46, "cache_creation_input_tokens": 3119, "cache_read_input_tokens": 0}, "ms": 1869, "cached": false, "stop_reason": "end_turn", "model": "claude-sonnet-5"}, "second": null, "agent": {"route": "always", "searches": [], "calls": [], "after": null, "guarded": null}, "judge": null},
+{"qid": "q151", "lang": "ru", "category": "no_answer", "split": "dev", "query": "Когда выходит Heroes of Might and Magic: Olden Era?", "asked_version": null, "version": null, "hits": ["fizmig:10.8#p18", "hota_doc:en:orignal-game-bug-fixing/fixes-not-persist-in-hdhd#p4", "fizmig:10.8#p0", "hota_doc:ru:introduction#p0", "fizmig:10.13#p0", "fizmig:10.9#p0", "fizmig:10.14#p0", "hota_doc:en:introduction#p0", "hota_doc:en:bulwark/hero-classes/elder#p0", "fizmig:10.10#p0"], "best_rerank": 0.0333, "retrieve_ms": 437, "gated": false, "answer": "NO_ANSWER  \nВ источниках нет сведений об игре Heroes of Might and Magic: Olden Era и дате её выхода.", "refusal": true, "citations": [], "invalid_citations": [], "checkable": false, "quotes": [], "expect_found": null, "cited_relevant": null, "context_relevant": null, "gen": {"usage": {"input_tokens": 577, "output_tokens": 73, "cache_creation_input_tokens": 2626, "cache_read_input_tokens": 0}, "ms": 3011, "cached": false, "stop_reason": "tool_use", "model": "claude-sonnet-5"}, "second": null, "agent": {"route": "always", "searches": [{"query": "Heroes of Might and Magic: Olden Era дата выхода", "version": "any", "added": ["fizmig:10.9#p0", "fizmig:10.14#p0", "hota_doc:en:introduction#p0", "hota_doc:en:bulwark/hero-classes/elder#p0", "fizmig:10.10#p0"], "seen": [1, 2, 3, 4], "retrieve_ms": 543}], "calls": [{"usage": {"input_tokens": 663, "output_tokens": 56, "cache_creation_input_tokens": 4536, "cache_read_input_tokens": 0}, "ms": 2922, "cached": false, "stop_reason": "end_turn", "model": "claude-sonnet-5"}], "after": null, "guarded": null}, "judge": null},
+{"qid": "q152", "lang": "ru", "category": "no_answer", "split": "dev", "query": "Что делает заклинание Небесный щит?", "asked_version": null, "version": null, "hits": ["card:spell:shield", "fizmig:2.2/ОГНЕННЫЙ_ЩИТ#p0", "fizmig:7.4#p16", "fizmig:4.1/Артефакты,_влияющие_на_магию_героя#t0:w0", "fizmig:2.2/ОГНЕННЫЙ_ЩИТ#p8", "card:hero:dargem#rule", "card:hero:dalton#links", "card:hero:nimbus#links", "card:hero:piquedram#links", "card:artifact:orb-of-the-firmament"], "best_rerank": 0.0477, "retrieve_ms": 486, "gated": false, "answer": "NO_ANSWER\nВ источниках нет заклинания «Небесный щит» и не указано, что это другое название Воздушного щита.", "refusal": true, "citations": [], "invalid_citations": [], "checkable": false, "quotes": [], "expect_found": null, "cited_relevant": null, "context_relevant": null, "gen": {"usage": {"input_tokens": 729, "output_tokens": 75, "cache_creation_input_tokens": 3062, "cache_read_input_tokens": 0}, "ms": 3248, "cached": true, "stop_reason": "tool_use", "model": "claude-sonnet-5"}, "second": null, "agent": {"route": "always", "searches": [{"query": "Небесный щит заклинание эффект", "version": "any", "added": ["card:hero:dargem#rule", "card:hero:dalton#links", "card:hero:nimbus#links", "card:hero:piquedram#links", "card:artifact:orb-of-the-firmament"], "seen": [1, 3], "retrieve_ms": 647}], "calls": [{"usage": {"input_tokens": 972, "output_tokens": 181, "cache_creation_input_tokens": 5584, "cache_read_input_tokens": 0}, "ms": 5857, "cached": true, "stop_reason": "end_turn", "model": "claude-sonnet-5"}], "after": null, "guarded": null}, "judge": null},
+{"qid": "q153", "lang": "ru", "category": "no_answer", "split": "dev", "query": "Кто был сценаристом кампаний Heroes 3?", "asked_version": null, "version": null, "hits": ["fizmig:1.7/ОПЛОТ#p0", "fizmig:1.7/ФАБРИКА#p0", "fizmig:1.7/ЦИТАДЕЛЬ#p0", "fizmig:1.7/БАШНЯ#p0", "fizmig:1.7/СОПРЯЖЕНИЕ#p0", "hota_doc:ru:campaign-editor#p0", "fizmig:10.1/ПРАВИЛА_ПЕРЕХОДА_ГЕРОЕВ_В_СЛЕДУЮЩИЙ_СЦЕНАРИЙ_КАМПАНИИ#p1", "fizmig:10.1/ПРАВИЛА_ПЕРЕХОДА_ГЕРОЕВ_В_СЛЕДУЮЩИЙ_СЦЕНАРИЙ_КАМПАНИИ#p0", "hota_doc:ru:campaign-editor#p1", "hota_doc:ru:campaign-editor#p2", "fizmig:10.8#p18", "fizmig:10.9#p0", "fizmig:1.7#p1", "fizmig:10.1/ПРАВИЛА_ПЕРЕХОДА_ГЕРОЕВ_В_СЛЕДУЮЩИЙ_СЦЕНАРИЙ_КАМПАНИИ#t0:w1", "fizmig:1.7#p0", "hota_doc:ru:hota-campaigns/forged-in-fire#p0", "hota_doc:ru:introduction#p0", "fizmig:10.10/ГЕРОИ#p0"], "best_rerank": 0.003, "retrieve_ms": 532, "gated": false, "answer": "NO_ANSWER  \nВ приведённых и найденных источниках нет сведений о сценаристе кампаний Heroes 3.", "refusal": true, "citations": [], "invalid_citations": [], "checkable": false, "quotes": [], "expect_found": null, "cited_relevant": null, "context_relevant": null, "gen": {"usage": {"input_tokens": 447, "output_tokens": 65, "cache_creation_input_tokens": 3437, "cache_read_input_tokens": 0}, "ms": 4022, "cached": false, "stop_reason": "tool_use", "model": "claude-sonnet-5"}, "second": null, "agent": {"route": "always", "searches": [{"query": "сценарист кампаний Heroes 3 кто написал сценарии кампаний", "version": "any", "added": ["hota_doc:ru:campaign-editor#p0", "fizmig:10.1/ПРАВИЛА_ПЕРЕХОДА_ГЕРОЕВ_В_СЛЕДУЮЩИЙ_СЦЕНАРИЙ_КАМПАНИИ#p1", "fizmig:10.1/ПРАВИЛА_ПЕРЕХОДА_ГЕРОЕВ_В_СЛЕДУЮЩИЙ_СЦЕНАРИЙ_КАМПАНИИ#p0", "hota_doc:ru:campaign-editor#p1", "hota_doc:ru:campaign-editor#p2"], "seen": [1], "retrieve_ms": 736}, {"query": "кампании Heroes III сценарий сценарист автор кампаний", "version": "SoD", "added": ["fizmig:10.8#p18", "fizmig:10.9#p0", "fizmig:1.7#p1", "fizmig:10.1/ПРАВИЛА_ПЕРЕХОДА_ГЕРОЕВ_В_СЛЕДУЮЩИЙ_СЦЕНАРИЙ_КАМПАНИИ#t0:w1", "fizmig:1.7#p0"], "seen": [3, 7, 8], "retrieve_ms": 598}, {"query": "разработчики Heroes III сценарии кампаний автор текстов кампаний", "version": "any", "added": ["hota_doc:ru:hota-campaigns/forged-in-fire#p0", "hota_doc:ru:introduction#p0", "fizmig:10.10/ГЕРОИ#p0"], "seen": [2, 6, 7, 8, 9], "retrieve_ms": 542}], "calls": [{"usage": {"input_tokens": 880, "output_tokens": 72, "cache_creation_input_tokens": 4809, "cache_read_input_tokens": 0}, "ms": 3885, "cached": false, "stop_reason": "tool_use", "model": "claude-sonnet-5"}, {"usage": {"input_tokens": 456, "output_tokens": 60, "cache_creation_input_tokens": 2757, "cache_read_input_tokens": 4520}, "ms": 3118, "cached": false, "stop_reason": "tool_use", "model": "claude-sonnet-5"}, {"usage": {"input_tokens": 477, "output_tokens": 53, "cache_creation_input_tokens": 1464, "cache_read_input_tokens": 7103}, "ms": 2883, "cached": false, "stop_reason": "end_turn", "model": "claude-sonnet-5"}], "after": null, "guarded": null}, "judge": null},
+{"qid": "q157", "lang": "ru", "category": "no_answer", "split": "dev", "query": "Какие ниндзя-юниты есть в Heroes 3?", "asked_version": null, "version": null, "hits": ["fizmig:3.5#t0:w0", "hota_doc:en:town-gameplay/fortress#p0", "fizmig:3.5#t0:w1", "fizmig:3.5#t0:w3", "hota_doc:en:factory/heroes#p0", "fizmig:3.1#p0", "card:hero:nymus#rule", "fizmig:3.4#p3", "fizmig:3.5#t0:w5", "fizmig:3.5#t0:w2"], "best_rerank": 0.0473, "retrieve_ms": 522, "gated": false, "answer": "NO_ANSWER  \nВ источниках нет ниндзя-юнитов или существ, названных ниндзя.", "refusal": true, "citations": [], "invalid_citations": [], "checkable": false, "quotes": [], "expect_found": null, "cited_relevant": null, "context_relevant": null, "gen": {"usage": {"input_tokens": 893, "output_tokens": 74, "cache_creation_input_tokens": 3572, "cache_read_input_tokens": 0}, "ms": 4265, "cached": true, "stop_reason": "tool_use", "model": "claude-sonnet-5"}, "second": null, "agent": {"route": "always", "searches": [{"query": "ниндзя-юниты: есть ли существо «ниндзя» и какие это юниты", "version": "any", "added": ["fizmig:3.1#p0", "card:hero:nymus#rule", "fizmig:3.4#p3", "fizmig:3.5#t0:w5", "fizmig:3.5#t0:w2"], "seen": [3, 4], "retrieve_ms": 546}], "calls": [{"usage": {"input_tokens": 1071, "output_tokens": 52, "cache_creation_input_tokens": 6240, "cache_read_input_tokens": 0}, "ms": 4796, "cached": true, "stop_reason": "end_turn", "model": "claude-sonnet-5"}], "after": null, "guarded": null}, "judge": null},
+{"qid": "q121", "lang": "en", "category": "multi_hop", "split": "dev", "query": "What speed do the creatures Edric specializes in have?", "asked_version": null, "version": null, "hits": ["card:hero:edric#rule", "card:hero:edric#links", "card:hero:edric", "fizmig:1.3/Специалисты_по_заклинаниям#p7", "fizmig:10.12#t2"], "best_rerank": 0.8065, "retrieve_ms": 574, "gated": false, "answer": "Griffins have speed 6, and Royal Griffins have speed 9. Edric’s creature-specialist bonus increases the speed of the specialized creature, including its upgrade, by 1; thus they have speed 7 and 10 respectively in his army. [1, 2]", "refusal": false, "citations": [1, 2], "invalid_citations": [], "checkable": true, "quotes": [{"n": 1, "text": "В общем виде бонус специализации по существу повышает скорость профильного существа в армии, включая улучшенное, на 1", "found": true}, {"n": 2, "text": "Грифон (Griffin) — Существа Замка: Существо: Грифон; Ур: 3; Урон мин.: 3; Урон макс.: 6; Атака: 8; Защита: 8; Здоровье: 25; Скорость: 6", "found": true}, {"n": 2, "text": "Королевский грифон (Royal Griffin) — Существа Замка: Существо: Королевский грифон; Ур: 3; Урон мин.: 3; Урон макс.: 6; Атака: 9; Защита: 9; Здоровье: 25; Скорость: 9", "found": true}], "expect_found": null, "cited_relevant": true, "context_relevant": true, "gen": {"usage": {"input_tokens": 638, "output_tokens": 464, "cache_creation_input_tokens": 3364, "cache_read_input_tokens": 0}, "ms": 11027, "cached": true, "stop_reason": "end_turn", "model": "claude-sonnet-5"}, "second": null, "agent": {"route": "always", "searches": [], "calls": [], "after": null, "guarded": null}, "judge": {"faithful": true, "unsupported": [], "correct": "correct", "mixes_versions": null, "declines": false, "comment": "The answer correctly derives Edric's army speeds as 7 for Griffins and 10 for Royal Griffins from their base speeds and the +1 specialization bonus.", "calls": [{"usage": {"input_tokens": 367, "output_tokens": 88, "cache_creation_input_tokens": 2817, "cache_read_input_tokens": 0}, "cached": true, "ms": 4169}]}},
+{"qid": "q123", "lang": "en", "category": "multi_hop", "split": "dev", "query": "How much health will an Archangel have if the hero wears the Ring of Life and the Vial of Lifeblood?", "asked_version": null, "version": null, "hits": ["card:creature:archangel", "fizmig:4.1/Артефакты,_влияющие_на_здоровье_существ#t0", "card:artifact:vial-of-lifeblood", "fizmig:10.5/АРТЕФАКТЫ#t0:w6", "fizmig:7.2/ЗАМОК#p6"], "best_rerank": 0.16, "retrieve_ms": 577, "gated": false, "answer": "An Archangel will have 253 health: 250 base health, +1 from the Ring of Life, and +2 from the Vial of Lifeblood. [1, 2, 3]", "refusal": false, "citations": [1, 2, 3], "invalid_citations": [], "checkable": true, "quotes": [{"n": 1, "text": "Здоровье: 250", "found": true}, {"n": 2, "text": "Кольцо жизни | 5000 | Кольцо | Малый | +1 к здоровью всех существ героя. Часть Эликсира жизни", "found": true}, {"n": 3, "text": "Свойства: +2 к здоровью всех существ героя. Часть Эликсира жизни", "found": true}], "expect_found": null, "cited_relevant": true, "context_relevant": true, "gen": {"usage": {"input_tokens": 788, "output_tokens": 172, "cache_creation_input_tokens": 3515, "cache_read_input_tokens": 0}, "ms": 4733, "cached": false, "stop_reason": "end_turn", "model": "claude-sonnet-5"}, "second": null, "agent": {"route": "always", "searches": [], "calls": [], "after": null, "guarded": null}, "judge": {"faithful": true, "unsupported": [], "correct": "correct", "mixes_versions": null, "declines": false, "comment": "The answer correctly adds the Archangel's 250 base health to the +1 and +2 artifact bonuses.", "calls": [{"usage": {"input_tokens": 269, "output_tokens": 117, "cache_creation_input_tokens": 894, "cache_read_input_tokens": 2261}, "cached": true, "ms": 3551}]}},
+{"qid": "q124", "lang": "en", "category": "multi_hop", "split": "dev", "query": "How many land movement points do the Equestrian's Gloves and the Boots of Speed give together in HotA?", "asked_version": "HotA", "version": "HotA", "hits": ["hota_doc:en:general-gameplay/artifacts#p0", "card:artifact:equestrian-s-gloves", "card:artifact:boots-of-speed", "hota_doc:en:extended-event-system/actions/hero-actions#p9", "card:artifact:wayfarer-s-boots"], "best_rerank": 0.9714, "retrieve_ms": 576, "gated": false, "answer": "Together, Equestrian’s Gloves and Boots of Speed give 600 land movement points in HotA (200 + 400). [1]", "refusal": false, "citations": [1], "invalid_citations": [], "checkable": true, "quotes": [{"n": 1, "text": "- Movement points given by Equestrian’s Gloves, are reduced from 300 to 200.", "found": true}, {"n": 1, "text": "- Movement points given by Boots of Speed, are reduced from 600 to 400.", "found": true}], "expect_found": null, "cited_relevant": false, "context_relevant": true, "gen": {"usage": {"input_tokens": 324, "output_tokens": 183, "cache_creation_input_tokens": 2857, "cache_read_input_tokens": 0}, "ms": 6504, "cached": true, "stop_reason": "end_turn", "model": "claude-sonnet-5"}, "second": null, "agent": {"route": "always", "searches": [], "calls": [], "after": null, "guarded": null}, "judge": {"faithful": true, "unsupported": [], "correct": "correct", "mixes_versions": false, "declines": false, "comment": "The answer correctly sums the HotA bonuses of 200 and 400 land movement points to 600.", "calls": [{"usage": {"input_tokens": 387, "output_tokens": 73, "cache_creation_input_tokens": 1919, "cache_read_input_tokens": 0}, "cached": true, "ms": 3244}]}},
+{"qid": "q131", "lang": "en", "category": "multi_hop", "split": "dev", "query": "How much mana does Andal's starting spell cost?", "asked_version": null, "version": null, "hits": ["card:hero:andal", "hota_doc:en:cove/heroes/andal#p0", "card:hero:andal#links", "hota_doc:en:objects-on-the-map/sea-objects/altar-of-mana#p0", "card:hero:andra#links"], "best_rerank": 0.2702, "retrieve_ms": 412, "gated": false, "answer": "Andal’s starting spell, Slow, costs 6 mana. [3]", "refusal": false, "citations": [3], "invalid_citations": [], "checkable": true, "quotes": [{"n": 3, "text": "Медлительность (Slow) — Магия земли: Заклинание: Медлительность*; Ур: 1; Тип: Б; Цена: 6", "found": true}], "expect_found": null, "cited_relevant": true, "context_relevant": true, "gen": {"usage": {"input_tokens": 498, "output_tokens": 169, "cache_creation_input_tokens": 3119, "cache_read_input_tokens": 0}, "ms": 4530, "cached": false, "stop_reason": "end_turn", "model": "claude-sonnet-5"}, "second": null, "agent": {"route": "always", "searches": [], "calls": [], "after": null, "guarded": null}, "judge": {"faithful": true, "unsupported": [], "correct": "correct", "mixes_versions": null, "declines": false, "comment": "The answer correctly identifies Andal's starting spell as Slow and gives its sourced cost of 6 mana.", "calls": [{"usage": {"input_tokens": 385, "output_tokens": 72, "cache_creation_input_tokens": 2324, "cache_read_input_tokens": 0}, "cached": true, "ms": 3344}]}},
+{"qid": "q136", "lang": "en", "category": "no_answer", "split": "dev", "query": "Who composed the music for Heroes of Might and Magic III?", "asked_version": null, "version": null, "hits": ["fizmig:10.14#p0", "fizmig:10.9#p0", "fizmig:10.10#p0", "hota_doc:en:introduction#p0", "fizmig:10.12#p0", "fizmig:10.12#p11", "fizmig:10.9/12._ПЛАГИН_SOD_SP_ДЛЯ_HD-МОДА#p0", "fizmig:10.8#p0", "hota_doc:ru:introduction#p0", "fizmig:1.7/ОПЛОТ#p0", "fizmig:1.7/ПРИЧАЛ#t0:w0", "fizmig:10.13#p0", "hota_doc:en:orignal-game-bug-fixing/fixes-not-persist-in-hdhd#p4", "fizmig:1.7/БАШНЯ#p0"], "best_rerank": 0.0055, "retrieve_ms": 396, "gated": false, "answer": "NO_ANSWER  \nThe sources do not state who composed the music for Heroes of Might and Magic III.", "refusal": true, "citations": [], "invalid_citations": [], "checkable": false, "quotes": [], "expect_found": null, "cited_relevant": null, "context_relevant": null, "gen": {"usage": {"input_tokens": 378, "output_tokens": 61, "cache_creation_input_tokens": 3004, "cache_read_input_tokens": 0}, "ms": 2900, "cached": false, "stop_reason": "tool_use", "model": "claude-sonnet-5"}, "second": null, "agent": {"route": "always", "searches": [{"query": "кто написал музыку Heroes of Might and Magic III композитор", "version": "any", "added": ["fizmig:10.12#p11", "fizmig:10.9/12._ПЛАГИН_SOD_SP_ДЛЯ_HD-МОДА#p0", "fizmig:10.8#p0", "hota_doc:ru:introduction#p0", "fizmig:1.7/ОПЛОТ#p0"], "seen": [1, 3, 4], "retrieve_ms": 552}, {"query": "Пол Ромеро композитор музыка Heroes of Might and Magic III", "version": "any", "added": ["fizmig:1.7/ПРИЧАЛ#t0:w0", "fizmig:10.13#p0", "hota_doc:en:orignal-game-bug-fixing/fixes-not-persist-in-hdhd#p4", "fizmig:1.7/БАШНЯ#p0"], "seen": [1, 3, 7, 8, 9], "retrieve_ms": 695}], "calls": [{"usage": {"input_tokens": 480, "output_tokens": 64, "cache_creation_input_tokens": 3075, "cache_read_input_tokens": 1937}, "ms": 3802, "cached": false, "stop_reason": "tool_use", "model": "claude-sonnet-5"}, {"usage": {"input_tokens": 729, "output_tokens": 48, "cache_creation_input_tokens": 2402, "cache_read_input_tokens": 4520}, "ms": 3508, "cached": false, "stop_reason": "end_turn", "model": "claude-sonnet-5"}], "after": null, "guarded": null}, "judge": null},
+{"qid": "q143", "lang": "en", "category": "no_answer", "split": "dev", "query": "What is Heroes 3's Metacritic score?", "asked_version": null, "version": null, "hits": ["fizmig:10.10/ГЕРОИ#p6", "fizmig:10.8#p0", "hota_doc:en:introduction#p0", "fizmig:10.9#p0", "fizmig:10.10/ГЕРОИ#p7", "fizmig:10.10#p0", "fizmig:3.2/МЕСТЬ#t0", "hota_doc:ru:introduction#p0", "fizmig:10.14#p0", "fizmig:10.13#p0"], "best_rerank": 0.0042, "retrieve_ms": 422, "gated": false, "answer": "NO_ANSWER  \nThe sources do not contain Heroes of Might and Magic III’s Metacritic score.", "refusal": true, "citations": [], "invalid_citations": [], "checkable": false, "quotes": [], "expect_found": null, "cited_relevant": null, "context_relevant": null, "gen": {"usage": {"input_tokens": 549, "output_tokens": 73, "cache_creation_input_tokens": 3179, "cache_read_input_tokens": 0}, "ms": 4101, "cached": false, "stop_reason": "tool_use", "model": "claude-sonnet-5"}, "second": null, "agent": {"route": "always", "searches": [{"query": "Heroes of Might and Magic III Metacritic score оценка Metacritic", "version": "any", "added": ["fizmig:10.10#p0", "fizmig:3.2/МЕСТЬ#t0", "hota_doc:ru:introduction#p0", "fizmig:10.14#p0", "fizmig:10.13#p0"], "seen": [3], "retrieve_ms": 667}], "calls": [{"usage": {"input_tokens": 395, "output_tokens": 48, "cache_creation_input_tokens": 1923, "cache_read_input_tokens": 3229}, "ms": 3016, "cached": false, "stop_reason": "end_turn", "model": "claude-sonnet-5"}], "after": null, "guarded": null}, "judge": null},
+{"qid": "q149", "lang": "en", "category": "no_answer", "split": "dev", "query": "How do you install HotA on an iPhone?", "asked_version": null, "version": "HotA", "hits": ["hota_doc:en:introduction#p0", "hota_doc:ru:introduction#p0", "fizmig:10.13#p27", "fizmig:10.13#p0", "fizmig:10.6#t1:w0"], "best_rerank": 0.0313, "retrieve_ms": 485, "gated": false, "answer": "NO_ANSWER  \nThe sources do not contain instructions for installing HotA on an iPhone.", "refusal": true, "citations": [], "invalid_citations": [], "checkable": false, "quotes": [], "expect_found": null, "cited_relevant": null, "context_relevant": null, "gen": {"usage": {"input_tokens": 433, "output_tokens": 79, "cache_creation_input_tokens": 3462, "cache_read_input_tokens": 0}, "ms": 3080, "cached": false, "stop_reason": "end_turn", "model": "claude-sonnet-5"}, "second": null, "agent": {"route": "always", "searches": [], "calls": [], "after": null, "guarded": null}, "judge": null},
+{"qid": "q151", "lang": "en", "category": "no_answer", "split": "dev", "query": "When does Heroes of Might and Magic: Olden Era come out?", "asked_version": null, "version": null, "hits": ["fizmig:10.9#p0", "hota_doc:en:introduction#p0", "hota_doc:ru:introduction#p0", "hota_doc:en:orignal-game-bug-fixing/fixes-not-persist-in-hdhd#p4", "fizmig:10.8#p18"], "best_rerank": 0.0262, "retrieve_ms": 357, "gated": false, "answer": "NO_ANSWER  \nThe sources do not contain any information about the release date of Heroes of Might and Magic: Olden Era.", "refusal": true, "citations": [], "invalid_citations": [], "checkable": false, "quotes": [], "expect_found": null, "cited_relevant": null, "context_relevant": null, "gen": {"usage": {"input_tokens": 503, "output_tokens": 85, "cache_creation_input_tokens": 2595, "cache_read_input_tokens": 0}, "ms": 3532, "cached": false, "stop_reason": "end_turn", "model": "claude-sonnet-5"}, "second": null, "agent": {"route": "always", "searches": [], "calls": [], "after": null, "guarded": null}, "judge": null},
+{"qid": "q152", "lang": "en", "category": "no_answer", "split": "dev", "query": "What does the Celestial Shield spell do?", "asked_version": null, "version": null, "hits": ["card:spell:shield", "hota_doc:en:bulwark/heroes/dalton#p0", "hota_doc:en:bulwark/spells#p0", "card:artifact:helm-of-heavenly-enlightenment", "card:artifact:thunder-helmet", "hota_doc:en:general-gameplay/spells#p1", "card:spell:air-shield", "card:spell:fire-shield", "fizmig:7.4#p16", "card:artifact:sentinel-s-shield"], "best_rerank": 0.016, "retrieve_ms": 420, "gated": false, "answer": "NO_ANSWER  \nThe sources do not contain a spell named “Celestial Shield”; they only describe Shield, Air Shield, and Fire Shield.", "refusal": true, "citations": [], "invalid_citations": [], "checkable": false, "quotes": [], "expect_found": null, "cited_relevant": null, "context_relevant": null, "gen": {"usage": {"input_tokens": 497, "output_tokens": 72, "cache_creation_input_tokens": 2896, "cache_read_input_tokens": 0}, "ms": 3515, "cached": true, "stop_reason": "tool_use", "model": "claude-sonnet-5"}, "second": null, "agent": {"route": "always", "searches": [{"query": "Celestial Shield spell: exact entity and effect", "version": "any", "added": ["hota_doc:en:general-gameplay/spells#p1", "card:spell:air-shield", "card:spell:fire-shield", "fizmig:7.4#p16", "card:artifact:sentinel-s-shield"], "seen": [1, 2, 3, 4], "retrieve_ms": 421}], "calls": [{"usage": {"input_tokens": 484, "output_tokens": 59, "cache_creation_input_tokens": 2505, "cache_read_input_tokens": 1937}, "ms": 3525, "cached": true, "stop_reason": "end_turn", "model": "claude-sonnet-5"}], "after": null, "guarded": null}, "judge": null},
+{"qid": "q153", "lang": "en", "category": "no_answer", "split": "dev", "query": "Who wrote the Heroes 3 campaign scripts?", "asked_version": null, "version": null, "hits": ["fizmig:10.10/ГЕРОИ#p6", "fizmig:1.7/ОПЛОТ#p0", "hota_doc:en:introduction#p0", "hota_doc:ru:introduction#p0", "fizmig:10.10/ГЕРОИ#p0", "fizmig:10.1/ПРАВИЛА_ПЕРЕХОДА_ГЕРОЕВ_В_СЛЕДУЮЩИЙ_СЦЕНАРИЙ_КАМПАНИИ#p1", "hota_doc:ru:campaign-editor#p0", "fizmig:10.1/ПРАВИЛА_ПЕРЕХОДА_ГЕРОЕВ_В_СЛЕДУЮЩИЙ_СЦЕНАРИЙ_КАМПАНИИ#p0", "hota_doc:ru:campaign-editor#p1", "fizmig:1.7/ФАБРИКА#p0"], "best_rerank": 0.002, "retrieve_ms": 372, "gated": false, "answer": "NO_ANSWER  \nThe sources do not state who wrote the Heroes III campaign scripts.", "refusal": true, "citations": [], "invalid_citations": [], "checkable": false, "quotes": [], "expect_found": null, "cited_relevant": null, "context_relevant": null, "gen": {"usage": {"input_tokens": 504, "output_tokens": 74, "cache_creation_input_tokens": 3349, "cache_read_input_tokens": 0}, "ms": 3428, "cached": false, "stop_reason": "tool_use", "model": "claude-sonnet-5"}, "second": null, "agent": {"route": "always", "searches": [{"query": "автор сценариев кампаний Heroes III кто писал сценарии кампаний", "version": "any", "added": ["fizmig:10.1/ПРАВИЛА_ПЕРЕХОДА_ГЕРОЕВ_В_СЛЕДУЮЩИЙ_СЦЕНАРИЙ_КАМПАНИИ#p1", "hota_doc:ru:campaign-editor#p0", "fizmig:10.1/ПРАВИЛА_ПЕРЕХОДА_ГЕРОЕВ_В_СЛЕДУЮЩИЙ_СЦЕНАРИЙ_КАМПАНИИ#p0", "hota_doc:ru:campaign-editor#p1", "fizmig:1.7/ФАБРИКА#p0"], "seen": [2], "retrieve_ms": 561}], "calls": [{"usage": {"input_tokens": 358, "output_tokens": 43, "cache_creation_input_tokens": 2201, "cache_read_input_tokens": 3229}, "ms": 2652, "cached": false, "stop_reason": "end_turn", "model": "claude-sonnet-5"}], "after": null, "guarded": null}, "judge": null},
+{"qid": "q157", "lang": "en", "category": "no_answer", "split": "dev", "query": "Which ninja units are there in Heroes 3?", "asked_version": null, "version": null, "hits": ["hota_doc:en:town-gameplay/fortress#p0", "fizmig:10.10/ГЕРОИ#p6", "hota_doc:en:town-gameplay/dungeon#p0", "fizmig:10.10/ГЕРОИ#p4", "hota_doc:en:factory/heroes#p0", "fizmig:10.10/ГЕРОИ#p7", "card:creature:nix", "card:hero:neia", "fizmig:3.1#p0", "fizmig:3.1/Существа_Некрополиса#p0"], "best_rerank": 0.0087, "retrieve_ms": 343, "gated": false, "answer": "NO_ANSWER  \nThe sources do not mention any units called “ninja” or identify any Heroes III units as ninja units.", "refusal": true, "citations": [], "invalid_citations": [], "checkable": false, "quotes": [], "expect_found": null, "cited_relevant": null, "context_relevant": null, "gen": {"usage": {"input_tokens": 433, "output_tokens": 64, "cache_creation_input_tokens": 2466, "cache_read_input_tokens": 0}, "ms": 3528, "cached": true, "stop_reason": "tool_use", "model": "claude-sonnet-5"}, "second": null, "agent": {"route": "always", "searches": [{"query": "ниндзя существа Heroes 3", "version": "any", "added": ["fizmig:10.10/ГЕРОИ#p7", "card:creature:nix", "card:hero:neia", "fizmig:3.1#p0", "fizmig:3.1/Существа_Некрополиса#p0"], "seen": [], "retrieve_ms": 533}], "calls": [{"usage": {"input_tokens": 420, "output_tokens": 55, "cache_creation_input_tokens": 2631, "cache_read_input_tokens": 1937}, "ms": 3298, "cached": true, "stop_reason": "end_turn", "model": "claude-sonnet-5"}], "after": null, "guarded": null}, "judge": null}
+ ]
+}

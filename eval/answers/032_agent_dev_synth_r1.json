@@ -1,0 +1,308 @@
+{
+ "format": 1,
+ "name": "agent_dev_synth_r1",
+ "created_at": "2026-10-26T02:43:45+00:00",
+ "elapsed_s": 259.4,
+ "git": {
+  "commit": "5385f78b989a",
+  "dirty": false
+ },
+ "setup": {
+  "chunking": {
+   "variant": "struct_full_cards_rule_cards",
+   "file": "data/chunks/22bd564cd4bf.jsonl"
+  },
+  "retriever": "query:slang+typos+ellipsis+tiers:all>hybrid:dense+sparse:snowball[ru]+entities>versions:detect+filter+boost:0.05>rerank:bge-reranker-v2-m3@20+rrf:1>dedup:0.5@10",
+  "retrieval": {
+   "top_k": 5,
+   "mode": "hybrid",
+   "analyzer": "snowball",
+   "candidates": 100,
+   "rrf_k": 60,
+   "sparse_langs": [
+    "ru"
+   ],
+   "bm25": {
+    "k1": 1.2,
+    "b": 0.75
+   },
+   "entity_lists": true,
+   "entity_k": 5,
+   "entity_weight": 1.0,
+   "entity_types": [
+    "creature",
+    "hero",
+    "artifact",
+    "spell",
+    "skill",
+    "map_object",
+    "town",
+    "building"
+   ],
+   "entity_common_share": 0.02,
+   "entities_file": "data/normalized/entities.jsonl",
+   "query": {
+    "slang": "configs/slang.yaml",
+    "fuzzy": {
+     "limits": [
+      [
+       5,
+       1
+      ],
+      [
+       9,
+       2
+      ]
+     ]
+    },
+    "ellipsis": true,
+    "tiers": true,
+    "rewrite": "all"
+   },
+   "reranker": "bge-reranker-v2-m3",
+   "rerank_depth": 20,
+   "rerank_weight": 1.0,
+   "dedup": {
+    "threshold": 0.5
+   },
+   "versions": {
+    "detect": true,
+    "filter": true,
+    "boost": 0.05,
+    "field": "versions",
+    "cut": true,
+    "patterns": {
+     "SoD": [
+      "\\bSoD\\b",
+      "Shadow of Death",
+      "Дыхани[еяю] [Сс]мерти",
+      "\\bсод[еу]?\\b",
+      "\\bшадоу\\b",
+      "\\bв оригинал[еа]\\b",
+      "оригинальн\\w+ (?:игр|верси|геро)",
+      "\\bRoE\\b",
+      "Возрождени\\w+ Эрафии",
+      "\\bванил+\\w*"
+     ],
+     "HotA": [
+      "\\bHotA\\b",
+      "Horn of the Abyss",
+      "\\bХот[аеуыо]\\b",
+      "Рог[аеу]? [Бб]ездны",
+      "\\bхотк\\w*"
+     ]
+    }
+   }
+  },
+  "generator": {
+   "model": "claude-sonnet-5",
+   "max_tokens": 2048,
+   "effort": "low",
+   "refuse_below": null,
+   "second_chance": {
+    "enabled": false,
+    "sources": 10,
+    "search": true
+   }
+  },
+  "judge": null,
+  "prompts_sha256": "98bb4af78d06c759c44beeab7784e3c15db3dea0f8b68042e36e7ad5fb8475ce",
+  "agent_sha256": "abdab46b447dab900b1d8d00e0fa63ee48cf57d8cb82b4e7798831ae1465895a",
+  "golden": {
+   "file": "eval/golden/synthetic.yaml",
+   "sha256": "c9115b08d7cbce615ae92b1baf8284a6356c84fbe1e928f85212101d1f34951e"
+  }
+ },
+ "eval": {
+  "set": "synthetic",
+  "version_cut": true,
+  "split": "dev",
+  "langs": [
+   "ru"
+  ],
+  "questions": 30,
+  "versions": "query",
+  "only": null,
+  "gate": null,
+  "sources": 5,
+  "second_chance": null,
+  "agent": {
+   "route": "always",
+   "guard": false,
+   "searches": 3,
+   "per_search": 5,
+   "multi_hop": [
+    "специализ|speciali[sz]|specialty",
+    "стартов|starting",
+    "преобразовател|skeleton transformer",
+    "в городе, где|town (that|where)"
+   ]
+  }
+ },
+ "summary": {
+  "ru": {
+   "answerable": {
+    "n": 30,
+    "false_refusal": 0.0,
+    "correct": null,
+    "partial": null,
+    "incorrect": null,
+    "faithful": null,
+    "inexact": null,
+    "checkable": 1.0,
+    "invalid_citation": 0.0,
+    "cited_relevant": 1.0,
+    "context_relevant": 1.0,
+    "mixes_versions": null,
+    "expect_found": 0.833,
+    "quoted": 1.0,
+    "quotes_found": 0.955,
+    "second_ran": 0,
+    "second_answered": 0,
+    "agent_ran": 30,
+    "agent_searched": 1,
+    "searches": 1,
+    "agent_guarded": 0,
+    "agent_answered_after": 0,
+    "n_versioned": 0,
+    "judge_errors": 0
+   },
+   "by_category": {
+    "spec_creature": {
+     "n": 17,
+     "false_refusal": 0.0,
+     "correct": null,
+     "partial": null,
+     "incorrect": null,
+     "faithful": null,
+     "inexact": null,
+     "checkable": 1.0,
+     "invalid_citation": 0.0,
+     "cited_relevant": 1.0,
+     "context_relevant": 1.0,
+     "mixes_versions": null,
+     "expect_found": 0.706,
+     "quoted": 1.0,
+     "quotes_found": 0.939,
+     "second_ran": 0,
+     "second_answered": 0,
+     "agent_ran": 17,
+     "agent_searched": 0,
+     "searches": 0,
+     "agent_guarded": 0,
+     "agent_answered_after": 0,
+     "n_versioned": 0,
+     "judge_errors": 0
+    },
+    "spec_spell": {
+     "n": 13,
+     "false_refusal": 0.0,
+     "correct": null,
+     "partial": null,
+     "incorrect": null,
+     "faithful": null,
+     "inexact": null,
+     "checkable": 1.0,
+     "invalid_citation": 0.0,
+     "cited_relevant": 1.0,
+     "context_relevant": 1.0,
+     "mixes_versions": null,
+     "expect_found": 1.0,
+     "quoted": 1.0,
+     "quotes_found": 1.0,
+     "second_ran": 0,
+     "second_answered": 0,
+     "agent_ran": 13,
+     "agent_searched": 1,
+     "searches": 1,
+     "agent_guarded": 0,
+     "agent_answered_after": 0,
+     "n_versioned": 0,
+     "judge_errors": 0
+    }
+   },
+   "no_answer": {
+    "n": 0,
+    "refused": null,
+    "gated": null,
+    "declined_unmarked": null,
+    "faithful": null,
+    "second_ran": 0,
+    "second_answered": 0,
+    "agent_ran": 0,
+    "agent_searched": 0,
+    "searches": 0,
+    "agent_guarded": 0,
+    "agent_answered_after": 0
+   },
+   "generator": {
+    "calls": 31,
+    "cached": 0,
+    "input_tokens": 18953,
+    "output_tokens": 9313,
+    "cache_creation_input_tokens": 106713,
+    "cache_read_input_tokens": 3229,
+    "cost_usd": 0.3985,
+    "p50_ms": 7489,
+    "p95_ms": 12236
+   },
+   "judge": {
+    "calls": 0,
+    "cached": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cost_usd": null,
+    "p50_ms": null,
+    "p95_ms": null
+   },
+   "timing": {
+    "n": 30,
+    "p50_ms": 7573,
+    "p95_ms": 12236,
+    "p50_total_ms": 8148,
+    "p95_total_ms": 12796,
+    "cost_per_answer": 0.01328,
+    "second_ran": 0,
+    "second_share": 0.0,
+    "second_ms": null,
+    "second_cost_usd": 0.0,
+    "agent_share": 1.0,
+    "searched_share": 0.033
+   }
+  }
+ },
+ "results": [
+{"qid": "s003", "lang": "ru", "category": "spec_creature", "split": "dev", "query": "Какая скорость у существ, на которых специализируется Аджит?", "asked_version": null, "version": null, "hits": ["card:hero:ajit#rule", "card:hero:ajit#links", "card:hero:ajit", "fizmig:1.3/Специалисты_по_заклинаниям#p6", "fizmig:1.3/Специалисты_по_заклинаниям#p7"], "best_rerank": 0.9818, "retrieve_ms": 990, "gated": false, "answer": "Бехолдеры имеют скорость 6, а улучшенные Зловещие глаза — 8: специализация Аджита повышает скорость профильного существа, включая улучшенное, на 1. [1, 2]", "refusal": false, "citations": [1, 2], "invalid_citations": [], "checkable": true, "quotes": [{"n": 1, "text": "В общем виде бонус специализации по существу повышает скорость профильного существа в армии, включая улучшенное, на 1", "found": true}, {"n": 2, "text": "Бехолдер; Ур: 3; Урон мин.: 3; Урон макс.: 5; Атака: 9; Защита: 7; Здоровье: 22; Скорость: 5", "found": true}, {"n": 2, "text": "Зловещий глаз (Evil Eye) — Существа Темницы: Существо: Зловещий глаз (Созерцатель); Ур: 3; Урон мин.: 3; Урон макс.: 5; Атака: 10; Защита: 8; Здоровье: 22; Скорость: 7", "found": true}], "expect_found": true, "cited_relevant": true, "context_relevant": true, "gen": {"usage": {"input_tokens": 762, "output_tokens": 367, "cache_creation_input_tokens": 3247, "cache_read_input_tokens": 0}, "ms": 10321, "cached": false, "stop_reason": "end_turn", "model": "claude-sonnet-5"}, "second": null, "agent": {"route": "always", "searches": [], "calls": [], "after": null, "guarded": null}, "judge": null},
+{"qid": "s005", "lang": "ru", "category": "spec_creature", "split": "dev", "query": "Какая скорость у существ, на которых специализируется Борагус?", "asked_version": null, "version": null, "hits": ["card:hero:boragus#rule", "card:hero:boragus#links", "card:hero:boragus", "fizmig:1.3/Специалисты_по_заклинаниям#p6", "fizmig:3.2/Скорость_существ_и_влияние_на_запас_хода_героя#p0"], "best_rerank": 0.9886, "retrieve_ms": 531, "gated": false, "answer": "Огр имеет скорость 4, огр-маг — 5. [2]", "refusal": false, "citations": [2], "invalid_citations": [], "checkable": true, "quotes": [{"n": 2, "text": "Огр (Ogre) — Существа Цитадели: Существо: Огр; Ур: 4; Урон мин.: 6; Урон макс.: 12; Атака: 13; Защита: 7; Здоровье: 40; Скорость: 4; Прирост: 4; Золото: 300; Ресурсы: -; Способности: -; AI value: 416", "found": true}, {"n": 2, "text": "Огр-маг (Ogre Mage) — Существа Цитадели: Существо: Огр-маг; Ур: 4; Урон мин.: 6; Урон макс.: 12; Атака: 13; Защита: 7; Здоровье: 60; Скорость: 5; Прирост: 4; Золото: 400; Ресурсы: Жажда крови (3); AI value: 672", "found": false}], "expect_found": false, "cited_relevant": true, "context_relevant": true, "gen": {"usage": {"input_tokens": 477, "output_tokens": 360, "cache_creation_input_tokens": 3284, "cache_read_input_tokens": 0}, "ms": 7617, "cached": false, "stop_reason": "end_turn", "model": "claude-sonnet-5"}, "second": null, "agent": {"route": "always", "searches": [], "calls": [], "after": null, "guarded": null}, "judge": null},
+{"qid": "s014", "lang": "ru", "category": "spec_creature", "split": "dev", "query": "Какая скорость у существ, на которых специализируется Крейле?", "asked_version": null, "version": null, "hits": ["card:hero:creyle#rule", "card:hero:creyle", "card:hero:creyle#links", "fizmig:1.3/Специалисты_по_заклинаниям#p6", "card:hero:xeron#rule"], "best_rerank": 0.9774, "retrieve_ms": 596, "gated": false, "answer": "Мамонт имеет скорость 5, Боевой мамонт — 6; специализация Крейле увеличивает скорость обоих на 1. [2, 3]", "refusal": false, "citations": [2, 3], "invalid_citations": [], "checkable": true, "quotes": [{"n": 2, "text": "Увеличивает скорость Мамонтов и Боевых Мамонтов на 1", "found": true}, {"n": 3, "text": "Мамонт; Ур: 6; Урон мин.: 14; Урон макс.: 20; Атака: 12; Защита: 16; Здоровье: 120; Скорость: 5", "found": true}, {"n": 3, "text": "Боевой мамонт; Ур: 6; Урон мин.: 14; Урон макс.: 20; Атака: 14; Защита: 18; Здоровье: 135; Скорость: 6", "found": true}], "expect_found": false, "cited_relevant": true, "context_relevant": true, "gen": {"usage": {"input_tokens": 818, "output_tokens": 241, "cache_creation_input_tokens": 3418, "cache_read_input_tokens": 0}, "ms": 5902, "cached": false, "stop_reason": "end_turn", "model": "claude-sonnet-5"}, "second": null, "agent": {"route": "always", "searches": [], "calls": [], "after": null, "guarded": null}, "judge": null},
+{"qid": "s017", "lang": "ru", "category": "spec_creature", "split": "dev", "query": "Какая скорость у существ, на которых специализируется Дуин?", "asked_version": null, "version": null, "hits": ["card:hero:dhuin#rule", "card:hero:dhuin#links", "card:hero:dhuin", "fizmig:1.7/КРОНВЕРК#p0", "fizmig:1.3/Специалисты_по_заклинаниям#p6"], "best_rerank": 0.9812, "retrieve_ms": 540, "gated": false, "answer": "У Дуина скорость Снежных эльфов — 7, Стальных эльфов — 8: его специализация увеличивает их скорость на 1. [2, 3]", "refusal": false, "citations": [2, 3], "invalid_citations": [], "checkable": true, "quotes": [{"n": 2, "text": "Снежный Эльф (Snow Elf) — Существа Кронверка: Существо: Снежный эльф; Ур: 3; Урон мин.: 4; Урон макс.: 6; Атака: 9; Защита: 8; Здоровье: 21; Скорость: 6", "found": true}, {"n": 2, "text": "Стальной Эльф (Steel Elf) — Существа Кронверка: Существо: Стальной эльф; Ур: 3; Урон мин.: 4; Урон макс.: 6; Атака: 9; Защита: 10; Здоровье: 24; Скорость: 7", "found": true}, {"n": 3, "text": "Специализация: Снежные Эльфы. Увеличивает скорость Снежных и Стальных Эльфов на 1", "found": true}], "expect_found": true, "cited_relevant": true, "context_relevant": true, "gen": {"usage": {"input_tokens": 723, "output_tokens": 411, "cache_creation_input_tokens": 3570, "cache_read_input_tokens": 0}, "ms": 10056, "cached": false, "stop_reason": "end_turn", "model": "claude-sonnet-5"}, "second": null, "agent": {"route": "always", "searches": [], "calls": [], "after": null, "guarded": null}, "judge": null},
+{"qid": "s018", "lang": "ru", "category": "spec_creature", "split": "dev", "query": "Какая скорость у существ, на которых специализируется Дрэйкон?", "asked_version": null, "version": null, "hits": ["card:hero:drakon-fortress#rule", "card:hero:drakon-fortress#links", "card:hero:drakon-fortress", "card:hero:dracon#links", "card:hero:xeron#rule"], "best_rerank": 0.9788, "retrieve_ms": 666, "gated": false, "answer": "В армии Дрэйкона скорость гнолла — 5, гнолла-мародёра — 6: специализация повышает скорость профильного существа, включая улучшенное, на 1. [1, 2]", "refusal": false, "citations": [1, 2], "invalid_citations": [], "checkable": true, "quotes": [{"n": 1, "text": "В общем виде бонус специализации по существу повышает скорость профильного существа в армии, включая улучшенное, на 1", "found": true}, {"n": 2, "text": "Гнолл (Gnoll) — Существа Крепости: Существо: Гнолл; Ур: 1; Урон мин.: 2; Урон макс.: 3; Атака: 3; Защита: 5; Здоровье: 6; Скорость: 4", "found": true}, {"n": 2, "text": "Гнолл-мародёр (Gnoll Marauder) — Существа Крепости: Существо: Гнолл-мародёр; Ур: 1; Урон мин.: 2; Урон макс.: 3; Атака: 4; Защита: 6; Здоровье: 6; Скорость: 5", "found": true}], "expect_found": true, "cited_relevant": true, "context_relevant": true, "gen": {"usage": {"input_tokens": 865, "output_tokens": 413, "cache_creation_input_tokens": 3595, "cache_read_input_tokens": 0}, "ms": 8994, "cached": false, "stop_reason": "end_turn", "model": "claude-sonnet-5"}, "second": null, "agent": {"route": "always", "searches": [], "calls": [], "after": null, "guarded": null}, "judge": null},
+{"qid": "s026", "lang": "ru", "category": "spec_creature", "split": "dev", "query": "Какая скорость у существ, на которых специализируется Инхам?", "asked_version": null, "version": null, "hits": ["card:hero:ingham#rule", "card:hero:ingham#links", "card:hero:ingham", "fizmig:1.3/Специалисты_по_заклинаниям#p6", "fizmig:1.3/Специалисты_по_заклинаниям#p7"], "best_rerank": 0.9864, "retrieve_ms": 575, "gated": false, "answer": "Монах у Инхама имеет скорость 6, а улучшенный Фанатик — 8: специализация повышает скорость профильного существа, включая улучшенное, на 1. [1, 2]", "refusal": false, "citations": [1, 2], "invalid_citations": [], "checkable": true, "quotes": [{"n": 1, "text": "В общем виде бонус специализации по существу повышает скорость профильного существа в армии, включая улучшенное, на 1", "found": true}, {"n": 2, "text": "Монах (Monk) — Существа Замка: Существо: Монах; Ур: 5; Урон мин.: 10; Урон макс.: 12; Атака: 12; Защита: 7; Здоровье: 30; Скорость: 5", "found": true}, {"n": 2, "text": "Фанатик (Zealot) — Существа Замка: Существо: Фанатик; Ур: 5; Урон мин.: 10; Урон макс.: 12; Атака: 12; Защита: 10; Здоровье: 30; Скорость: 7", "found": true}], "expect_found": true, "cited_relevant": true, "context_relevant": true, "gen": {"usage": {"input_tokens": 789, "output_tokens": 361, "cache_creation_input_tokens": 3496, "cache_read_input_tokens": 0}, "ms": 10293, "cached": false, "stop_reason": "end_turn", "model": "claude-sonnet-5"}, "second": null, "agent": {"route": "always", "searches": [], "calls": [], "after": null, "guarded": null}, "judge": null},
+{"qid": "s027", "lang": "ru", "category": "spec_creature", "split": "dev", "query": "Какая скорость у существ, на которых специализируется Иона?", "asked_version": null, "version": null, "hits": ["card:hero:iona#rule", "card:hero:iona#links", "card:hero:iona", "fizmig:1.3/Специалисты_по_заклинаниям#p6", "card:hero:xeron#rule"], "best_rerank": 0.9797, "retrieve_ms": 560, "gated": false, "answer": "У Ионы джинн имеет скорость 8, а верховный джинн — 12: специализация повышает скорость профильных существ на 1. [1, 2]", "refusal": false, "citations": [1, 2], "invalid_citations": [], "checkable": true, "quotes": [{"n": 1, "text": "[SoD] Общим бонусом для специализаций по существам является повышение скорости на 1, а также атаки и защиты на 5% за каждый уровень героя, кратный уровню профильного существа", "found": true}, {"n": 2, "text": "Джинн (Genie) — Существа Башни: Существо: Джинн; Ур: 5; Урон мин.: 13; Урон макс.: 16; Атака: 12; Защита: 12; Здоровье: 40; Скорость: 7; Прирост: 3; Золото: 550; Ресурсы: -; Способности: Полёт, Ненависть к ифритам; AI value: 884", "found": true}, {"n": 2, "text": "Верховный джинн (Master Genie) — Существа Башни: Существо: Верховный джинн (Мастер-джинн); Ур: 5; Урон мин.: 13; Урон макс.: 16; Атака: 12; Защита: 12; Здоровье: 40; Скорость: 11; Прирост: 3; Золото: 600; Ресурсы: -; Способности: Полёт, Ненависть к ифритам, Случайная магия (3); AI value: 942", "found": true}], "expect_found": true, "cited_relevant": true, "context_relevant": true, "gen": {"usage": {"input_tokens": 698, "output_tokens": 558, "cache_creation_input_tokens": 3687, "cache_read_input_tokens": 0}, "ms": 12236, "cached": false, "stop_reason": "end_turn", "model": "claude-sonnet-5"}, "second": null, "agent": {"route": "always", "searches": [], "calls": [], "after": null, "guarded": null}, "judge": null},
+{"qid": "s028", "lang": "ru", "category": "spec_creature", "split": "dev", "query": "Какая скорость у существ, на которых специализируется Ивор?", "asked_version": null, "version": null, "hits": ["card:hero:ivor#rule", "card:hero:ivor#links", "card:hero:ivor", "fizmig:1.3/Специалисты_по_заклинаниям#p6", "fizmig:7.1/ОПЛОТ#p2"], "best_rerank": 0.9854, "retrieve_ms": 601, "gated": false, "answer": "Лесной эльф у Ивора имеет скорость 7, а Благородный эльф — 8: специализация повышает скорость профильного существа, включая улучшенное, на 1. [1, 2]", "refusal": false, "citations": [1, 2], "invalid_citations": [], "checkable": true, "quotes": [{"n": 1, "text": "В общем виде бонус специализации по существу повышает скорость профильного существа в армии, включая улучшенное, на 1", "found": true}, {"n": 2, "text": "Лесной эльф (Wood Elf) — Существа Оплота: Существо: Лесной эльф; Ур: 3; Урон мин.: 3; Урон макс.: 5; Атака: 9; Защита: 5; Здоровье: 15; Скорость: 6", "found": true}, {"n": 2, "text": "Благородный эльф (Grand Elf) — Существа Оплота: Существо: Благородный эльф (Великий эльф); Ур: 3; Урон мин.: 3; Урон макс.: 5; Атака: 9; Защита: 5; Здоровье: 15; Скорость: 7", "found": true}], "expect_found": true, "cited_relevant": true, "context_relevant": true, "gen": {"usage": {"input_tokens": 560, "output_tokens": 404, "cache_creation_input_tokens": 3462, "cache_read_input_tokens": 0}, "ms": 10361, "cached": false, "stop_reason": "end_turn", "model": "claude-sonnet-5"}, "second": null, "agent": {"route": "always", "searches": [], "calls": [], "after": null, "guarded": null}, "judge": null},
+{"qid": "s031", "lang": "ru", "category": "spec_creature", "split": "dev", "query": "Какая скорость у существ, на которых специализируется Крив?", "asked_version": null, "version": null, "hits": ["card:hero:kriv#rule", "hota_doc:ru:bulwark/heroes/kriv#p0", "card:hero:kriv#links", "fizmig:1.3/Специалисты_по_заклинаниям#p6", "fizmig:3.2/Скорость_существ_и_влияние_на_запас_хода_героя#p0"], "best_rerank": 0.9827, "retrieve_ms": 520, "gated": false, "answer": "Шаман — 5, Великий шаман — 6. [3]", "refusal": false, "citations": [3], "invalid_citations": [], "checkable": true, "quotes": [{"n": 3, "text": "Шаман (Shaman) — Существа Кронверка: Существо: Шаман; Ур: 5; Урон мин.: 11; Урон макс.: 13; Атака: 11; Защита: 8; Здоровье: 35; Скорость: 5; Прирост: 3; Золото: 450; Ресурсы: -; Способности: Стрельба (12), Воздушный щит (3); AI value: 685", "found": true}, {"n": 3, "text": "Великий Шаман (Great Shaman) — Существа Кронверка: Существо: Великий шаман; Ур: 5; Урон мин.: 11; Урон макс.: 13; Атака: 12; Защита: 11; Здоровье: 35; Скорость: 6; Прирост: 3; Золото: 600; Ресурсы: -; Способности: Стрельба (24), Воздушный щит (3), 20% Замораживание; AI value: 818", "found": true}], "expect_found": false, "cited_relevant": true, "context_relevant": true, "gen": {"usage": {"input_tokens": 766, "output_tokens": 372, "cache_creation_input_tokens": 3116, "cache_read_input_tokens": 0}, "ms": 9980, "cached": false, "stop_reason": "end_turn", "model": "claude-sonnet-5"}, "second": null, "agent": {"route": "always", "searches": [], "calls": [], "after": null, "guarded": null}, "judge": null},
+{"qid": "s032", "lang": "ru", "category": "spec_creature", "split": "dev", "query": "Какая скорость у существ, на которых специализируется Кинр?", "asked_version": null, "version": null, "hits": ["card:hero:kynr#rule", "hota_doc:ru:bulwark/heroes/kynr#p0", "card:hero:kynr#links", "fizmig:1.7/КРОНВЕРК#t0:w1", "fizmig:1.3/Специалисты_по_заклинаниям#p6"], "best_rerank": 0.9764, "retrieve_ms": 589, "gated": false, "answer": "Базовая скорость кобольда — 3, кобольда-старшины — 5. [3]  \nКинр увеличивает скорость обоих на 1: в его армии она составляет 4 и 6 соответственно. [2, 3]", "refusal": false, "citations": [2, 3], "invalid_citations": [], "checkable": true, "quotes": [{"n": 2, "text": "Увеличивает скорость Кобольдов и Кобольдов-Старшин на 1, а их атаку и защиту на 10% за каждый уровень героя (с округлением вверх).", "found": true}, {"n": 3, "text": "Кобольд (Kobold) — Существа Кронверка: Существо: Кобольд; Ур: 1; Урон мин.: 1; Урон макс.: 2; Атака: 3; Защита: 4; Здоровье: 8; Скорость: 3; Прирост: 15; Золото: 40; Ресурсы: -; Способности: Приносит золото; AI value: 54", "found": true}, {"n": 3, "text": "Кобольд-Старшина (Kobold Foreman) — Существа Кронверка: Существо: Кобольд-старшина; Ур: 1; Урон мин.: 1; Урон макс.: 2; Атака: 5; Защита: 6; Здоровье: 8; Скорость: 5; Прирост: 15; Золото: 60; Ресурсы: -; Способности: Приносит золото; AI value: 84", "found": true}], "expect_found": true, "cited_relevant": true, "context_relevant": true, "gen": {"usage": {"input_tokens": 556, "output_tokens": 592, "cache_creation_input_tokens": 3866, "cache_read_input_tokens": 0}, "ms": 12796, "cached": false, "stop_reason": "end_turn", "model": "claude-sonnet-5"}, "second": null, "agent": {"route": "always", "searches": [], "calls": [], "after": null, "guarded": null}, "judge": null},
+{"qid": "s037", "lang": "ru", "category": "spec_creature", "split": "dev", "query": "Какая скорость у существ, на которых специализируется Рашка?", "asked_version": null, "version": null, "hits": ["card:hero:rashka#rule", "card:hero:rashka#links", "card:hero:rashka", "fizmig:1.3/Специалисты_по_заклинаниям#p6", "fizmig:1.3/Специалисты_по_заклинаниям#p7"], "best_rerank": 0.973, "retrieve_ms": 578, "gated": false, "answer": "Ифрит у Рашки имеет скорость 10, а ифрит-султан — 14: специализация повышает скорость профильного существа, включая улучшенное, на 1. Это одинаково в SoD и HotA. [1, 2]", "refusal": false, "citations": [1, 2], "invalid_citations": [], "checkable": true, "quotes": [{"n": 1, "text": "В общем виде бонус специализации по существу повышает скорость профильного существа в армии, включая улучшенное, на 1", "found": true}, {"n": 1, "text": "[SoD] Общим бонусом для специализаций по существам является повышение скорости на 1", "found": true}, {"n": 2, "text": "Ифрит (Efreet) — Существа Инферно: Существо: Ифрит; Ур: 6; Урон мин.: 16; Урон макс.: 24; Атака: 16; Защита: 12; Здоровье: 90; Скорость: 9", "found": true}, {"n": 2, "text": "Ифрит-султан (Efreet Sultan) — Существа Инферно: Существо: Ифрит-султан (Султан-ифрит); Ур: 6; Урон мин.: 16; Урон макс.: 24; Атака: 16; Защита: 14; Здоровье: 90; Скорость: 13", "found": true}], "expect_found": true, "cited_relevant": true, "context_relevant": true, "gen": {"usage": {"input_tokens": 428, "output_tokens": 438, "cache_creation_input_tokens": 3718, "cache_read_input_tokens": 0}, "ms": 10045, "cached": false, "stop_reason": "end_turn", "model": "claude-sonnet-5"}, "second": null, "agent": {"route": "always", "searches": [], "calls": [], "after": null, "guarded": null}, "judge": null},
+{"qid": "s039", "lang": "ru", "category": "spec_creature", "split": "dev", "query": "Какая скорость у существ, на которых специализируется Шакти?", "asked_version": null, "version": null, "hits": ["card:hero:shakti#rule", "card:hero:shakti#links", "card:hero:shakti", "fizmig:7.1/ТЕМНИЦА#p6", "fizmig:1.3/Специалисты_по_заклинаниям#p6"], "best_rerank": 0.9776, "retrieve_ms": 569, "gated": false, "answer": "У Шакти троглодит имеет скорость 5, а троглодит-охотник — 6: его специализация повышает скорость профильного существа, включая улучшенное, на 1. Это одинаково в SoD и HotA. [1, 2]", "refusal": false, "citations": [1, 2], "invalid_citations": [], "checkable": true, "quotes": [{"n": 1, "text": "[SoD] Общим бонусом для специализаций по существам является повышение скорости на 1", "found": true}, {"n": 1, "text": "В общем виде бонус специализации по существу повышает скорость профильного существа в армии, включая улучшенное, на 1", "found": true}, {"n": 2, "text": "Троглодит (Troglodyte) — Существа Темницы: Существо: Троглодит; Ур: 1; Урон мин.: 1; Урон макс.: 3; Атака: 4; Защита: 3; Здоровье: 5; Скорость: 4", "found": true}, {"n": 2, "text": "Троглодит-охотник (Infernal Troglodyte) — Существа Темницы: Существо: Троглодит-охотник (Адский троглодит); Ур: 1; Урон мин.: 1; Урон макс.: 3; Атака: 5; Защита: 4; Здоровье: 6; Скорость: 5", "found": true}], "expect_found": true, "cited_relevant": true, "context_relevant": true, "gen": {"usage": {"input_tokens": 443, "output_tokens": 468, "cache_creation_input_tokens": 3431, "cache_read_input_tokens": 0}, "ms": 10851, "cached": false, "stop_reason": "end_turn", "model": "claude-sonnet-5"}, "second": null, "agent": {"route": "always", "searches": [], "calls": [], "after": null, "guarded": null}, "judge": null},
+{"qid": "s046", "lang": "ru", "category": "spec_creature", "split": "dev", "query": "Какая скорость у существ, на которых специализируется Тарк?", "asked_version": null, "version": null, "hits": ["card:hero:tark#rule", "hota_doc:ru:cove/heroes/tark#p0", "card:hero:tark#links", "fizmig:1.3/Специалисты_по_заклинаниям#p6", "card:hero:terek#rule"], "best_rerank": 0.9746, "retrieve_ms": 618, "gated": false, "answer": "Никс — скорость 6, Никс-воин — скорость 7. [1]", "refusal": false, "citations": [1], "invalid_citations": [], "checkable": true, "quotes": [{"n": 1, "text": "Никс (Nix) — Существа Причала: Существо: Никс; Ур: 6; Урон мин.: 18; Урон макс.: 22; Атака: 13; Защита: 16; Здоровье: 80; Скорость: 6; Прирост: 2; Золото: 1000; Ресурсы: -; Способности: Игнорирует 30% атаки; AI value: 1415", "found": false}, {"n": 1, "text": "Никс-Воин (Nix Warrior) — Существа Причала: Существо: Никс-воин; Ур: 6; Урон мин.: 18; Урон макс.: 22; Атака: 14; Защита: 17; Здоровье: 90; Скорость: 7; Прирост: 2; Золото: 1300; Ресурсы: -; Способности: Игнорирует 60% атаки; AI value: 2116", "found": false}], "expect_found": false, "cited_relevant": true, "context_relevant": true, "gen": {"usage": {"input_tokens": 662, "output_tokens": 348, "cache_creation_input_tokens": 3410, "cache_read_input_tokens": 0}, "ms": 7279, "cached": false, "stop_reason": "end_turn", "model": "claude-sonnet-5"}, "second": null, "agent": {"route": "always", "searches": [], "calls": [], "after": null, "guarded": null}, "judge": null},
+{"qid": "s048", "lang": "ru", "category": "spec_creature", "split": "dev", "query": "Какая скорость у существ, на которых специализируется Теодор?", "asked_version": null, "version": null, "hits": ["card:hero:theodorus#rule", "card:hero:theodorus#links", "card:hero:theodorus", "card:hero:xeron#rule", "fizmig:1.3/Специалисты_по_заклинаниям#p6"], "best_rerank": 0.9791, "retrieve_ms": 610, "gated": false, "answer": "У Теодора Маг имеет скорость 6, а Архимаг — 8: специализация повышает скорость профильного существа, включая улучшенное, на 1. [1, 2]", "refusal": false, "citations": [1, 2], "invalid_citations": [], "checkable": true, "quotes": [{"n": 1, "text": "В общем виде бонус специализации по существу повышает скорость профильного существа в армии, включая улучшенное, на 1", "found": true}, {"n": 2, "text": "Маг (Mage) — Существа Башни: Существо: Маг; Ур: 4; Урон мин.: 7; Урон макс.: 9; Атака: 11; Защита: 8; Здоровье: 25; Скорость: 5; Прирост: 4; Золото: 350; Ресурсы: -; Способности: Стрельба (24), Нет штрафа в ближнем бою, Нет штрафа при стрельбе через стены, Цена магии -2; AI value: 570", "found": true}, {"n": 2, "text": "Архимаг (Arch Mage) — Существа Башни: Существо: Архимаг; Ур: 4; Урон мин.: 7; Урон макс.: 9; Атака: 12; Защита: 9; Здоровье: 30; Скорость: 7; Прирост: 4; Золото: 450; Ресурсы: -; Способности: Стрельба (24), Нет штрафа в ближнем бою, Нет штрафа при стрельбе через стены, Цена магии -2; AI value: 680", "found": true}], "expect_found": true, "cited_relevant": true, "context_relevant": true, "gen": {"usage": {"input_tokens": 840, "output_tokens": 504, "cache_creation_input_tokens": 3628, "cache_read_input_tokens": 0}, "ms": 11822, "cached": false, "stop_reason": "end_turn", "model": "claude-sonnet-5"}, "second": null, "agent": {"route": "always", "searches": [], "calls": [], "after": null, "guarded": null}, "judge": null},
+{"qid": "s049", "lang": "ru", "category": "spec_creature", "split": "dev", "query": "Какая скорость у существ, на которых специализируется Тодд?", "asked_version": null, "version": null, "hits": ["card:hero:todd#rule", "card:hero:todd#links", "card:hero:todd", "fizmig:1.3/Специалисты_по_заклинаниям#p6", "card:hero:xeron#rule"], "best_rerank": 0.9847, "retrieve_ms": 633, "gated": false, "answer": "В HotA базовая скорость Автоматона — 8, Автоматона-Часового — 9; специализация Тодда увеличивает скорость обоих на 1, то есть в его армии они имеют скорость 9 и 10 соответственно. [2, 3]", "refusal": false, "citations": [2, 3], "invalid_citations": [], "checkable": true, "quotes": [{"n": 2, "text": "Автоматон (Automaton) — Существа Фабрики: Существо: Автоматон; Ур: 4; Урон мин.: 7; Урон макс.: 7; Атака: 12; Защита: 10; Здоровье: 30; Скорость: 8; Прирост: 5; Золото: 350; Ресурсы: -; Способности: Широкое существо, Механическое существо, Взрыв при гибели (1); AI value: 669", "found": true}, {"n": 2, "text": "Автоматон-Часовой (Sentinel Automaton) — Существа Фабрики: Существо: Автоматон-часовой; Ур: 4; Урон мин.: 9; Урон макс.: 9; Атака: 12; Защита: 10; Здоровье: 30; Скорость: 9; Прирост: 5; Золото: 450; Ресурсы: -; Способности: Широкое существо, Механическое существо, Взрыв при гибели (1), Безответность; AI value: 947", "found": true}, {"n": 3, "text": "- Специализация: Автоматоны. Увеличивает скорость Автоматонов и Автоматонов-Часовых на 1, а их атаку и защиту на 20% за каждые 4 уровня героя (с округлением вверх).", "found": true}], "expect_found": true, "cited_relevant": true, "context_relevant": true, "gen": {"usage": {"input_tokens": 463, "output_tokens": 516, "cache_creation_input_tokens": 4000, "cache_read_input_tokens": 0}, "ms": 10322, "cached": false, "stop_reason": "end_turn", "model": "claude-sonnet-5"}, "second": null, "agent": {"route": "always", "searches": [], "calls": [], "after": null, "guarded": null}, "judge": null},
+{"qid": "s051", "lang": "ru", "category": "spec_creature", "split": "dev", "query": "Какая скорость у существ, на которых специализируется Тирис?", "asked_version": null, "version": null, "hits": ["card:hero:tyris#rule", "card:hero:tyris#links", "fizmig:7.2/ЗАМОК#p5", "card:hero:tyris", "fizmig:7.1/ЗАМОК#p4"], "best_rerank": 0.9845, "retrieve_ms": 609, "gated": false, "answer": "Кавалерист: скорость 7; Чемпион: скорость 9. [2]", "refusal": false, "citations": [2], "invalid_citations": [], "checkable": true, "quotes": [{"n": 2, "text": "Кавалерист (Cavalier) — Существа Замка: Существо: Кавалерист; Ур: 6; Урон мин.: 15; Урон макс.: 25; Атака: 15; Защита: 15; Здоровье: 100; Скорость: 7; Прирост: 2; Золото: 1000; Ресурсы: -; Способности: Кавалерийский бонус, Широкое существо; AI value: 1946", "found": true}, {"n": 2, "text": "Чемпион (Champion) — Существа Замка: Существо: Чемпион; Ур: 6; Урон мин.: 20; Урон макс.: 25; Атака: 16; Защита: 16; Здоровье: 100; Скорость: 9; Прирост: 2; Золото: 1200; Ресурсы: -; Способности: Кавалерийский бонус, Широкое существо; AI value: 2100", "found": true}], "expect_found": false, "cited_relevant": true, "context_relevant": true, "gen": {"usage": {"input_tokens": 449, "output_tokens": 360, "cache_creation_input_tokens": 3541, "cache_read_input_tokens": 0}, "ms": 7573, "cached": false, "stop_reason": "end_turn", "model": "claude-sonnet-5"}, "second": null, "agent": {"route": "always", "searches": [], "calls": [], "after": null, "guarded": null}, "judge": null},
+{"qid": "s055", "lang": "ru", "category": "spec_creature", "split": "dev", "query": "Какая скорость у существ, на которых специализируется Вистан?", "asked_version": null, "version": null, "hits": ["card:hero:wystan#rule", "card:hero:wystan", "card:hero:wystan#links", "fizmig:1.3/Специалисты_по_заклинаниям#p6", "fizmig:1.3/Специалисты_по_заклинаниям#p7"], "best_rerank": 0.9837, "retrieve_ms": 565, "gated": false, "answer": "У Вистана ящер имеет скорость 5, а ящер-воин — 6: их базовая скорость 4 и 5 соответственно, а специализация по существам повышает скорость на 1. [1, 3]", "refusal": false, "citations": [1, 3], "invalid_citations": [], "checkable": true, "quotes": [{"n": 1, "text": "Общим бонусом для специализаций по существам является повышение скорости на 1", "found": true}, {"n": 3, "text": "Ящер (Lizardman) — Существа Крепости: Существо: Ящер; Ур: 2; Урон мин.: 2; Урон макс.: 3; Атака: 5; Защита: 6; Здоровье: 14; Скорость: 4", "found": true}, {"n": 3, "text": "Ящер-воин (Lizard Warrior) — Существа Крепости: Существо: Ящер-воин; Ур: 2; Урон мин.: 2; Урон макс.: 5; Атака: 6; Защита: 8; Здоровье: 15; Скорость: 5", "found": true}], "expect_found": true, "cited_relevant": true, "context_relevant": true, "gen": {"usage": {"input_tokens": 633, "output_tokens": 395, "cache_creation_input_tokens": 3461, "cache_read_input_tokens": 0}, "ms": 10254, "cached": false, "stop_reason": "end_turn", "model": "claude-sonnet-5"}, "second": null, "agent": {"route": "always", "searches": [], "calls": [], "after": null, "guarded": null}, "judge": null},
+{"qid": "s058", "lang": "ru", "category": "spec_spell", "split": "dev", "query": "Сколько маны стоит заклинание, на котором специализируется Анаин?", "asked_version": null, "version": null, "hits": ["card:hero:aenain#links", "card:hero:aenain#rule", "card:hero:aenain", "fizmig:10.10/СПЕЦИАЛИЗАЦИИ#p7", "fizmig:1.3/Специалисты_по_заклинаниям#p3"], "best_rerank": 0.9426, "retrieve_ms": 656, "gated": false, "answer": "Заклинание «Разрушающий луч», на котором специализируется Анаин, стоит 10 маны. [1, 3]", "refusal": false, "citations": [1, 3], "invalid_citations": [], "checkable": true, "quotes": [{"n": 1, "text": "Разрушающий луч (Disrupting Ray) — Магия воздуха: Заклинание: Разрушающий луч; Ур: 2; Тип: Б; Цена: 10; Д: -", "found": true}, {"n": 3, "text": "Специализация: Разрушающий луч", "found": true}], "expect_found": true, "cited_relevant": true, "context_relevant": true, "gen": {"usage": {"input_tokens": 577, "output_tokens": 169, "cache_creation_input_tokens": 3090, "cache_read_input_tokens": 0}, "ms": 5269, "cached": false, "stop_reason": "end_turn", "model": "claude-sonnet-5"}, "second": null, "agent": {"route": "always", "searches": [], "calls": [], "after": null, "guarded": null}, "judge": null},
+{"qid": "s068", "lang": "ru", "category": "spec_spell", "split": "dev", "query": "Сколько маны стоит заклинание, на котором специализируется Короний?", "asked_version": null, "version": null, "hits": ["card:hero:coronius", "card:hero:coronius#rule", "card:hero:coronius#links", "fizmig:1.8#p9", "fizmig:9.3#p8"], "best_rerank": 0.7032, "retrieve_ms": 504, "gated": false, "answer": "Заклинание «Палач», на котором специализируется Короний, стоит 16 маны. [3]", "refusal": false, "citations": [3], "invalid_citations": [], "checkable": true, "quotes": [{"n": 3, "text": "Палач (Slayer) — Магия огня: Палач Убийца | 4 | Б | 16 | СМ", "found": true}], "expect_found": true, "cited_relevant": true, "context_relevant": true, "gen": {"usage": {"input_tokens": 420, "output_tokens": 176, "cache_creation_input_tokens": 3450, "cache_read_input_tokens": 0}, "ms": 4953, "cached": false, "stop_reason": "end_turn", "model": "claude-sonnet-5"}, "second": null, "agent": {"route": "always", "searches": [], "calls": [], "after": null, "guarded": null}, "judge": null},
+{"qid": "s072", "lang": "ru", "category": "spec_spell", "split": "dev", "query": "Сколько маны стоит заклинание, на котором специализируется Даргем?", "asked_version": null, "version": null, "hits": ["card:hero:dargem", "card:hero:dargem#rule", "card:hero:dargem#links", "fizmig:1.8#p9", "fizmig:1.7/ПРИЧАЛ#t0:w4"], "best_rerank": 0.9536, "retrieve_ms": 627, "gated": false, "answer": "Заклинание «Воздушный щит», на котором специализируется Даргем, стоит 12 маны. [3]", "refusal": false, "citations": [3], "invalid_citations": [], "checkable": true, "quotes": [{"n": 3, "text": "Воздушный щит (Air Shield) — Магия воздуха: Воздушный щит | 3 | Б | 12 | СМ", "found": true}], "expect_found": true, "cited_relevant": true, "context_relevant": true, "gen": {"usage": {"input_tokens": 714, "output_tokens": 169, "cache_creation_input_tokens": 3628, "cache_read_input_tokens": 0}, "ms": 5619, "cached": false, "stop_reason": "end_turn", "model": "claude-sonnet-5"}, "second": null, "agent": {"route": "always", "searches": [], "calls": [], "after": null, "guarded": null}, "judge": null},
+{"qid": "s077", "lang": "ru", "category": "spec_spell", "split": "dev", "query": "Сколько маны стоит заклинание, на котором специализируется Интей?", "asked_version": null, "version": null, "hits": ["card:hero:inteus#links", "card:hero:inteus#rule", "card:hero:inteus", "fizmig:1.8#p9", "card:hero:ingham#links"], "best_rerank": 0.9075, "retrieve_ms": 643, "gated": false, "answer": "Заклинание «Жажда крови», на котором специализируется Интей, стоит 5 маны. [1, 3]", "refusal": false, "citations": [1, 3], "invalid_citations": [], "checkable": true, "quotes": [{"n": 1, "text": "Жажда крови (Bloodlust) — Магия огня: Заклинание: Жажда крови; Ур: 1; Тип: Б; Цена: 5", "found": true}, {"n": 3, "text": "Специализация: Жажда крови", "found": true}], "expect_found": true, "cited_relevant": true, "context_relevant": true, "gen": {"usage": {"input_tokens": 692, "output_tokens": 152, "cache_creation_input_tokens": 3749, "cache_read_input_tokens": 0}, "ms": 4601, "cached": false, "stop_reason": "end_turn", "model": "claude-sonnet-5"}, "second": null, "agent": {"route": "always", "searches": [], "calls": [], "after": null, "guarded": null}, "judge": null},
+{"qid": "s079", "lang": "ru", "category": "spec_spell", "split": "dev", "query": "Сколько маны стоит заклинание, на котором специализируется Лабета?", "asked_version": null, "version": null, "hits": ["card:hero:labetha#rule", "card:hero:labetha#links", "card:hero:labetha", "fizmig:1.8#p9", "fizmig:9.3#p8"], "best_rerank": 0.9456, "retrieve_ms": 663, "gated": false, "answer": "Заклинание «Каменная кожа», на котором специализируется Лабета, стоит 5 маны. [2]", "refusal": false, "citations": [2], "invalid_citations": [], "checkable": true, "quotes": [{"n": 2, "text": "Каменная кожа (Stone Skin) — Магия земли: Заклинание: Каменная кожа; Ур: 1; Тип: Б; Цена: 5; Д: СМ", "found": true}], "expect_found": true, "cited_relevant": true, "context_relevant": true, "gen": {"usage": {"input_tokens": 705, "output_tokens": 137, "cache_creation_input_tokens": 3046, "cache_read_input_tokens": 0}, "ms": 5259, "cached": false, "stop_reason": "end_turn", "model": "claude-sonnet-5"}, "second": null, "agent": {"route": "always", "searches": [], "calls": [], "after": null, "guarded": null}, "judge": null},
+{"qid": "s080", "lang": "ru", "category": "spec_spell", "split": "dev", "query": "Сколько маны стоит заклинание, на котором специализируется Лойнис?", "asked_version": null, "version": null, "hits": ["card:hero:loynis#rule", "card:hero:loynis", "card:hero:loynis#links", "fizmig:1.8#p9", "card:hero:halon#links"], "best_rerank": 0.8511, "retrieve_ms": 634, "gated": false, "answer": "Заклинание Молитва, на котором специализируется Лойнис, стоит 16 маны. [2, 3]", "refusal": false, "citations": [2, 3], "invalid_citations": [], "checkable": true, "quotes": [{"n": 2, "text": "Специализация: Молитва", "found": true}, {"n": 3, "text": "Молитва (Prayer) — Магия воды: Молитва | 4 | Б | 16 | СМ | Выбор цели: дружественное существо.", "found": true}], "expect_found": true, "cited_relevant": true, "context_relevant": true, "gen": {"usage": {"input_tokens": 420, "output_tokens": 126, "cache_creation_input_tokens": 3611, "cache_read_input_tokens": 0}, "ms": 4395, "cached": false, "stop_reason": "end_turn", "model": "claude-sonnet-5"}, "second": null, "agent": {"route": "always", "searches": [], "calls": [], "after": null, "guarded": null}, "judge": null},
+{"qid": "s082", "lang": "ru", "category": "spec_spell", "split": "dev", "query": "Сколько маны стоит заклинание, на котором специализируется Манфред?", "asked_version": null, "version": null, "hits": ["card:hero:manfred", "card:hero:manfred#rule", "card:hero:manfred#links", "fizmig:1.3/Специалисты_по_заклинаниям#t0:w6", "fizmig:1.8#p9"], "best_rerank": 0.9491, "retrieve_ms": 554, "gated": false, "answer": "Заклинание «Огненный шар», на котором специализируется Манфред, стоит 15 маны. [3]", "refusal": false, "citations": [3], "invalid_citations": [], "checkable": true, "quotes": [{"n": 3, "text": "Огненный шар (Fireball) — Магия огня: Огненный шар* (ударное) | 3 | Б | 15 | - | Выбор цели: область поля боя диаметром 3.", "found": true}], "expect_found": true, "cited_relevant": true, "context_relevant": true, "gen": {"usage": {"input_tokens": 507, "output_tokens": 225, "cache_creation_input_tokens": 3176, "cache_read_input_tokens": 0}, "ms": 7489, "cached": false, "stop_reason": "end_turn", "model": "claude-sonnet-5"}, "second": null, "agent": {"route": "always", "searches": [], "calls": [], "after": null, "guarded": null}, "judge": null},
+{"qid": "s086", "lang": "ru", "category": "spec_spell", "split": "dev", "query": "Сколько маны стоит заклинание, на котором специализируется Септиенна?", "asked_version": null, "version": null, "hits": ["card:hero:septienna#links", "card:hero:septienna#rule", "card:hero:septienna", "fizmig:1.8#p9", "card:hero:sephinroth#links"], "best_rerank": 0.9799, "retrieve_ms": 672, "gated": false, "answer": "Заклинание «Волна смерти», на котором специализируется Септиенна, стоит 10 маны. [1, 3]", "refusal": false, "citations": [1, 3], "invalid_citations": [], "checkable": true, "quotes": [{"n": 1, "text": "Волна смерти (Death Ripple) — Магия земли: Заклинание: Волна смерти* (ударное); Ур: 2; Тип: Б; Цена: 10; Д: -;", "found": true}, {"n": 3, "text": "Специализация: Волна смерти; Заклинание: Волна смерти;", "found": true}], "expect_found": true, "cited_relevant": true, "context_relevant": true, "gen": {"usage": {"input_tokens": 512, "output_tokens": 153, "cache_creation_input_tokens": 3632, "cache_read_input_tokens": 0}, "ms": 4815, "cached": false, "stop_reason": "end_turn", "model": "claude-sonnet-5"}, "second": null, "agent": {"route": "always", "searches": [], "calls": [], "after": null, "guarded": null}, "judge": null},
+{"qid": "s088", "lang": "ru", "category": "spec_spell", "split": "dev", "query": "Сколько маны стоит заклинание, на котором специализируется Солмир?", "asked_version": null, "version": null, "hits": ["card:hero:solmyr", "card:hero:solmyr#rule", "card:hero:solmyr#links", "fizmig:1.8#p9", "card:hero:rosic#links"], "best_rerank": 0.8981, "retrieve_ms": 641, "gated": false, "answer": "Заклинание «Цепная молния», на котором специализируется Солмир, стоит 24 маны. [3]", "refusal": false, "citations": [3], "invalid_citations": [], "checkable": true, "quotes": [{"n": 3, "text": "Цепная молния (Chain Lightning) — Магия воздуха: Цепная молния* (ударное) (магия молнии) | 4 | Б | 24 | - |", "found": true}], "expect_found": true, "cited_relevant": true, "context_relevant": true, "gen": {"usage": {"input_tokens": 711, "output_tokens": 148, "cache_creation_input_tokens": 3335, "cache_read_input_tokens": 0}, "ms": 4730, "cached": false, "stop_reason": "end_turn", "model": "claude-sonnet-5"}, "second": null, "agent": {"route": "always", "searches": [], "calls": [], "after": null, "guarded": null}, "judge": null},
+{"qid": "s089", "lang": "ru", "category": "spec_spell", "split": "dev", "query": "Сколько маны стоит заклинание, на котором специализируется Терек?", "asked_version": null, "version": null, "hits": ["card:hero:terek#links", "card:hero:terek#rule", "card:hero:terek", "fizmig:1.8#p9", "card:hero:rosic#links"], "best_rerank": 0.7983, "retrieve_ms": 627, "gated": false, "answer": "Заклинание Ускорение, на котором специализируется Терек, стоит 6 маны. [1, 3]", "refusal": false, "citations": [1, 3], "invalid_citations": [], "checkable": true, "quotes": [{"n": 1, "text": "Ускорение (Haste) — Магия воздуха: Заклинание: Ускорение; Ур: 1; Тип: Б; Цена: 6; Д: СМ", "found": true}, {"n": 3, "text": "Имя героя: Терек; Специализация: Ускорение; Заклинание: Ускорение", "found": true}], "expect_found": true, "cited_relevant": true, "context_relevant": true, "gen": {"usage": {"input_tokens": 439, "output_tokens": 147, "cache_creation_input_tokens": 3358, "cache_read_input_tokens": 0}, "ms": 4690, "cached": false, "stop_reason": "end_turn", "model": "claude-sonnet-5"}, "second": null, "agent": {"route": "always", "searches": [], "calls": [], "after": null, "guarded": null}, "judge": null},
+{"qid": "s090", "lang": "ru", "category": "spec_spell", "split": "dev", "query": "Сколько маны стоит заклинание, на котором специализируется Тант?", "asked_version": null, "version": null, "hits": ["card:hero:thant", "card:hero:thant#rule", "card:hero:thant#links", "fizmig:1.8#p9", "fizmig:9.3#p8"], "best_rerank": 0.8311, "retrieve_ms": 611, "gated": false, "answer": "Заклинание «Поднять мертвецов», на котором специализируется Тант, стоит 15 маны. [3]", "refusal": false, "citations": [3], "invalid_citations": [], "checkable": true, "quotes": [{"n": 3, "text": "Поднять мертвецов (Animate Dead) — Магия земли: Поднять мертвецов* Оживление мертвецов | 3 | Б | 15 | - | Выбор цели: труп дружественного существа или дружественный отряд, в котором убито хотя бы 1 существо.", "found": true}], "expect_found": true, "cited_relevant": true, "context_relevant": true, "gen": {"usage": {"input_tokens": 437, "output_tokens": 179, "cache_creation_input_tokens": 3393, "cache_read_input_tokens": 0}, "ms": 5406, "cached": false, "stop_reason": "end_turn", "model": "claude-sonnet-5"}, "second": null, "agent": {"route": "always", "searches": [], "calls": [], "after": null, "guarded": null}, "judge": null},
+{"qid": "s092", "lang": "ru", "category": "spec_spell", "split": "dev", "query": "Сколько маны стоит заклинание, на котором специализируется Виктория?", "asked_version": null, "version": null, "hits": ["card:hero:victoria", "card:hero:victoria#rule", "card:hero:victoria#links", "card:hero:rosic#links", "fizmig:1.8#p9", "fizmig:7.3/МИННОЕ_ПОЛЕ_БАШНИ#p0", "fizmig:9.3#p8", "fizmig:3.1/Существа_Оплота#p0", "fizmig:2.1/Магия_огня#p3", "fizmig:5.4/НАКЛАДНЫЕ_ЛАНДШАФТЫ#p4"], "best_rerank": 0.8353, "retrieve_ms": 600, "gated": false, "answer": "Заклинание «Минное поле», на котором специализируется Виктория, стоит 18 маны. [3]", "refusal": false, "citations": [3], "invalid_citations": [], "checkable": true, "quotes": [{"n": 3, "text": "Минное поле (Land Mine) — Магия огня: Минное поле* (ударное) | 3 | Б | 18 | - | Мгновенное.", "found": true}], "expect_found": true, "cited_relevant": true, "context_relevant": true, "gen": {"usage": {"input_tokens": 826, "output_tokens": 174, "cache_creation_input_tokens": 3305, "cache_read_input_tokens": 0}, "ms": 6961, "cached": false, "stop_reason": "tool_use", "model": "claude-sonnet-5"}, "second": null, "agent": {"route": "always", "searches": [{"query": "Минное поле стоимость маны заклинания", "version": "HotA", "added": ["fizmig:7.3/МИННОЕ_ПОЛЕ_БАШНИ#p0", "fizmig:9.3#p8", "fizmig:3.1/Существа_Оплота#p0", "fizmig:2.1/Магия_огня#p3", "fizmig:5.4/НАКЛАДНЫЕ_ЛАНДШАФТЫ#p4"], "seen": [2], "retrieve_ms": 643}], "calls": [{"usage": {"input_tokens": 514, "output_tokens": 111, "cache_creation_input_tokens": 2188, "cache_read_input_tokens": 3229}, "ms": 3723, "cached": false, "stop_reason": "end_turn", "model": "claude-sonnet-5"}], "after": null, "guarded": null}, "judge": null},
+{"qid": "s096", "lang": "ru", "category": "spec_spell", "split": "dev", "query": "Сколько маны стоит заклинание, на котором специализируется Зилар?", "asked_version": null, "version": null, "hits": ["card:hero:zilare", "card:hero:zilare#rule", "card:hero:zilare#links", "fizmig:1.7/ПРИЧАЛ#t0:w3", "fizmig:1.8#p9"], "best_rerank": 0.9402, "retrieve_ms": 659, "gated": false, "answer": "Заклинание «Забывчивость», на котором специализируется Зилар, стоит 12 маны. [3]", "refusal": false, "citations": [3], "invalid_citations": [], "checkable": true, "quotes": [{"n": 3, "text": "Забывчивость (Forgetfulness) — Магия воды: Забывчивость (магия разума) | 3 | Б | 12 | СМ", "found": true}], "expect_found": true, "cited_relevant": true, "context_relevant": true, "gen": {"usage": {"input_tokens": 547, "output_tokens": 139, "cache_creation_input_tokens": 3822, "cache_read_input_tokens": 0}, "ms": 5476, "cached": false, "stop_reason": "end_turn", "model": "claude-sonnet-5"}, "second": null, "agent": {"route": "always", "searches": [], "calls": [], "after": null, "guarded": null}, "judge": null}
+ ]
+}

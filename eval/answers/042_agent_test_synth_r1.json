@@ -1,0 +1,281 @@
+{
+ "format": 1,
+ "name": "agent_test_synth_r1",
+ "created_at": "2026-10-26T03:25:21+00:00",
+ "elapsed_s": 170.4,
+ "git": {
+  "commit": "5385f78b989a",
+  "dirty": true
+ },
+ "setup": {
+  "chunking": {
+   "variant": "struct_full_cards_rule_cards",
+   "file": "data/chunks/22bd564cd4bf.jsonl"
+  },
+  "retriever": "query:slang+typos+ellipsis+tiers:all>hybrid:dense+sparse:snowball[ru]+entities>versions:detect+filter+boost:0.05>rerank:bge-reranker-v2-m3@20+rrf:1>dedup:0.5@10",
+  "retrieval": {
+   "top_k": 5,
+   "mode": "hybrid",
+   "analyzer": "snowball",
+   "candidates": 100,
+   "rrf_k": 60,
+   "sparse_langs": [
+    "ru"
+   ],
+   "bm25": {
+    "k1": 1.2,
+    "b": 0.75
+   },
+   "entity_lists": true,
+   "entity_k": 5,
+   "entity_weight": 1.0,
+   "entity_types": [
+    "creature",
+    "hero",
+    "artifact",
+    "spell",
+    "skill",
+    "map_object",
+    "town",
+    "building"
+   ],
+   "entity_common_share": 0.02,
+   "entities_file": "data/normalized/entities.jsonl",
+   "query": {
+    "slang": "configs/slang.yaml",
+    "fuzzy": {
+     "limits": [
+      [
+       5,
+       1
+      ],
+      [
+       9,
+       2
+      ]
+     ]
+    },
+    "ellipsis": true,
+    "tiers": true,
+    "rewrite": "all"
+   },
+   "reranker": "bge-reranker-v2-m3",
+   "rerank_depth": 20,
+   "rerank_weight": 1.0,
+   "dedup": {
+    "threshold": 0.5
+   },
+   "versions": {
+    "detect": true,
+    "filter": true,
+    "boost": 0.05,
+    "field": "versions",
+    "cut": true,
+    "patterns": {
+     "SoD": [
+      "\\bSoD\\b",
+      "Shadow of Death",
+      "Дыхани[еяю] [Сс]мерти",
+      "\\bсод[еу]?\\b",
+      "\\bшадоу\\b",
+      "\\bв оригинал[еа]\\b",
+      "оригинальн\\w+ (?:игр|верси|геро)",
+      "\\bRoE\\b",
+      "Возрождени\\w+ Эрафии",
+      "\\bванил+\\w*"
+     ],
+     "HotA": [
+      "\\bHotA\\b",
+      "Horn of the Abyss",
+      "\\bХот[аеуыо]\\b",
+      "Рог[аеу]? [Бб]ездны",
+      "\\bхотк\\w*"
+     ]
+    }
+   }
+  },
+  "generator": {
+   "model": "claude-sonnet-5",
+   "max_tokens": 2048,
+   "effort": "low",
+   "refuse_below": null,
+   "second_chance": {
+    "enabled": false,
+    "sources": 10,
+    "search": true
+   }
+  },
+  "judge": null,
+  "prompts_sha256": "98bb4af78d06c759c44beeab7784e3c15db3dea0f8b68042e36e7ad5fb8475ce",
+  "agent_sha256": "abdab46b447dab900b1d8d00e0fa63ee48cf57d8cb82b4e7798831ae1465895a",
+  "golden": {
+   "file": "eval/golden/synthetic.yaml",
+   "sha256": "c9115b08d7cbce615ae92b1baf8284a6356c84fbe1e928f85212101d1f34951e"
+  }
+ },
+ "eval": {
+  "set": "synthetic",
+  "version_cut": true,
+  "split": "test",
+  "langs": [
+   "ru"
+  ],
+  "questions": 29,
+  "versions": "query",
+  "only": "spec_spell",
+  "gate": null,
+  "sources": 5,
+  "second_chance": null,
+  "agent": {
+   "route": "always",
+   "guard": false,
+   "searches": 3,
+   "per_search": 5,
+   "multi_hop": [
+    "специализ|speciali[sz]|specialty",
+    "стартов|starting",
+    "преобразовател|skeleton transformer",
+    "в городе, где|town (that|where)"
+   ]
+  }
+ },
+ "summary": {
+  "ru": {
+   "answerable": {
+    "n": 29,
+    "false_refusal": 0.0,
+    "correct": null,
+    "partial": null,
+    "incorrect": null,
+    "faithful": null,
+    "inexact": null,
+    "checkable": 1.0,
+    "invalid_citation": 0.0,
+    "cited_relevant": 1.0,
+    "context_relevant": 1.0,
+    "mixes_versions": null,
+    "expect_found": 1.0,
+    "quoted": 1.0,
+    "quotes_found": 0.974,
+    "second_ran": 0,
+    "second_answered": 0,
+    "agent_ran": 29,
+    "agent_searched": 3,
+    "searches": 3,
+    "agent_guarded": 0,
+    "agent_answered_after": 0,
+    "n_versioned": 0,
+    "judge_errors": 0
+   },
+   "by_category": {
+    "spec_spell": {
+     "n": 29,
+     "false_refusal": 0.0,
+     "correct": null,
+     "partial": null,
+     "incorrect": null,
+     "faithful": null,
+     "inexact": null,
+     "checkable": 1.0,
+     "invalid_citation": 0.0,
+     "cited_relevant": 1.0,
+     "context_relevant": 1.0,
+     "mixes_versions": null,
+     "expect_found": 1.0,
+     "quoted": 1.0,
+     "quotes_found": 0.974,
+     "second_ran": 0,
+     "second_answered": 0,
+     "agent_ran": 29,
+     "agent_searched": 3,
+     "searches": 3,
+     "agent_guarded": 0,
+     "agent_answered_after": 0,
+     "n_versioned": 0,
+     "judge_errors": 0
+    }
+   },
+   "no_answer": {
+    "n": 0,
+    "refused": null,
+    "gated": null,
+    "declined_unmarked": null,
+    "faithful": null,
+    "second_ran": 0,
+    "second_answered": 0,
+    "agent_ran": 0,
+    "agent_searched": 0,
+    "searches": 0,
+    "agent_guarded": 0,
+    "agent_answered_after": 0
+   },
+   "generator": {
+    "calls": 32,
+    "cached": 0,
+    "input_tokens": 19191,
+    "output_tokens": 4520,
+    "cache_creation_input_tokens": 105530,
+    "cache_read_input_tokens": 9687,
+    "cost_usd": 0.3493,
+    "p50_ms": 4593,
+    "p95_ms": 7562
+   },
+   "judge": {
+    "calls": 0,
+    "cached": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cost_usd": null,
+    "p50_ms": null,
+    "p95_ms": null
+   },
+   "timing": {
+    "n": 29,
+    "p50_ms": 4698,
+    "p95_ms": 10274,
+    "p50_total_ms": 5219,
+    "p95_total_ms": 10863,
+    "cost_per_answer": 0.01204,
+    "second_ran": 0,
+    "second_share": 0.0,
+    "second_ms": null,
+    "second_cost_usd": 0.0,
+    "agent_share": 1.0,
+    "searched_share": 0.103
+   }
+  }
+ },
+ "results": [
+{"qid": "s057", "lang": "ru", "category": "spec_spell", "split": "test", "query": "Сколько маны стоит заклинание, на котором специализируется Адель?", "asked_version": null, "version": null, "hits": ["card:hero:adela#links", "card:hero:adela#rule", "card:hero:adela", "fizmig:1.8#p9", "card:hero:andra#links"], "best_rerank": 0.8111, "retrieve_ms": 980, "gated": false, "answer": "Заклинание «Благословение», на котором специализируется Адель, стоит 5 маны. [1, 3]", "refusal": false, "citations": [1, 3], "invalid_citations": [], "checkable": true, "quotes": [{"n": 1, "text": "Благословление (Bless) — Магия воды: Заклинание: Благословение Благословление; Ур: 1; Тип: Б; Цена: 5", "found": true}, {"n": 3, "text": "Специализация: Благословение", "found": true}], "expect_found": true, "cited_relevant": true, "context_relevant": true, "gen": {"usage": {"input_tokens": 746, "output_tokens": 156, "cache_creation_input_tokens": 3289, "cache_read_input_tokens": 0}, "ms": 7562, "cached": false, "stop_reason": "end_turn", "model": "claude-sonnet-5"}, "second": null, "agent": {"route": "always", "searches": [], "calls": [], "after": null, "guarded": null}, "judge": null},
+{"qid": "s059", "lang": "ru", "category": "spec_spell", "split": "test", "query": "Сколько маны стоит заклинание, на котором специализируется Эйслин?", "asked_version": null, "version": null, "hits": ["card:hero:aislinn", "card:hero:aislinn#rule", "card:hero:aislinn#links", "fizmig:7.1/НЕКРОПОЛИС#p3", "card:hero:elleshar#links"], "best_rerank": 0.8094, "retrieve_ms": 527, "gated": false, "answer": "Заклинание «Метеоритный дождь», на котором специализируется Эйслин, стоит 16 маны. [1, 3]", "refusal": false, "citations": [1, 3], "invalid_citations": [], "checkable": true, "quotes": [{"n": 1, "text": "Специализация: Метеоритный дождь", "found": true}, {"n": 3, "text": "Метеоритный дождь (Meteor Shower) — Магия земли: Метеоритный дождь* (ударное) | 4 | Б | 16 | - | Выбор цели: область поля боя диаметром 3.", "found": true}], "expect_found": true, "cited_relevant": true, "context_relevant": true, "gen": {"usage": {"input_tokens": 523, "output_tokens": 160, "cache_creation_input_tokens": 3563, "cache_read_input_tokens": 0}, "ms": 5830, "cached": false, "stop_reason": "end_turn", "model": "claude-sonnet-5"}, "second": null, "agent": {"route": "always", "searches": [], "calls": [], "after": null, "guarded": null}, "judge": null},
+{"qid": "s060", "lang": "ru", "category": "spec_spell", "split": "test", "query": "Сколько маны стоит заклинание, на котором специализируется Акка?", "asked_version": null, "version": null, "hits": ["card:hero:akka#links", "card:hero:akka", "card:hero:akka#rule", "fizmig:1.8#p9", "fizmig:9.3#p8"], "best_rerank": 0.9817, "retrieve_ms": 575, "gated": false, "answer": "Заклинание «Жажда крови», на котором специализируется Акка, стоит 5 маны. [1]", "refusal": false, "citations": [1], "invalid_citations": [], "checkable": true, "quotes": [{"n": 1, "text": "Жажда крови (Bloodlust) — Магия огня: Заклинание: Жажда крови; Ур: 1; Тип: Б; Цена: 5; Д: СМ;", "found": true}], "expect_found": true, "cited_relevant": true, "context_relevant": true, "gen": {"usage": {"input_tokens": 477, "output_tokens": 159, "cache_creation_input_tokens": 3728, "cache_read_input_tokens": 0}, "ms": 5284, "cached": false, "stop_reason": "end_turn", "model": "claude-sonnet-5"}, "second": null, "agent": {"route": "always", "searches": [], "calls": [], "after": null, "guarded": null}, "judge": null},
+{"qid": "s061", "lang": "ru", "category": "spec_spell", "split": "test", "query": "Сколько маны стоит заклинание, на котором специализируется Алагар?", "asked_version": null, "version": null, "hits": ["card:hero:alagar", "card:hero:alagar#rule", "card:hero:alagar#links", "fizmig:1.8#p9", "fizmig:9.3#p8"], "best_rerank": 0.8878, "retrieve_ms": 548, "gated": false, "answer": "Ледяная молния, на которой специализируется Алагар, стоит 8 маны. [3]", "refusal": false, "citations": [3], "invalid_citations": [], "checkable": true, "quotes": [{"n": 3, "text": "Ледяная молния* (ударное) (магия холода) | 2 | Б | 8 | - | Выбор цели: вражеское существо.", "found": true}], "expect_found": true, "cited_relevant": true, "context_relevant": true, "gen": {"usage": {"input_tokens": 551, "output_tokens": 133, "cache_creation_input_tokens": 3335, "cache_read_input_tokens": 0}, "ms": 5550, "cached": false, "stop_reason": "end_turn", "model": "claude-sonnet-5"}, "second": null, "agent": {"route": "always", "searches": [], "calls": [], "after": null, "guarded": null}, "judge": null},
+{"qid": "s062", "lang": "ru", "category": "spec_spell", "split": "test", "query": "Сколько маны стоит заклинание, на котором специализируется Аламар?", "asked_version": null, "version": null, "hits": ["card:hero:alamar", "card:hero:alamar#rule", "card:hero:alamar#links", "fizmig:1.8#p9", "fizmig:4.1/Артефакты,_влияющие_на_вторичные_навыки_героя#t0:w4"], "best_rerank": 0.9048, "retrieve_ms": 598, "gated": false, "answer": "Заклинание Воскрешение, на котором специализируется Аламар, стоит 20 маны. [1, 3]", "refusal": false, "citations": [1, 3], "invalid_citations": [], "checkable": true, "quotes": [{"n": 1, "text": "Специализация: Воскрешение; Заклинание: Воскрешение", "found": true}, {"n": 3, "text": "Воскрешение (Resurrection) — Магия земли: Воскрешение* Восстановление | 4 | Б | 20 | - |", "found": true}], "expect_found": true, "cited_relevant": true, "context_relevant": true, "gen": {"usage": {"input_tokens": 632, "output_tokens": 137, "cache_creation_input_tokens": 3752, "cache_read_input_tokens": 0}, "ms": 3879, "cached": false, "stop_reason": "end_turn", "model": "claude-sonnet-5"}, "second": null, "agent": {"route": "always", "searches": [], "calls": [], "after": null, "guarded": null}, "judge": null},
+{"qid": "s063", "lang": "ru", "category": "spec_spell", "split": "test", "query": "Сколько маны стоит заклинание, на котором специализируется Аш?", "asked_version": null, "version": null, "hits": ["card:hero:ash#links", "card:hero:ash#rule", "card:hero:ash", "fizmig:1.2/ИНФЕРНО._Еретики#p0", "card:hero:nagash#links"], "best_rerank": 0.9147, "retrieve_ms": 499, "gated": false, "answer": "Заклинание «Жажда крови», на котором специализируется Аш, стоит 5 маны. [1, 3]", "refusal": false, "citations": [1, 3], "invalid_citations": [], "checkable": true, "quotes": [{"n": 1, "text": "Жажда крови (Bloodlust) — Магия огня: Заклинание: Жажда крови; Ур: 1; Тип: Б; Цена: 5; Д: СМ", "found": true}, {"n": 3, "text": "Имя героя: Аш; Специализация: Жажда крови; Заклинание: Жажда крови", "found": true}], "expect_found": true, "cited_relevant": true, "context_relevant": true, "gen": {"usage": {"input_tokens": 649, "output_tokens": 153, "cache_creation_input_tokens": 3531, "cache_read_input_tokens": 0}, "ms": 4728, "cached": false, "stop_reason": "end_turn", "model": "claude-sonnet-5"}, "second": null, "agent": {"route": "always", "searches": [], "calls": [], "after": null, "guarded": null}, "judge": null},
+{"qid": "s064", "lang": "ru", "category": "spec_spell", "split": "test", "query": "Сколько маны стоит заклинание, на котором специализируется Астра?", "asked_version": null, "version": null, "hits": ["card:hero:astra#links", "card:hero:astra#rule", "card:hero:astra", "fizmig:1.2/БАШНЯ._Волшебники#p0", "fizmig:9.3#p8"], "best_rerank": 0.906, "retrieve_ms": 466, "gated": false, "answer": "Заклинание «Лечение», на котором специализируется Астра, стоит 6 маны. [1]", "refusal": false, "citations": [1], "invalid_citations": [], "checkable": true, "quotes": [{"n": 1, "text": "Лечение (Cure) — Магия воды: Заклинание: Лечение; Ур: 1; Тип: Б; Цена: 6", "found": true}], "expect_found": true, "cited_relevant": true, "context_relevant": true, "gen": {"usage": {"input_tokens": 775, "output_tokens": 129, "cache_creation_input_tokens": 3194, "cache_read_input_tokens": 0}, "ms": 4177, "cached": false, "stop_reason": "end_turn", "model": "claude-sonnet-5"}, "second": null, "agent": {"route": "always", "searches": [], "calls": [], "after": null, "guarded": null}, "judge": null},
+{"qid": "s065", "lang": "ru", "category": "spec_spell", "split": "test", "query": "Сколько маны стоит заклинание, на котором специализируется Астрал?", "asked_version": null, "version": null, "hits": ["card:hero:astral#rule", "card:hero:astral", "card:hero:astral#links", "fizmig:1.2/БАШНЯ._Волшебники#p0", "fizmig:1.8#p9"], "best_rerank": 0.8914, "retrieve_ms": 497, "gated": false, "answer": "Гипноз, на котором специализируется Астрал, стоит 18 маны. [3]", "refusal": false, "citations": [3], "invalid_citations": [], "checkable": true, "quotes": [{"n": 3, "text": "Гипноз (Hypnotize) — Магия воздуха: Гипноз (магия разума) | 3 | Б | 18 | СМ | Выбор цели: вражеское существо.", "found": true}], "expect_found": true, "cited_relevant": true, "context_relevant": true, "gen": {"usage": {"input_tokens": 450, "output_tokens": 150, "cache_creation_input_tokens": 3099, "cache_read_input_tokens": 0}, "ms": 4593, "cached": false, "stop_reason": "end_turn", "model": "claude-sonnet-5"}, "second": null, "agent": {"route": "always", "searches": [], "calls": [], "after": null, "guarded": null}, "judge": null},
+{"qid": "s066", "lang": "ru", "category": "spec_spell", "split": "test", "query": "Сколько маны стоит заклинание, на котором специализируется Брисса?", "asked_version": null, "version": null, "hits": ["card:hero:brissa#links", "card:hero:brissa#rule", "card:hero:brissa", "fizmig:1.8#p9", "card:hero:rissa#links"], "best_rerank": 0.9204, "retrieve_ms": 586, "gated": false, "answer": "Заклинание «Ускорение», на котором специализируется Брисса, стоит 6 маны. [1]", "refusal": false, "citations": [1], "invalid_citations": [], "checkable": true, "quotes": [{"n": 1, "text": "Ускорение (Haste) — Магия воздуха: Заклинание: Ускорение; Ур: 1; Тип: Б; Цена: 6", "found": true}], "expect_found": true, "cited_relevant": true, "context_relevant": true, "gen": {"usage": {"input_tokens": 764, "output_tokens": 104, "cache_creation_input_tokens": 3111, "cache_read_input_tokens": 0}, "ms": 4698, "cached": false, "stop_reason": "end_turn", "model": "claude-sonnet-5"}, "second": null, "agent": {"route": "always", "searches": [], "calls": [], "after": null, "guarded": null}, "judge": null},
+{"qid": "s067", "lang": "ru", "category": "spec_spell", "split": "test", "query": "Сколько маны стоит заклинание, на котором специализируется Циэль?", "asked_version": null, "version": null, "hits": ["card:hero:ciele#links", "card:hero:rissa#links", "card:hero:ciele", "card:hero:ciele#rule", "card:hero:iona#links", "fizmig:2.1#t0", "card:hero:charna#links", "card:artifact:mystic-orb-of-mana", "fizmig:2.2/УДАРНАЯ_МАГИЯ._Расчёт_урона#p9", "fizmig:9.3#p9"], "best_rerank": 0.9057, "retrieve_ms": 574, "gated": false, "answer": "Заклинание «Волшебная стрела», на котором специализируется Циэль, стоит 5 маны. [1, 6]", "refusal": false, "citations": [1, 6], "invalid_citations": [], "checkable": true, "quotes": [{"n": 1, "text": "Циэль (Ciele) — Специализация: Волшебная стрела", "found": false}, {"n": 6, "text": "| Волшебная стрела* Магическая стрела (ударное) | 1 | Б | 5 | - | Выбор цели: вражеское существо. Наносит СМ*10 + 10 урона То же, но СМ*10 + 20 урона То же, но СМ*10 + 30 урона |", "found": true}], "expect_found": true, "cited_relevant": true, "context_relevant": true, "gen": {"usage": {"input_tokens": 722, "output_tokens": 57, "cache_creation_input_tokens": 3736, "cache_read_input_tokens": 0}, "ms": 2587, "cached": false, "stop_reason": "tool_use", "model": "claude-sonnet-5"}, "second": null, "agent": {"route": "always", "searches": [{"query": "Волшебная стрела стоимость маны", "version": "any", "added": ["fizmig:2.1#t0", "card:hero:charna#links", "card:artifact:mystic-orb-of-mana", "fizmig:2.2/УДАРНАЯ_МАГИЯ._Расчёт_урона#p9", "fizmig:9.3#p9"], "seen": [1], "retrieve_ms": 596}], "calls": [{"usage": {"input_tokens": 784, "output_tokens": 203, "cache_creation_input_tokens": 2786, "cache_read_input_tokens": 3229}, "ms": 6413, "cached": false, "stop_reason": "end_turn", "model": "claude-sonnet-5"}], "after": null, "guarded": null}, "judge": null},
+{"qid": "s069", "lang": "ru", "category": "spec_spell", "split": "test", "query": "Сколько маны стоит заклинание, на котором специализируется Катберт?", "asked_version": null, "version": null, "hits": ["card:hero:cuthbert#links", "card:hero:cuthbert#rule", "card:hero:cuthbert", "fizmig:1.8#p9", "fizmig:1.3/Специалисты_по_заклинаниям#p3", "fizmig:5.1/ПОЛУЧЕНИЕ_БОЕВОГО_ДУХА,_УДАЧИ,_МАНЫ_И_ОЧКОВ_ХОДА#t8", "hota_doc:ru:factory/heroes/eanswythe#p0", "fizmig:9.3#p8", "fizmig:1.5#t0", "fizmig:9.7/Условия_невыхода_или_как_ИИ_решается_на_вывод_войск_за_стены_города_при_обороне#t0"], "best_rerank": 0.8874, "retrieve_ms": 589, "gated": false, "answer": "Заклинание «Слабость», на котором специализируется Катберт, стоит 8 маны. [1, 3]", "refusal": false, "citations": [1, 3], "invalid_citations": [], "checkable": true, "quotes": [{"n": 1, "text": "Слабость (Weakness) — Магия воды: Слабость | 2 | Б | 8 | СМ | Выбор цели: вражеское существо.", "found": true}, {"n": 3, "text": "Специализация: Слабость", "found": true}], "expect_found": true, "cited_relevant": true, "context_relevant": true, "gen": {"usage": {"input_tokens": 475, "output_tokens": 157, "cache_creation_input_tokens": 3280, "cache_read_input_tokens": 0}, "ms": 5656, "cached": false, "stop_reason": "tool_use", "model": "claude-sonnet-5"}, "second": null, "agent": {"route": "always", "searches": [{"query": "Слабость стоимость маны 8", "version": "any", "added": ["fizmig:5.1/ПОЛУЧЕНИЕ_БОЕВОГО_ДУХА,_УДАЧИ,_МАНЫ_И_ОЧКОВ_ХОДА#t8", "hota_doc:ru:factory/heroes/eanswythe#p0", "fizmig:9.3#p8", "fizmig:1.5#t0", "fizmig:9.7/Условия_невыхода_или_как_ИИ_решается_на_вывод_войск_за_стены_города_при_обороне#t0"], "seen": [], "retrieve_ms": 460}], "calls": [{"usage": {"input_tokens": 368, "output_tokens": 130, "cache_creation_input_tokens": 2059, "cache_read_input_tokens": 3229}, "ms": 4158, "cached": false, "stop_reason": "end_turn", "model": "claude-sonnet-5"}], "after": null, "guarded": null}, "judge": null},
+{"qid": "s070", "lang": "ru", "category": "spec_spell", "split": "test", "query": "Сколько маны стоит заклинание, на котором специализируется Кира?", "asked_version": null, "version": null, "hits": ["card:hero:cyra#links", "card:hero:cyra#rule", "card:hero:cyra", "fizmig:1.8#p9", "card:hero:rissa#links"], "best_rerank": 0.8677, "retrieve_ms": 523, "gated": false, "answer": "Заклинание Ускорение, на котором специализируется Кира, стоит 6 маны. [1, 3]", "refusal": false, "citations": [1, 3], "invalid_citations": [], "checkable": true, "quotes": [{"n": 1, "text": "Ускорение (Haste) — Магия воздуха: Заклинание: Ускорение; Ур: 1; Тип: Б; Цена: 6; Д: СМ", "found": true}, {"n": 3, "text": "Имя героя: Кира; Специализация: Ускорение; Заклинание: Ускорение", "found": true}], "expect_found": true, "cited_relevant": true, "context_relevant": true, "gen": {"usage": {"input_tokens": 527, "output_tokens": 147, "cache_creation_input_tokens": 3433, "cache_read_input_tokens": 0}, "ms": 4404, "cached": false, "stop_reason": "end_turn", "model": "claude-sonnet-5"}, "second": null, "agent": {"route": "always", "searches": [], "calls": [], "after": null, "guarded": null}, "judge": null},
+{"qid": "s071", "lang": "ru", "category": "spec_spell", "split": "test", "query": "Сколько маны стоит заклинание, на котором специализируется Далтон?", "asked_version": null, "version": null, "hits": ["card:hero:dalton#links", "card:hero:dalton", "card:hero:dalton#rule", "fizmig:1.8#p9", "fizmig:9.3#p8"], "best_rerank": 0.9146, "retrieve_ms": 490, "gated": false, "answer": "Заклинание Щит, на котором специализируется Далтон, стоит 5 маны. [1]", "refusal": false, "citations": [1], "invalid_citations": [], "checkable": true, "quotes": [{"n": 1, "text": "Щит (Shield) — Магия земли: Заклинание: Щит; Ур: 1; Тип: Б; Цена: 5; Д: СМ", "found": true}], "expect_found": true, "cited_relevant": true, "context_relevant": true, "gen": {"usage": {"input_tokens": 750, "output_tokens": 130, "cache_creation_input_tokens": 3142, "cache_read_input_tokens": 0}, "ms": 4025, "cached": false, "stop_reason": "end_turn", "model": "claude-sonnet-5"}, "second": null, "agent": {"route": "always", "searches": [], "calls": [], "after": null, "guarded": null}, "judge": null},
+{"qid": "s073", "lang": "ru", "category": "spec_spell", "split": "test", "query": "Сколько маны стоит заклинание, на котором специализируется Дарксторн?", "asked_version": null, "version": null, "hits": ["card:hero:darkstorn#rule", "card:hero:darkstorn#links", "card:hero:darkstorn", "fizmig:1.8#p9", "fizmig:9.3#p8"], "best_rerank": 0.9337, "retrieve_ms": 525, "gated": false, "answer": "Заклинание «Каменная кожа», на котором специализируется Дарксторн, стоит 5 маны. [2]", "refusal": false, "citations": [2], "invalid_citations": [], "checkable": true, "quotes": [{"n": 2, "text": "Каменная кожа (Stone Skin) — Магия земли: Заклинание: Каменная кожа; Ур: 1; Тип: Б; Цена: 5", "found": true}], "expect_found": true, "cited_relevant": true, "context_relevant": true, "gen": {"usage": {"input_tokens": 634, "output_tokens": 166, "cache_creation_input_tokens": 3179, "cache_read_input_tokens": 0}, "ms": 7809, "cached": false, "stop_reason": "end_turn", "model": "claude-sonnet-5"}, "second": null, "agent": {"route": "always", "searches": [], "calls": [], "after": null, "guarded": null}, "judge": null},
+{"qid": "s074", "lang": "ru", "category": "spec_spell", "split": "test", "query": "Сколько маны стоит заклинание, на котором специализируется Димер?", "asked_version": null, "version": null, "hits": ["card:hero:deemer#rule", "card:hero:deemer", "card:hero:deemer#links", "fizmig:1.8#p9", "fizmig:9.3#p8"], "best_rerank": 0.7313, "retrieve_ms": 571, "gated": false, "answer": "Метеоритный дождь, на котором специализируется Димер, стоит 16 маны. [3]", "refusal": false, "citations": [3], "invalid_citations": [], "checkable": true, "quotes": [{"n": 3, "text": "Метеоритный дождь (Meteor Shower) — Магия земли: Метеоритный дождь* (ударное) | 4 | Б | 16 | - | Выбор цели: область поля боя диаметром 3.", "found": true}], "expect_found": true, "cited_relevant": true, "context_relevant": true, "gen": {"usage": {"input_tokens": 491, "output_tokens": 163, "cache_creation_input_tokens": 3509, "cache_read_input_tokens": 0}, "ms": 4731, "cached": false, "stop_reason": "end_turn", "model": "claude-sonnet-5"}, "second": null, "agent": {"route": "always", "searches": [], "calls": [], "after": null, "guarded": null}, "judge": null},
+{"qid": "s075", "lang": "ru", "category": "spec_spell", "split": "test", "query": "Сколько маны стоит заклинание, на котором специализируется Энсвита?", "asked_version": null, "version": null, "hits": ["card:hero:eanswythe", "card:hero:eanswythe#rule", "card:hero:eanswythe#links", "fizmig:1.8#p9", "fizmig:9.3#p8", "hota_doc:ru:cove/units/sorceress#p0", "fizmig:2.1#p0", "fizmig:1.6#t0:w2", "fizmig:9.3#p11", "card:creature_ability:hero-spells-cost-less"], "best_rerank": 0.8801, "retrieve_ms": 567, "gated": false, "answer": "Заклинание Слабость, на котором специализируется Энсвита, стоит 8 маны. [1, 3]", "refusal": false, "citations": [1, 3], "invalid_citations": [], "checkable": true, "quotes": [{"n": 1, "text": "Заклинание: Слабость", "found": true}, {"n": 3, "text": "Слабость (Weakness) — Магия воды: Слабость | 2 | Б | 8 | СМ", "found": true}], "expect_found": true, "cited_relevant": true, "context_relevant": true, "gen": {"usage": {"input_tokens": 737, "output_tokens": 116, "cache_creation_input_tokens": 3229, "cache_read_input_tokens": 0}, "ms": 5379, "cached": false, "stop_reason": "tool_use", "model": "claude-sonnet-5"}, "second": null, "agent": {"route": "always", "searches": [{"query": "Слабость стоимость маны заклинания", "version": "HotA", "added": ["hota_doc:ru:cove/units/sorceress#p0", "fizmig:2.1#p0", "fizmig:1.6#t0:w2", "fizmig:9.3#p11", "card:creature_ability:hero-spells-cost-less"], "seen": [3, 5], "retrieve_ms": 720}], "calls": [{"usage": {"input_tokens": 631, "output_tokens": 114, "cache_creation_input_tokens": 2230, "cache_read_input_tokens": 3229}, "ms": 4428, "cached": false, "stop_reason": "end_turn", "model": "claude-sonnet-5"}], "after": null, "guarded": null}, "judge": null},
+{"qid": "s076", "lang": "ru", "category": "spec_spell", "split": "test", "query": "Сколько маны стоит заклинание, на котором специализируется Эоваций?", "asked_version": null, "version": null, "hits": ["card:hero:eovacius", "card:hero:eovacius#links", "card:hero:eovacius#rule", "fizmig:1.8#p9", "card:hero:rosic#links"], "best_rerank": 0.9173, "retrieve_ms": 574, "gated": false, "answer": "Заклинание Клон, на котором специализируется Эоваций, стоит 24 маны. [2]", "refusal": false, "citations": [2], "invalid_citations": [], "checkable": true, "quotes": [{"n": 2, "text": "Клон (Clone) — Магия воды: Клон* | 4 | Б | 24 | СМ | Выбор цели: дружественное существо 1…5 уровня.", "found": true}], "expect_found": true, "cited_relevant": true, "context_relevant": true, "gen": {"usage": {"input_tokens": 515, "output_tokens": 155, "cache_creation_input_tokens": 3513, "cache_read_input_tokens": 0}, "ms": 3999, "cached": false, "stop_reason": "end_turn", "model": "claude-sonnet-5"}, "second": null, "agent": {"route": "always", "searches": [], "calls": [], "after": null, "guarded": null}, "judge": null},
+{"qid": "s078", "lang": "ru", "category": "spec_spell", "split": "test", "query": "Сколько маны стоит заклинание, на котором специализируется Джеддит?", "asked_version": null, "version": null, "hits": ["card:hero:jeddite#rule", "card:hero:jeddite#links", "card:hero:jeddite", "fizmig:1.2/ТЕМНИЦА._Чернокнижники#p0", "fizmig:1.7/ТЕМНИЦА#t0:w2"], "best_rerank": 0.8858, "retrieve_ms": 576, "gated": false, "answer": "Заклинание «Воскрешение», на котором специализируется Джеддит, стоит 20 маны. [2]", "refusal": false, "citations": [2], "invalid_citations": [], "checkable": true, "quotes": [{"n": 2, "text": "Воскрешение (Resurrection) — Магия земли: Воскрешение* Восстановление | 4 | Б | 20 | - | Выбор цели: труп дружественного существа или дружественный отряд, в котором убито хотя бы 1 существо.", "found": true}], "expect_found": true, "cited_relevant": true, "context_relevant": true, "gen": {"usage": {"input_tokens": 485, "output_tokens": 144, "cache_creation_input_tokens": 3639, "cache_read_input_tokens": 0}, "ms": 4057, "cached": false, "stop_reason": "end_turn", "model": "claude-sonnet-5"}, "second": null, "agent": {"route": "always", "searches": [], "calls": [], "after": null, "guarded": null}, "judge": null},
+{"qid": "s081", "lang": "ru", "category": "spec_spell", "split": "test", "query": "Сколько маны стоит заклинание, на котором специализируется Луна?", "asked_version": null, "version": null, "hits": ["card:hero:luna", "card:hero:luna#rule", "card:hero:luna#links", "fizmig:2.2/СТЕНА_ОГНЯ_(Лунение)#p0", "fizmig:2.2/СТЕНА_ОГНЯ_(Лунение)#p3"], "best_rerank": 0.8076, "retrieve_ms": 429, "gated": false, "answer": "Заклинание «Стена огня», на котором специализируется Луна, стоит 8 маны. [3]", "refusal": false, "citations": [3], "invalid_citations": [], "checkable": true, "quotes": [{"n": 3, "text": "Стена огня (Fire Wall) — Магия огня: Стена огня* (ударное) | 2 | Б | 8 | 2", "found": true}], "expect_found": true, "cited_relevant": true, "context_relevant": true, "gen": {"usage": {"input_tokens": 612, "output_tokens": 165, "cache_creation_input_tokens": 3225, "cache_read_input_tokens": 0}, "ms": 5139, "cached": false, "stop_reason": "end_turn", "model": "claude-sonnet-5"}, "second": null, "agent": {"route": "always", "searches": [], "calls": [], "after": null, "guarded": null}, "judge": null},
+{"qid": "s083", "lang": "ru", "category": "spec_spell", "split": "test", "query": "Сколько маны стоит заклинание, на котором специализируется Мерист?", "asked_version": null, "version": null, "hits": ["card:hero:merist#rule", "card:hero:merist#links", "card:hero:merist", "card:hero:rosic#links", "fizmig:1.8#p9"], "best_rerank": 0.8931, "retrieve_ms": 539, "gated": false, "answer": "Заклинание «Каменная кожа», на котором специализируется Мерист, стоит 5 маны. [2]", "refusal": false, "citations": [2], "invalid_citations": [], "checkable": true, "quotes": [{"n": 2, "text": "Каменная кожа (Stone Skin) — Магия земли: Заклинание: Каменная кожа; Ур: 1; Тип: Б; Цена: 5; Д: СМ", "found": true}], "expect_found": true, "cited_relevant": true, "context_relevant": true, "gen": {"usage": {"input_tokens": 478, "output_tokens": 139, "cache_creation_input_tokens": 3444, "cache_read_input_tokens": 0}, "ms": 4467, "cached": false, "stop_reason": "end_turn", "model": "claude-sonnet-5"}, "second": null, "agent": {"route": "always", "searches": [], "calls": [], "after": null, "guarded": null}, "judge": null},
+{"qid": "s084", "lang": "ru", "category": "spec_spell", "split": "test", "query": "Сколько маны стоит заклинание, на котором специализируется Мирланда?", "asked_version": null, "version": null, "hits": ["card:hero:mirlanda", "card:hero:mirlanda#rule", "card:hero:mirlanda#links", "fizmig:1.8#p9", "card:hero:andra#links"], "best_rerank": 0.8774, "retrieve_ms": 451, "gated": false, "answer": "Заклинание «Слабость», на котором специализируется Мирланда, стоит 8 маны. [3]", "refusal": false, "citations": [3], "invalid_citations": [], "checkable": true, "quotes": [{"n": 3, "text": "Слабость (Weakness) — Магия воды: Слабость | 2 | Б | 8 | СМ", "found": true}], "expect_found": true, "cited_relevant": true, "context_relevant": true, "gen": {"usage": {"input_tokens": 746, "output_tokens": 168, "cache_creation_input_tokens": 3050, "cache_read_input_tokens": 0}, "ms": 4768, "cached": false, "stop_reason": "end_turn", "model": "claude-sonnet-5"}, "second": null, "agent": {"route": "always", "searches": [], "calls": [], "after": null, "guarded": null}, "judge": null},
+{"qid": "s085", "lang": "ru", "category": "spec_spell", "split": "test", "query": "Сколько маны стоит заклинание, на котором специализируется Олема?", "asked_version": null, "version": null, "hits": ["card:hero:olema", "card:hero:olema#rule", "card:hero:olema#links", "fizmig:1.8#p9", "card:hero:elleshar#links"], "best_rerank": 0.8348, "retrieve_ms": 630, "gated": false, "answer": "Заклинание «Слабость», на котором специализируется Олема, стоит 8 маны. [3]", "refusal": false, "citations": [3], "invalid_citations": [], "checkable": true, "quotes": [{"n": 3, "text": "Слабость (Weakness) — Магия воды: Слабость | 2 | Б | 8 | СМ", "found": true}], "expect_found": true, "cited_relevant": true, "context_relevant": true, "gen": {"usage": {"input_tokens": 547, "output_tokens": 95, "cache_creation_input_tokens": 3436, "cache_read_input_tokens": 0}, "ms": 3362, "cached": false, "stop_reason": "end_turn", "model": "claude-sonnet-5"}, "second": null, "agent": {"route": "always", "searches": [], "calls": [], "after": null, "guarded": null}, "judge": null},
+{"qid": "s087", "lang": "ru", "category": "spec_spell", "split": "test", "query": "Сколько маны стоит заклинание, на котором специализируется Сияль?", "asked_version": null, "version": null, "hits": ["card:hero:sial", "card:hero:sial#links", "card:hero:sial#rule", "fizmig:1.5/Стартовый_запас_маны_героев#t0", "fizmig:1.8#p9"], "best_rerank": 0.9353, "retrieve_ms": 539, "gated": false, "answer": "Заклинание «Ледяная молния», на котором специализируется Сияль, стоит 8 маны. [2]", "refusal": false, "citations": [2], "invalid_citations": [], "checkable": true, "quotes": [{"n": 2, "text": "Ледяная молния (Ice Bolt) — Магия воды: Ледяная молния* (ударное) (магия холода) | 2 | Б | 8 | - | Выбор цели: вражеское существо.", "found": true}], "expect_found": true, "cited_relevant": true, "context_relevant": true, "gen": {"usage": {"input_tokens": 641, "output_tokens": 137, "cache_creation_input_tokens": 3346, "cache_read_input_tokens": 0}, "ms": 3655, "cached": false, "stop_reason": "end_turn", "model": "claude-sonnet-5"}, "second": null, "agent": {"route": "always", "searches": [], "calls": [], "after": null, "guarded": null}, "judge": null},
+{"qid": "s091", "lang": "ru", "category": "spec_spell", "split": "test", "query": "Сколько маны стоит заклинание, на котором специализируется Уланд?", "asked_version": null, "version": null, "hits": ["card:hero:uland#links", "card:hero:uland", "card:hero:uland#rule", "fizmig:1.8#p9", "fizmig:1.2/ОПЛОТ._Друиды#p0"], "best_rerank": 0.9009, "retrieve_ms": 526, "gated": false, "answer": "Заклинание «Лечение», на котором специализируется Уланд, стоит 6 маны. [1]", "refusal": false, "citations": [1], "invalid_citations": [], "checkable": true, "quotes": [{"n": 1, "text": "Лечение (Cure) — Магия воды: Заклинание: Лечение; Ур: 1; Тип: Б; Цена: 6", "found": true}], "expect_found": true, "cited_relevant": true, "context_relevant": true, "gen": {"usage": {"input_tokens": 571, "output_tokens": 129, "cache_creation_input_tokens": 3025, "cache_read_input_tokens": 0}, "ms": 4666, "cached": false, "stop_reason": "end_turn", "model": "claude-sonnet-5"}, "second": null, "agent": {"route": "always", "searches": [], "calls": [], "after": null, "guarded": null}, "judge": null},
+{"qid": "s093", "lang": "ru", "category": "spec_spell", "split": "test", "query": "Сколько маны стоит заклинание, на котором специализируется Расмонт?", "asked_version": null, "version": null, "hits": ["card:hero:wrathmont", "card:hero:wrathmont#links", "card:hero:wrathmont#rule", "fizmig:1.3/Специалисты_по_заклинаниям#t0:w0", "card:hero:rosic#links"], "best_rerank": 0.9576, "retrieve_ms": 592, "gated": false, "answer": "Заклинание Бешенство, на котором специализируется Расмонт, стоит 16 маны. [2]", "refusal": false, "citations": [2], "invalid_citations": [], "checkable": true, "quotes": [{"n": 2, "text": "Бешенство (Frenzy) — Магия огня: Бешенство (магия разума) | 4 | Б | 16 | до след. хода", "found": true}], "expect_found": true, "cited_relevant": true, "context_relevant": true, "gen": {"usage": {"input_tokens": 540, "output_tokens": 112, "cache_creation_input_tokens": 4070, "cache_read_input_tokens": 0}, "ms": 3267, "cached": false, "stop_reason": "end_turn", "model": "claude-sonnet-5"}, "second": null, "agent": {"route": "always", "searches": [], "calls": [], "after": null, "guarded": null}, "judge": null},
+{"qid": "s094", "lang": "ru", "category": "spec_spell", "split": "test", "query": "Сколько маны стоит заклинание, на котором специализируется Кси?", "asked_version": null, "version": null, "hits": ["card:hero:xsi#links", "card:hero:xsi#rule", "card:hero:xsi", "fizmig:1.8#p9", "fizmig:1.3/Специалисты_по_заклинаниям#t0:w3"], "best_rerank": 0.8292, "retrieve_ms": 555, "gated": false, "answer": "Заклинание «Каменная кожа», на котором специализируется Кси, стоит 5 маны. [1, 3]", "refusal": false, "citations": [1, 3], "invalid_citations": [], "checkable": true, "quotes": [{"n": 1, "text": "Каменная кожа (Stone Skin) — Магия земли: Заклинание: Каменная кожа; Ур: 1; Тип: Б; Цена: 5; Д: СМ;", "found": true}, {"n": 3, "text": "Имя героя: Кси; Специализация: Каменная кожа; Заклинание: Каменная кожа;", "found": true}], "expect_found": true, "cited_relevant": true, "context_relevant": true, "gen": {"usage": {"input_tokens": 796, "output_tokens": 153, "cache_creation_input_tokens": 3328, "cache_read_input_tokens": 0}, "ms": 4736, "cached": false, "stop_reason": "end_turn", "model": "claude-sonnet-5"}, "second": null, "agent": {"route": "always", "searches": [], "calls": [], "after": null, "guarded": null}, "judge": null},
+{"qid": "s095", "lang": "ru", "category": "spec_spell", "split": "test", "query": "Сколько маны стоит заклинание, на котором специализируется Ксирон?", "asked_version": null, "version": null, "hits": ["card:hero:xyron", "card:hero:xyron#rule", "card:hero:xyron#links", "card:hero:rosic#links", "fizmig:1.8#p9"], "best_rerank": 0.7803, "retrieve_ms": 496, "gated": false, "answer": "Заклинание Инферно, на котором специализируется Ксирон, стоит 16 маны. [3]", "refusal": false, "citations": [3], "invalid_citations": [], "checkable": true, "quotes": [{"n": 3, "text": "Инферно (Inferno) — Магия огня: Инферно* (ударное) | 4 | Б | 16 | -", "found": true}], "expect_found": true, "cited_relevant": true, "context_relevant": true, "gen": {"usage": {"input_tokens": 420, "output_tokens": 186, "cache_creation_input_tokens": 3627, "cache_read_input_tokens": 0}, "ms": 5370, "cached": false, "stop_reason": "end_turn", "model": "claude-sonnet-5"}, "second": null, "agent": {"route": "always", "searches": [], "calls": [], "after": null, "guarded": null}, "judge": null},
+{"qid": "s097", "lang": "ru", "category": "spec_spell", "split": "test", "query": "Сколько маны стоит заклинание, на котором специализируется Зиф?", "asked_version": null, "version": null, "hits": ["card:hero:ziph", "card:hero:ziph#rule", "card:hero:ziph#links", "fizmig:1.8#p9", "fizmig:9.3#p8"], "best_rerank": 0.9698, "retrieve_ms": 553, "gated": false, "answer": "Заклинание «Молния», на котором специализируется Зиф, стоит 10 маны. [3]", "refusal": false, "citations": [3], "invalid_citations": [], "checkable": true, "quotes": [{"n": 3, "text": "Заклинание: Молния* / Удар молнии (ударное) (магия молнии); Ур: 2; Тип: Б; Цена: 10", "found": true}], "expect_found": true, "cited_relevant": true, "context_relevant": true, "gen": {"usage": {"input_tokens": 451, "output_tokens": 138, "cache_creation_input_tokens": 3509, "cache_read_input_tokens": 0}, "ms": 4360, "cached": false, "stop_reason": "end_turn", "model": "claude-sonnet-5"}, "second": null, "agent": {"route": "always", "searches": [], "calls": [], "after": null, "guarded": null}, "judge": null},
+{"qid": "s098", "lang": "ru", "category": "spec_spell", "split": "test", "query": "Сколько маны стоит заклинание, на котором специализируется Зубин?", "asked_version": null, "version": null, "hits": ["card:hero:zubin#links", "card:hero:zubin#rule", "card:hero:zubin", "fizmig:1.8#p9", "fizmig:9.3#p8"], "best_rerank": 0.9581, "retrieve_ms": 570, "gated": false, "answer": "Заклинание «Точность», на котором специализируется Зубин, стоит 8 маны. [1]", "refusal": false, "citations": [1], "invalid_citations": [], "checkable": true, "quotes": [{"n": 1, "text": "Точность (Precision) — Магия воздуха: Заклинание: Точность; Ур: 2; Тип: Б; Цена: 8", "found": true}], "expect_found": true, "cited_relevant": true, "context_relevant": true, "gen": {"usage": {"input_tokens": 703, "output_tokens": 135, "cache_creation_input_tokens": 3133, "cache_read_input_tokens": 0}, "ms": 4481, "cached": false, "stop_reason": "end_turn", "model": "claude-sonnet-5"}, "second": null, "agent": {"route": "always", "searches": [], "calls": [], "after": null, "guarded": null}, "judge": null}
+ ]
+}
